@@ -144,7 +144,7 @@
     const actions = document.createElement('div');
     actions.className = 'photo-actions';
     const uploadLabel = document.createElement('label');
-    uploadLabel.textContent = 'Ganti';
+    uploadLabel.innerHTML = '<svg aria-hidden="true"><use href="#icon-upload"/></svg>Ganti';
     const input = document.createElement('input');
     input.type = 'file';
     input.accept = 'image/jpeg,image/png,image/webp';
@@ -357,7 +357,7 @@
       const removeButton = document.createElement('button');
       removeButton.type = 'button';
       removeButton.className = 'remove';
-      removeButton.textContent = 'Hapus';
+      removeButton.innerHTML = '<svg aria-hidden="true"><use href="#icon-trash"/></svg>Hapus';
       removeButton.addEventListener('click', () => { state.formConfig.extraQuestions.splice(index, 1); renderExtraQuestions(); });
 
       row1.append(keyInput, labelInput, typeSelect, removeButton);
@@ -426,7 +426,7 @@
         const actionTd = document.createElement('td');
         const removeButton = document.createElement('button');
         removeButton.className = 'remove';
-        removeButton.textContent = 'Hapus';
+        removeButton.innerHTML = '<svg aria-hidden="true"><use href="#icon-trash"/></svg>Hapus';
         removeButton.disabled = user.username.toLowerCase() === state.username.toLowerCase();
         removeButton.addEventListener('click', async () => {
           if (!confirm('Hapus pengguna ' + user.username + '?')) return;
