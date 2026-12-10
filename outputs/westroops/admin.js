@@ -80,22 +80,46 @@
   }
 
   // ---------- Content panel ----------
-  const photoGrid = document.querySelector('#photo-grid');
-  const stringList = document.querySelector('#string-list');
+  // Grouped to mirror the public site's own menu & sections (#beranda, #kegiatan, #tentang, #memori),
+  // so editors find a string where they'd see it on the page instead of hunting a flat list.
+  const CONTENT_SECTIONS = [
+    {
+      id: 'nav', label: 'Navigasi & Footer',
+      keys: ['skip', 'language', 'brandHome', 'mainNav', 'footerNav', 'home', 'activities', 'about', 'memories', 'openMenu', 'closeMenu', 'socialTitle', 'socialNav', 'newcomer', 'censusTitle', 'closeCensus'],
+    },
+    {
+      id: 'hero', label: 'Beranda (Hero)',
+      keys: ['welcome', 'community', 'siteDescription', 'annualTheme', 'mute', 'unmute', 'heroVideo', 'heroPhoto'],
+    },
+    {
+      id: 'kegiatan', label: 'Kegiatan',
+      keys: ['activityControls', 'previousActivity', 'nextActivity', 'details', 'activityDetails', 'closeActivity', 'activityCategories', 'categoryWorship', 'categoryEvent', 'service', 'servicePosterTop', 'servicePosterBottom', 'serviceSchedule', 'serviceTime', 'serviceSummary', 'serviceDetail', 'calendar', 'creativeWorship', 'focusGroup', 'latestReplay', 'openReplay', 'previousMonth', 'nextMonth', 'congregationWorship', 'regionalWorship', 'regionalPosterTop', 'regionalPosterBottom', 'regionalWorshipSummary', 'awakenSummary', 'awakenDetail', 'awakenSoon', 'missioSummary', 'missioDetail', 'missioNext', 'missioSoon', 'christmas', 'christmasPosterTop', 'christmasPosterBottom', 'christmasSummary', 'christmasDetail', 'christmasNext', 'christmasSoon', 'comingSoonActivity', 'sportBadminton', 'sportTennis', 'sportPadel', 'sportBasketball', 'sportEsports', 'history', 'noHistory', 'previousEdition', 'nextEdition'],
+    },
+    {
+      id: 'tentang', label: 'Tentang Kami (Pengurus)',
+      keys: ['aboutLead', 'aboutCopy', 'youthBoard', 'teenBoard', 'chair', 'viceChair', 'secretary', 'viceSecretary', 'treasurer', 'chairFocus', 'viceChairFocus', 'secretaryFocus', 'secretarySupportFocus', 'treasurerFinanceFocus', 'openProfile', 'closeProfile', 'age', 'ageValue', 'ageMissing', 'focus', 'profilePhoto', 'directoryLoading', 'directoryEmpty', 'directoryUnavailable', 'otherInterest', 'youthMembers', 'teenMembers', 'overYouthAge', 'domicile', 'churchOrigin', 'interests', 'music', 'singing', 'sports', 'media', 'creativeArts', 'outreach'],
+    },
+    {
+      id: 'memori', label: 'Memori (Galeri)',
+      keys: ['memoryTitle', 'memoryCategories', 'gallery', 'christmasCategory', 'noPhotos', 'editionPhoto', 'openPhoto', 'closePhoto', 'previousPhoto', 'nextPhoto', 'watchVideo'],
+    },
+  ];
+
+  const contentSectionsBox = document.querySelector('#content-sections');
   const contentSearch = document.querySelector('#content-search');
   const contentStatus = document.querySelector('#content-status');
   const LANG_LABELS = ['ID', 'EN', 'ZH', 'ES', 'JA', 'IT'];
 
   function photoSlots() {
-    const slots = [{ key: 'hero.photo', label: 'Foto hero (beranda)', fallback: heroMedia.photo }];
+    const slots = [{ key: 'hero.photo', label: 'Foto hero (beranda)', fallback: heroMedia.photo, section: 'hero' }];
     for (const group of board) {
       for (const member of group.anggota) {
-        slots.push({ key: 'member.' + slugify(member.nama), label: member.nama + ' (' + t_(group.komisi) + ')', fallback: member.foto });
+        slots.push({ key: 'member.' + slugify(member.nama), label: member.nama + ' (' + t_(group.komisi) + ')', fallback: member.foto, section: 'tentang' });
       }
     }
     for (const item of memori) {
       if (!item.photo) continue;
-      slots.push({ key: 'memori.' + item.id, label: item.title, fallback: item.photo });
+      slots.push({ key: 'memori.' + item.id, label: item.title, fallback: item.photo, section: 'memori' });
     }
     return slots;
   }
@@ -106,32 +130,29 @@
     return slot.fallback;
   }
 
-  function renderPhotoGrid() {
-    photoGrid.replaceChildren();
-    for (const slot of photoSlots()) {
-      const tile = document.createElement('div');
-      tile.className = 'photo-tile';
-      if (Object.hasOwn(state.dirtyPhotos, slot.key)) tile.classList.add('is-dirty');
-      const img = document.createElement('img');
-      img.src = currentPhotoUrl(slot);
-      img.alt = slot.label;
-      img.loading = 'lazy';
-      const label = document.createElement('p');
-      label.className = 'photo-label';
-      label.textContent = slot.label;
-      const actions = document.createElement('div');
-      actions.className = 'photo-actions';
-      const uploadLabel = document.createElement('label');
-      uploadLabel.textContent = 'Ganti';
-      const input = document.createElement('input');
-      input.type = 'file';
-      input.accept = 'image/jpeg,image/png,image/webp';
-      input.addEventListener('change', () => handlePhotoUpload(slot, input, tile, img));
-      uploadLabel.append(input);
-      actions.append(uploadLabel);
-      tile.append(img, label, actions);
-      photoGrid.append(tile);
-    }
+  function buildPhotoTile(slot) {
+    const tile = document.createElement('div');
+    tile.className = 'photo-tile';
+    if (Object.hasOwn(state.dirtyPhotos, slot.key)) tile.classList.add('is-dirty');
+    const img = document.createElement('img');
+    img.src = currentPhotoUrl(slot);
+    img.alt = slot.label;
+    img.loading = 'lazy';
+    const label = document.createElement('p');
+    label.className = 'photo-label';
+    label.textContent = slot.label;
+    const actions = document.createElement('div');
+    actions.className = 'photo-actions';
+    const uploadLabel = document.createElement('label');
+    uploadLabel.textContent = 'Ganti';
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/jpeg,image/png,image/webp';
+    input.addEventListener('change', () => handlePhotoUpload(slot, input, tile, img));
+    uploadLabel.append(input);
+    actions.append(uploadLabel);
+    tile.append(img, label, actions);
+    return tile;
   }
 
   function fileToBase64(file) {
@@ -167,50 +188,89 @@
     return strings[key] || ['', '', '', '', '', ''];
   }
 
-  function renderStringList(filter = '') {
-    stringList.replaceChildren();
-    const term = filter.trim().toLowerCase();
-    const keys = Object.keys(strings).sort();
-    for (const key of keys) {
-      const values = currentStringValue(key);
-      const haystack = (key + ' ' + values.join(' ')).toLowerCase();
-      if (term && !haystack.includes(term)) continue;
-      const row = document.createElement('details');
-      row.className = 'string-row';
-      if (Object.hasOwn(state.dirtyStrings, key)) row.classList.add('is-dirty');
-      const summary = document.createElement('summary');
-      const keySpan = document.createElement('span');
-      keySpan.className = 'key';
-      keySpan.textContent = key;
-      const preview = document.createElement('span');
-      preview.className = 'preview';
-      preview.textContent = values[0] || '';
-      summary.append(keySpan, preview);
-      const langGrid = document.createElement('div');
-      langGrid.className = 'lang-grid';
-      LANG_LABELS.forEach((label, index) => {
-        const langRow = document.createElement('div');
-        langRow.className = 'lang-row';
-        const tag = document.createElement('span');
-        tag.textContent = label;
-        const textarea = document.createElement('textarea');
-        textarea.value = values[index] || '';
-        textarea.addEventListener('input', () => {
-          const next = currentStringValue(key).slice();
-          next[index] = textarea.value;
-          state.dirtyStrings[key] = next;
-          row.classList.add('is-dirty');
-          preview.textContent = next[0] || '';
-        });
-        langRow.append(tag, textarea);
-        langGrid.append(langRow);
+  function buildStringRow(key) {
+    const values = currentStringValue(key);
+    const row = document.createElement('details');
+    row.className = 'string-row';
+    if (Object.hasOwn(state.dirtyStrings, key)) row.classList.add('is-dirty');
+    const summary = document.createElement('summary');
+    const keySpan = document.createElement('span');
+    keySpan.className = 'key';
+    keySpan.textContent = key;
+    const preview = document.createElement('span');
+    preview.className = 'preview';
+    preview.textContent = values[0] || '';
+    summary.append(keySpan, preview);
+    const langGrid = document.createElement('div');
+    langGrid.className = 'lang-grid';
+    LANG_LABELS.forEach((label, index) => {
+      const langRow = document.createElement('div');
+      langRow.className = 'lang-row';
+      const tag = document.createElement('span');
+      tag.textContent = label;
+      const textarea = document.createElement('textarea');
+      textarea.value = values[index] || '';
+      textarea.addEventListener('input', () => {
+        const next = currentStringValue(key).slice();
+        next[index] = textarea.value;
+        state.dirtyStrings[key] = next;
+        row.classList.add('is-dirty');
+        preview.textContent = next[0] || '';
       });
-      row.append(summary, langGrid);
-      stringList.append(row);
+      langRow.append(tag, textarea);
+      langGrid.append(langRow);
+    });
+    row.append(summary, langGrid);
+    return row;
+  }
+
+  function renderContent(filter = '') {
+    contentSectionsBox.replaceChildren();
+    const term = filter.trim().toLowerCase();
+    const slots = photoSlots();
+    const assignedKeys = new Set(CONTENT_SECTIONS.flatMap(section => section.keys));
+    const leftoverKeys = Object.keys(strings).filter(key => !assignedKeys.has(key)).sort();
+    const sections = [...CONTENT_SECTIONS, { id: 'lainnya', label: 'Lainnya', keys: leftoverKeys }];
+
+    for (const section of sections) {
+      const sectionSlots = term ? slots.filter(slot => slot.section === section.id && slot.label.toLowerCase().includes(term)) : slots.filter(slot => slot.section === section.id);
+      const sectionKeys = section.keys.filter(key => {
+        if (!term) return true;
+        const values = currentStringValue(key);
+        return (key + ' ' + values.join(' ')).toLowerCase().includes(term);
+      });
+      if (!sectionSlots.length && !sectionKeys.length) continue;
+
+      const details = document.createElement('details');
+      details.className = 'content-section';
+      details.open = true;
+      const summary = document.createElement('summary');
+      summary.textContent = section.label;
+      details.append(summary);
+
+      if (sectionSlots.length) {
+        const heading = document.createElement('p');
+        heading.className = 'subgroup-title';
+        heading.textContent = 'Foto';
+        const grid = document.createElement('div');
+        grid.className = 'photo-grid';
+        for (const slot of sectionSlots) grid.append(buildPhotoTile(slot));
+        details.append(heading, grid);
+      }
+      if (sectionKeys.length) {
+        const heading = document.createElement('p');
+        heading.className = 'subgroup-title';
+        heading.textContent = 'Teks';
+        const list = document.createElement('div');
+        list.className = 'string-list';
+        for (const key of sectionKeys) list.append(buildStringRow(key));
+        details.append(heading, list);
+      }
+      contentSectionsBox.append(details);
     }
   }
 
-  contentSearch.addEventListener('input', () => renderStringList(contentSearch.value));
+  contentSearch.addEventListener('input', () => renderContent(contentSearch.value));
 
   document.querySelector('#content-save').addEventListener('click', async () => {
     const items = [];
@@ -227,8 +287,7 @@
       }
       state.dirtyStrings = {};
       state.dirtyPhotos = {};
-      renderPhotoGrid();
-      renderStringList(contentSearch.value);
+      renderContent(contentSearch.value);
       contentStatus.textContent = 'Tersimpan — perubahan langsung berlaku di situs.';
     } catch (error) {
       contentStatus.textContent = error.message;
@@ -442,8 +501,7 @@
       contentStatus.textContent = error.message;
       contentStatus.classList.add('is-error');
     }
-    renderPhotoGrid();
-    renderStringList();
+    renderContent();
 
     try {
       const formResult = await call('getFormConfig');

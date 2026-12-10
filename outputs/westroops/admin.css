@@ -163,6 +163,25 @@ button.ghost:hover { background: #eee9d9; }
 
 .group-title { font: 800 1rem var(--body); margin: 22px 0 10px; color: #3a362e; }
 
+.content-section {
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 4px 16px 18px;
+  margin-bottom: 16px;
+  background: #fffdf6;
+}
+.content-section > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 14px 0;
+  font: 800 1.05rem var(--display);
+  color: #272318;
+}
+.content-section > summary::-webkit-details-marker { display: none; }
+.content-section > summary::before { content: '▾ '; color: var(--fire); }
+.content-section:not([open]) > summary::before { content: '▸ '; }
+.subgroup-title { font: 700 .8rem var(--body); text-transform: uppercase; letter-spacing: .04em; color: #8a8372; margin: 14px 0 8px; }
+
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
