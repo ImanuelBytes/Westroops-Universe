@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Westroops Universe, komunitas Pemuda &amp; Remaja GMIM Imanuel Jakarta Barat. Kenali kegiatan, jadwal ibadah, dan cerita kami.">
+  <meta name="theme-color" content="#171713">
+  <title>Westroops Universe · Pemuda &amp; Remaja GMIM Imanuel Jakarta Barat</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./content.js" defer></script>
+  <script src="./locales.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="flag-id" viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#ce1126" d="M0 0h30v10H0z"/></symbol>
+    <symbol id="flag-en" viewBox="0 0 30 20"><path fill="#012169" d="M0 0h30v20H0z"/><path d="m0 0 30 20M30 0 0 20" stroke="#fff" stroke-width="4"/><path d="m0 0 30 20M30 0 0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.6"/></symbol>
+    <symbol id="flag-zh" viewBox="0 0 30 20"><path fill="#de2910" d="M0 0h30v20H0z"/><path fill="#ffde00" d="m5 2 .7 2h2.2L6.1 5.3l.7 2.1L5 6.1 3.2 7.4l.7-2.1L2.1 4h2.2z m5-1.2.3.7.8.1-.6.5.2.8-.7-.5-.7.4.3-.7-.6-.6.8.1z m2 2 .3.7.8.1-.6.5.2.8-.7-.5-.7.4.3-.7-.6-.6.8.1z m0 3 .3.7.8.1-.6.5.2.8-.7-.5-.7.4.3-.7-.6-.6.8.1z m-2 2 .3.7.8.1-.6.5.2.8-.7-.5-.7.4.3-.7-.6-.6.8.1z"/></symbol>
+    <symbol id="flag-es" viewBox="0 0 30 20"><path fill="#aa151b" d="M0 0h30v20H0z"/><path fill="#f1bf00" d="M0 5h30v10H0z"/><path fill="#aa151b" d="M7 7h4v4q-2 4-4 0z"/><path fill="#fff" d="M9.2 8h1.4v2.5l-1.4 1z"/></symbol>
+    <symbol id="flag-ja" viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></symbol>
+    <symbol id="flag-it" viewBox="0 0 30 20"><path fill="#009246" d="M0 0h10v20H0z"/><path fill="#fff" d="M10 0h10v20H10z"/><path fill="#ce2b37" d="M20 0h10v20H20z"/></symbol>
+    <symbol id="icon-social" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m7.5 11 9-5m-9 7 9 5"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/></symbol>
+    <symbol id="icon-youtube" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M21.6 6c-.3-1-1.1-1.7-2.1-2C17.6 3.6 12 3.6 12 3.6S6.4 3.6 4.5 4C3.5 4.3 2.7 5 2.4 6 2 7.9 2 12 2 12s0 4.1.4 6c.3 1 1.1 1.7 2.1 2 1.9.4 7.5.4 7.5.4s5.6 0 7.5-.4c1-.3 1.8-1 2.1-2 .4-1.9.4-6 .4-6s0-4.1-.4-6ZM10 15.5v-7L16 12l-6 3.5Z"/></symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="icon-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M15 2h3c.2 2.1 1.5 3.8 4 4.2v3.1a8.2 8.2 0 0 1-4-1.4v7.7a6.4 6.4 0 1 1-6.4-6.4c.4 0 .8 0 1.2.1v3.2a3.3 3.3 0 1 0 2.2 3.1z"/></symbol>
+    <symbol id="icon-newcomer" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M18 7v6m-3-3h6"/><circle cx="9" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </svg>
+  <a class="skip-link" href="#utama" data-i18n="skip">Lewati ke isi</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="#beranda" class="brand" aria-label="Westroops, beranda" data-i18n-label="brandHome"><img src="./assets/logo.png" width="1080" height="1080" alt="Westroops"></a>
+      <details class="language-picker">
+        <summary aria-label="Language" data-i18n-label="language"><svg aria-hidden="true"><use class="current-flag" href="#flag-en"/></svg></summary>
+        <div class="language-flags" role="group" aria-label="Language" data-i18n-label="language">
+          <button type="button" data-language="en" aria-label="English"><svg aria-hidden="true"><use href="#flag-en"/></svg></button>
+          <button type="button" data-language="id" aria-label="Bahasa Indonesia"><svg aria-hidden="true"><use href="#flag-id"/></svg></button>
+          <button type="button" data-language="zh" aria-label="简体中文"><svg aria-hidden="true"><use href="#flag-zh"/></svg></button>
+          <button type="button" data-language="es" aria-label="Español"><svg aria-hidden="true"><use href="#flag-es"/></svg></button>
+          <button type="button" data-language="ja" aria-label="日本語"><svg aria-hidden="true"><use href="#flag-ja"/></svg></button>
+          <button type="button" data-language="it" aria-label="Italiano"><svg aria-hidden="true"><use href="#flag-it"/></svg></button>
+        </div>
+      </details>
+      <button class="menu-toggle" type="button" aria-controls="menu-utama" aria-expanded="false" aria-label="Buka menu"><span></span></button>
+      <nav class="main-nav" id="menu-utama" aria-label="Menu utama" data-i18n-label="mainNav">
+        <a href="#beranda" data-i18n="home">Beranda</a>
+        <a href="#kegiatan" data-i18n="activities">Kegiatan</a>
+        <a href="#tentang" data-i18n="about">Tentang Kami</a>
+        <a href="#memori" data-i18n="memories">Memori</a>
+      </nav>
+    </div>
+  </header>
+  <button class="newcomer-button" type="button" aria-haspopup="dialog" aria-controls="census-dialog">
+    <span class="newcomer-icon"><svg aria-hidden="true"><use href="#icon-newcomer"/></svg></span>
+    <span class="newcomer-bubble" data-i18n="newcomer">Saya baru disini</span>
+  </button>
+
+  <main id="utama">
+    <section class="hero" id="beranda" aria-labelledby="judul">
+      <div class="hero-media"></div>
+      <div class="shell hero-inner">
+        <div class="hero-title">
+          <h1 id="judul"><span data-i18n="welcome">Welcome to</span> Westroops <em>Universe</em></h1>
+        </div>
+      </div>
+      <button class="hero-sound" type="button" aria-label="Aktifkan suara" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="sound-waves" d="M16 9a4 4 0 0 1 0 6m3-8a7 7 0 0 1 0 10"/>
+          <path class="sound-cross" d="m16 10 5 5m0-5-5 5"/>
+        </svg>
+      </button>
+    </section>
+
+    <div class="theme" aria-label="Tema tahunan: Faith in Action" data-i18n-label="annualTheme" role="group">
+      <div class="theme-belt" aria-hidden="true">
+        <div class="theme-group"><span>Faith in Action</span><b>✳</b><span>Faith in Action</span><b>✳</b><span>Faith in Action</span><b>✳</b><span>Faith in Action</span><b>✳</b></div>
+        <div class="theme-group"><span>Faith in Action</span><b>✳</b><span>Faith in Action</span><b>✳</b><span>Faith in Action</span><b>✳</b><span>Faith in Action</span><b>✳</b></div>
+      </div>
+    </div>
+
+    <section id="kegiatan" class="events" aria-labelledby="judul-kegiatan">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="judul-kegiatan" data-i18n="activities">Kegiatan</h2>
+          <div class="controls" aria-label="Kontrol carousel kegiatan" data-i18n-label="activityControls">
+            <button type="button" class="control previous" data-event-prev aria-controls="daftar-kegiatan" aria-label="Kegiatan sebelumnya" data-i18n-label="previousActivity"><span aria-hidden="true"></span></button>
+            <button type="button" class="control next" data-event-next aria-controls="daftar-kegiatan" aria-label="Kegiatan berikutnya" data-i18n-label="nextActivity"><span aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div class="activity-tabs" role="group" aria-label="Kategori kegiatan" data-i18n-label="activityCategories"></div>
+        <div class="event-track" id="daftar-kegiatan" role="region" aria-label="Daftar kegiatan" data-i18n-label="activities" tabindex="0"></div>
+      </div>
+    </section>
+
+    <section id="tentang" class="about" aria-labelledby="judul-tentang">
+      <div class="about-intro">
+        <div class="shell about-inner">
+          <p class="about-copy" data-i18n="aboutCopy">Kenali pengurus Pemuda &amp; Remaja GMIM Imanuel Jakarta Barat. Kami beribadah, berteman, dan melayani bersama.</p>
+          <h2 id="judul-tentang"><span data-i18n="aboutLead">About</span> <em>Westroopers</em></h2>
+        </div>
+      </div>
+      <div class="shell board"></div>
+    </section>
+
+    <section id="memori" class="memories" aria-labelledby="judul-memori">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="judul-memori" data-i18n="memoryTitle">Memori Westroops</h2>
+        </div>
+        <div class="memory-tabs" role="group" aria-label="Kategori memori" data-i18n-label="memoryCategories"></div>
+        <div class="memory-grid" id="daftar-memori" role="region" aria-label="Galeri foto" data-i18n-label="gallery" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <a href="#beranda" class="brand footer-brand" aria-label="Westroops, beranda" data-i18n-label="brandHome"><img src="./assets/logo.png" width="1080" height="1080" alt="Westroops"></a>
+        <p data-i18n="community">Pemuda &amp; Remaja GMIM Imanuel Jakarta Barat</p>
+      </div>
+      <div class="footer-links">
+        <nav aria-label="Menu kaki halaman" data-i18n-label="footerNav">
+          <a href="#beranda" data-i18n="home">Beranda</a>
+          <a href="#kegiatan" data-i18n="activities">Kegiatan</a>
+          <a href="#tentang" data-i18n="about">Tentang Kami</a>
+          <a href="#memori" data-i18n="memories">Memori</a>
+        </nav>
+        <a class="footer-address" href="https://share.google/osekBMPYmOlJ0ODia" target="_blank" rel="noopener">Bina Bangsa School (Lt. 6), Jl. Arjuna Selatan, No. 87, Kebon Jeruk, Jakarta Barat</a>
+      </div>
+    </div>
+    <div class="footer-base"><div class="shell">© ImanuelBytes 2026</div></div>
+  </footer>
+
+  <details class="social-dock">
+    <summary><svg aria-hidden="true"><use href="#icon-social"/></svg><span data-i18n="socialTitle">Our Social Media</span></summary>
+    <nav class="social-links" aria-label="Social media" data-i18n-label="socialNav">
+      <a href="https://www.youtube.com/@westroopsworship" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#icon-youtube"/></svg></a>
+      <a href="https://www.instagram.com/youth_imanueljakbar/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#icon-instagram"/></svg></a>
+      <a href="https://www.tiktok.com/@youth_imanueljakbar" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#icon-tiktok"/></svg></a>
+    </nav>
+  </details>
+
+  <dialog id="census-dialog" class="census-dialog" aria-labelledby="census-dialog-title">
+    <div class="census-dialog-head">
+      <h2 id="census-dialog-title" data-i18n="censusTitle">Sensus Westroops</h2>
+      <button type="button" class="control close" data-census-close aria-label="Close census form" data-i18n-label="closeCensus" autofocus><span aria-hidden="true"></span></button>
+    </div>
+    <div class="census-frame"></div>
+  </dialog>
+
+  <dialog class="event-dialog" aria-labelledby="event-title" aria-describedby="event-copy">
+    <div class="event-dialog-inner">
+      <button type="button" class="control close" data-event-close aria-label="Tutup detail kegiatan" data-i18n-label="closeActivity" autofocus><span aria-hidden="true"></span></button>
+      <div class="event-details">
+        <h2 id="event-title"></h2>
+        <p class="schedule" id="event-schedule" hidden></p>
+        <p id="event-copy"></p>
+        <section class="event-extra" aria-labelledby="event-extra-title">
+          <div class="event-extra-head">
+            <h3 id="event-extra-title"></h3>
+            <div class="controls">
+              <button type="button" class="control previous" data-extra-prev aria-controls="event-extra-content"><span aria-hidden="true"></span></button>
+              <button type="button" class="control next" data-extra-next aria-controls="event-extra-content"><span aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <div id="event-extra-content" aria-live="polite"></div>
+        </section>
+      </div>
+      <aside class="service-replay" aria-labelledby="service-replay-title" hidden>
+        <h3 id="service-replay-title" data-i18n="latestReplay">Latest worship livestream</h3>
+        <p class="service-replay-date"></p>
+        <div class="service-player"></div>
+        <a class="history-video replay-link" target="_blank" rel="noopener" data-i18n="openReplay">Watch on YouTube</a>
+      </aside>
+    </div>
+  </dialog>
+
+  <dialog class="profile-dialog" aria-labelledby="profile-name">
+    <div class="profile-sheet">
+      <button type="button" class="control close" data-profile-close aria-label="Tutup profil" data-i18n-label="closeProfile" autofocus><span aria-hidden="true"></span></button>
+      <div class="profile-photo"></div>
+      <div class="profile-main">
+        <p class="profile-group"></p>
+        <h2 id="profile-name"></h2>
+        <p class="profile-full-name" hidden></p>
+        <p class="profile-role"></p>
+        <dl class="profile-facts">
+          <dt data-i18n="age">Umur</dt><dd class="profile-age"></dd>
+          <dt class="member-profile-label" hidden data-i18n="domicile">Domisili</dt><dd class="profile-domicile" hidden></dd>
+          <dt class="member-profile-label" hidden data-i18n="churchOrigin">Asal gereja</dt><dd class="profile-church" hidden></dd>
+          <dt class="member-profile-label" hidden data-i18n="interests">Minat &amp; bakat</dt><dd class="profile-interests" hidden></dd>
+          <dt class="profile-focus-label" hidden data-i18n="focus">Fokus pelayanan</dt><dd class="profile-focus" hidden></dd>
+        </dl>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="lightbox" aria-labelledby="photo-caption">
+    <div class="lightbox-controls">
+      <button type="button" class="control previous" data-photo-prev aria-label="Foto sebelumnya" data-i18n-label="previousPhoto"><span aria-hidden="true"></span></button>
+      <button type="button" class="control next" data-photo-next aria-label="Foto berikutnya" data-i18n-label="nextPhoto"><span aria-hidden="true"></span></button>
+      <button type="button" class="control close" data-close aria-label="Tutup foto" data-i18n-label="closePhoto" autofocus><span aria-hidden="true"></span></button>
+    </div>
+    <figure>
+      <img alt="">
+      <figcaption id="photo-caption" aria-live="polite"></figcaption>
+    </figure>
+  </dialog>
+</body>
+</html>
