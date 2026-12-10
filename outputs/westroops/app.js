@@ -504,6 +504,7 @@ eventDialog.addEventListener('click', event => {
 });
 
 const boardPanels = document.querySelector('.board');
+const boardImages = new Map();
 const profile = document.querySelector('.profile-dialog');
 
 function makePortrait(member, alt) {
@@ -643,6 +644,7 @@ for (const [index, group] of board.entries()) {
     card.setAttribute('aria-haspopup', 'dialog');
     card.dataset.profileName = member.nama;
     const image = makeImage(member.foto, '');
+    boardImages.set(member.nama, image);
     const info = document.createElement('span');
     info.className = 'profile-card-info';
     const role = document.createElement('small');
@@ -835,3 +837,57 @@ window.setInterval(() => {
   if (!document.hidden) loadMemberDirectory();
 }, 60000);
 connectCarousel(eventTrack, document.querySelector('[data-event-prev]'), document.querySelector('[data-event-next]'));
+
+function slugifyName(value) {
+  return String(value).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+
+async function loadContentOverrides() {
+  try {
+    const response = await fetch('/api/content', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({action: 'getContent'}),
+    });
+    if (!response.ok) return;
+    const {strings: overrideStrings, photos} = await response.json();
+    if (overrideStrings) Object.assign(strings, overrideStrings);
+    if (photos) {
+      if (photos['hero.photo']) {
+        // heroMedia.photo is copied by value into the AWAKEN event card and the AWAKEN 5.0 memori entry at load time, so every copy needs updating.
+        const url = photos['hero.photo'].url;
+        heroMedia.photo = url;
+        heroPhoto.src = url;
+        const awakenEvent = kegiatanKategori[1]?.kegiatan.find(item => item.title === 'AWAKEN');
+        if (awakenEvent) awakenEvent.photo = url;
+        const awakenMemori = memori.find(item => item.id === 'awaken-5');
+        if (awakenMemori) awakenMemori.photo = url;
+      }
+      for (const group of board) {
+        for (const member of group.anggota) {
+          const override = photos['member.' + slugifyName(member.nama)];
+          if (!override) continue;
+          member.foto = override.url;
+          boardImages.get(member.nama)?.setAttribute('src', override.url);
+        }
+      }
+      for (const item of memori) {
+        const override = photos['memori.' + item.id];
+        if (override) item.photo = override.url;
+      }
+    }
+    applyLanguage();
+  } catch {
+    // Keep the static default content if overrides are unavailable.
+  }
+}
+
+loadContentOverrides();
+
+fetch('/api/content', {
+  method: 'POST',
+  headers: {'Content-Type': 'application/json'},
+  body: JSON.stringify({action: 'track', detail: location.pathname}),
+}).catch(() => {
+  // Usage tracking must never block the visitor experience.
+});

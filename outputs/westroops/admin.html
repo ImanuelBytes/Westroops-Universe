@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Console · Westroops Universe</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./admin.css">
+</head>
+<body class="admin-body">
+
+<div id="login-screen" class="admin-login">
+  <form id="login-form" class="login-card" autocomplete="off">
+    <span class="eyebrow">WESTROOPS UNIVERSE</span>
+    <h1>Admin Console</h1>
+    <p class="hint">Masuk untuk mengelola konten, form sensus, dan log aktivitas situs.</p>
+    <label>Username
+      <input type="text" name="username" required autocomplete="username">
+    </label>
+    <label>Password
+      <input type="password" name="password" required autocomplete="current-password">
+    </label>
+    <p class="error" id="login-error" hidden></p>
+    <button type="submit">Masuk</button>
+  </form>
+</div>
+
+<div id="app-screen" class="admin-app" hidden>
+  <aside class="admin-sidebar">
+    <div class="brand">
+      <span class="eyebrow">WESTROOPS</span>
+      <strong>Admin Console</strong>
+    </div>
+    <nav class="admin-nav">
+      <button type="button" class="nav-item is-active" data-panel="content">Konten Situs</button>
+      <button type="button" class="nav-item" data-panel="form">Form Sensus</button>
+      <button type="button" class="nav-item" data-panel="users" id="nav-users">Pengguna</button>
+      <button type="button" class="nav-item" data-panel="audit">Log Aktivitas</button>
+    </nav>
+    <div class="session-box">
+      <span id="session-user">–</span>
+      <span class="role-chip" id="session-role">–</span>
+      <button type="button" id="logout-button">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+
+    <section class="admin-panel is-active" data-panel="content">
+      <header class="panel-head">
+        <h2>Konten Situs</h2>
+        <p>Ubah judul, subjudul, caption, dan foto yang tampil di seluruh website. Perubahan langsung berlaku setelah disimpan.</p>
+      </header>
+
+      <div class="panel-toolbar">
+        <input type="search" id="content-search" placeholder="Cari teks berdasarkan key atau isi…">
+        <span class="status" id="content-status"></span>
+        <button type="button" id="content-save" class="primary">Simpan Perubahan</button>
+      </div>
+
+      <h3 class="group-title">Foto</h3>
+      <div class="photo-grid" id="photo-grid"></div>
+
+      <h3 class="group-title">Teks (judul, subjudul, caption, label)</h3>
+      <div class="string-list" id="string-list"></div>
+    </section>
+
+    <section class="admin-panel" data-panel="form">
+      <header class="panel-head">
+        <h2>Form Sensus Westroops</h2>
+        <p>Atur link WhatsApp Community, pilihan minat &amp; bakat, dan pertanyaan tambahan pada form sensus.</p>
+      </header>
+
+      <div class="form-block">
+        <label>Link WhatsApp Community
+          <input type="url" id="form-whatsapp" placeholder="https://chat.whatsapp.com/...">
+        </label>
+        <p class="hint">Ditampilkan sebagai QR code pada pop-up setelah sensus berhasil dikirim.</p>
+      </div>
+
+      <div class="form-block">
+        <h3 class="group-title">Pilihan Minat &amp; Bakat</h3>
+        <div id="interest-list" class="tag-editor"></div>
+        <button type="button" id="interest-add" class="ghost">+ Tambah pilihan</button>
+      </div>
+
+      <div class="form-block">
+        <h3 class="group-title">Pertanyaan Tambahan</h3>
+        <div id="extra-question-list"></div>
+        <button type="button" id="extra-add" class="ghost">+ Tambah pertanyaan</button>
+      </div>
+
+      <div class="panel-toolbar">
+        <span class="status" id="form-status"></span>
+        <button type="button" id="form-save" class="primary">Simpan Form</button>
+      </div>
+    </section>
+
+    <section class="admin-panel" data-panel="users">
+      <header class="panel-head">
+        <h2>Pengguna Admin</h2>
+        <p>Hanya role <strong>admin</strong> yang bisa menambah atau menghapus pengguna.</p>
+      </header>
+
+      <form id="user-add-form" class="form-block inline">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password (min. 8 karakter)" required>
+        <select name="role">
+          <option value="editor">editor</option>
+          <option value="admin">admin</option>
+        </select>
+        <button type="submit" class="primary">Tambah</button>
+      </form>
+      <p class="error" id="user-error" hidden></p>
+
+      <table class="data-table" id="user-table">
+        <thead><tr><th>Username</th><th>Role</th><th>Dibuat</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="admin-panel" data-panel="audit">
+      <header class="panel-head">
+        <h2>Log Aktivitas</h2>
+        <p>Tercatat otomatis di spreadsheet sensus (tab "Activity Log"): kunjungan halaman, login admin, dan perubahan konten/form.</p>
+      </header>
+      <div class="panel-toolbar">
+        <button type="button" id="audit-refresh" class="ghost">Muat ulang</button>
+      </div>
+      <table class="data-table" id="audit-table">
+        <thead><tr><th>Waktu (WIB)</th><th>Tipe</th><th>Oleh</th><th>Detail</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<script src="./locales.js"></script>
+<script src="./content.js"></script>
+<script src="./admin.js"></script>
+</body>
+</html>

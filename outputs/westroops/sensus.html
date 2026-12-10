@@ -190,16 +190,9 @@
       </label>
       <fieldset>
         <legend>Minat &amp; bakat</legend>
-        <div class="choices">
-          <label class="choice"><input type="checkbox" value="Musik"></label>
-          <label class="choice"><input type="checkbox" value="Menyanyi"></label>
-          <label class="choice"><input type="checkbox" value="Olahraga"></label>
-          <label class="choice"><input type="checkbox" value="Media & dokumentasi"></label>
-          <label class="choice"><input type="checkbox" value="Seni & desain"></label>
-          <label class="choice"><input type="checkbox" value="Pelayanan sosial"></label>
-          <label class="choice"><input type="checkbox" value="Lainnya"></label>
-        </div>
+        <div class="choices" id="interest-choices"></div>
       </fieldset>
+      <div class="wide" id="extra-questions"></div>
       <label class="wide">Ngana pe foto paling gaga
         <div class="upload" id="upload-drop" tabindex="0" role="button" aria-label="Pilih foto">
           <span class="upload-icon">📸</span>
@@ -229,8 +222,14 @@
   </div>
 
   <script>
-    // TODO: ganti dengan link WhatsApp Community asli begitu tersedia.
-    const WHATSAPP_COMMUNITY_LINK = 'https://chat.whatsapp.com/PLACEHOLDER-GANTI-LINK-INI';
+    // Diganti otomatis dari konfigurasi admin (adminSaveFormConfig); ini hanya fallback bila server belum menjawab.
+    let WHATSAPP_COMMUNITY_LINK = 'https://chat.whatsapp.com/PLACEHOLDER-GANTI-LINK-INI';
+    const DEFAULT_INTERESTS = ['Musik', 'Menyanyi', 'Olahraga', 'Media & dokumentasi', 'Seni & desain', 'Pelayanan sosial', 'Lainnya'];
+    const INTEREST_EMOJI = {
+      'Musik': '🎸', 'Menyanyi': '🎤', 'Olahraga': '⚽', 'Media & dokumentasi': '🎬',
+      'Seni & desain': '🎨', 'Pelayanan sosial': '🤝', 'Lainnya': '✨',
+    };
+    let extraQuestions = [];
 
     const form = document.querySelector('#census-form');
     const field = form.elements;
@@ -239,25 +238,114 @@
     const maxPhoto = 5 * 1024 * 1024;
     const fileTypes = ['image/jpeg', 'image/png', 'image/webp'];
 
-    // Interest chips: mirror the hidden checkboxes as tappable pill buttons.
-    const interestFieldset = document.querySelector('fieldset');
-    const choicesBox = document.querySelector('.choices');
-    const interestEmoji = {
-      'Musik': '🎸', 'Menyanyi': '🎤', 'Olahraga': '⚽', 'Media & dokumentasi': '🎬',
-      'Seni & desain': '🎨', 'Pelayanan sosial': '🤝', 'Lainnya': '✨',
-    };
-    for (const box of form.querySelectorAll('.choice input[type=checkbox]')) {
-      const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'chip';
-      chip.setAttribute('aria-pressed', 'false');
-      chip.textContent = (interestEmoji[box.value] || '•') + ' ' + box.value;
-      chip.addEventListener('click', () => {
-        box.checked = !box.checked;
-        chip.setAttribute('aria-pressed', String(box.checked));
-      });
-      choicesBox.append(chip);
+    const choicesBox = document.querySelector('#interest-choices');
+    function buildInterestChips(interests) {
+      choicesBox.replaceChildren();
+      for (const value of interests) {
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.value = value;
+        box.className = 'choice';
+        box.hidden = true;
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'chip';
+        chip.setAttribute('aria-pressed', 'false');
+        chip.textContent = (INTEREST_EMOJI[value] || '•') + ' ' + value;
+        chip.addEventListener('click', () => {
+          box.checked = !box.checked;
+          chip.setAttribute('aria-pressed', String(box.checked));
+        });
+        choicesBox.append(box, chip);
+      }
     }
+    buildInterestChips(DEFAULT_INTERESTS);
+
+    const extraBox = document.querySelector('#extra-questions');
+    function buildExtraQuestions(questions) {
+      extraQuestions = questions;
+      extraBox.replaceChildren();
+      for (const question of questions) {
+        if (!question.key || !question.label) continue;
+        if (question.type === 'select') {
+          const label = document.createElement('label');
+          label.className = 'wide';
+          label.append(question.label);
+          const select = document.createElement('select');
+          select.dataset.extraKey = question.key;
+          select.required = Boolean(question.required);
+          select.append(new Option('Pilih salah satu', ''));
+          for (const option of question.options || []) select.append(new Option(option, option));
+          label.append(select);
+          extraBox.append(label);
+        } else if (question.type === 'choice') {
+          const fieldset = document.createElement('fieldset');
+          fieldset.className = 'wide';
+          const legend = document.createElement('legend');
+          legend.textContent = question.label;
+          const choices = document.createElement('div');
+          choices.className = 'choices';
+          choices.dataset.extraKey = question.key;
+          for (const option of question.options || []) {
+            const box = document.createElement('input');
+            box.type = 'checkbox';
+            box.value = option;
+            box.hidden = true;
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'chip';
+            chip.setAttribute('aria-pressed', 'false');
+            chip.textContent = option;
+            chip.addEventListener('click', () => {
+              box.checked = !box.checked;
+              chip.setAttribute('aria-pressed', String(box.checked));
+            });
+            choices.append(box, chip);
+          }
+          fieldset.append(legend, choices);
+          extraBox.append(fieldset);
+        } else {
+          const label = document.createElement('label');
+          label.className = 'wide';
+          label.append(question.label);
+          const input = document.createElement(question.type === 'textarea' ? 'textarea' : 'input');
+          if (question.type !== 'textarea') input.type = 'text';
+          input.dataset.extraKey = question.key;
+          input.maxLength = 500;
+          input.required = Boolean(question.required);
+          label.append(input);
+          extraBox.append(label);
+        }
+      }
+    }
+
+    function collectExtraAnswers() {
+      const answers = {};
+      for (const question of extraQuestions) {
+        if (!question.key) continue;
+        if (question.type === 'choice') {
+          const group = extraBox.querySelector('[data-extra-key="' + CSS.escape(question.key) + '"]');
+          answers[question.key] = group ? [...group.querySelectorAll('input:checked')].map(box => box.value).join('|') : '';
+        } else {
+          const control = extraBox.querySelector('[data-extra-key="' + CSS.escape(question.key) + '"]');
+          answers[question.key] = control ? control.value : '';
+        }
+      }
+      return answers;
+    }
+
+    fetch('/api/content', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({action: 'getFormConfig'}),
+    }).then(response => response.json()).then(config => {
+      if (!config?.ok) return;
+      if (Array.isArray(config.interests) && config.interests.length) buildInterestChips(config.interests);
+      if (config.whatsappLink) WHATSAPP_COMMUNITY_LINK = config.whatsappLink;
+      if (Array.isArray(config.extraQuestions)) buildExtraQuestions(config.extraQuestions);
+    }).catch(() => {
+      // Form tetap bisa dipakai dengan pengaturan default di atas.
+    });
 
     // Photo upload: clickable/drag area with live preview.
     const uploadBox = document.querySelector('#upload-drop');
@@ -352,7 +440,7 @@
         message('Pilih foto JPG, PNG, atau WebP dengan ukuran maksimal 5 MB.', true);
         return;
       }
-      field.minat.value = [...form.querySelectorAll('input[type=checkbox]:checked')].map(box => box.value).join('|');
+      field.minat.value = [...choicesBox.querySelectorAll('input[type=checkbox]:checked')].map(box => box.value).join('|');
       submit.disabled = true;
       message('Mengirim jawaban…');
       try {
@@ -366,6 +454,7 @@
           domisili: field.domisili.value,
           gereja: field.gereja.value,
           minat: field.minat.value,
+          extra: JSON.stringify(collectExtraAnswers()),
         };
         if (file) {
           payload.fotoBase64 = await readAsBase64(file);

@@ -152,12 +152,50 @@ async function serveCensus(req, res, pathname) {
   }
 }
 
+const ADMIN_ACTIONS = new Set([
+  'adminLogin', 'adminLogout', 'adminListUsers', 'adminAddUser', 'adminDeleteUser',
+  'adminSaveContent', 'adminSaveFormConfig', 'adminAuditLog', 'adminUploadPhoto',
+]);
+const PUBLIC_ACTIONS = new Set(['getContent', 'getFormConfig', 'track']);
+
+async function censusCall(action, extra) {
+  const {url, token} = JSON.parse(await readFile(censusConnectionPath, 'utf8'));
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url) || !/^[a-f0-9]{64}$/.test(token)) {
+    throw Error('Census connection is not configured');
+  }
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({token, action, ...extra}),
+    signal: AbortSignal.timeout(25000),
+  });
+  if (!response.ok) throw Error('Census service unavailable');
+  return response.json();
+}
+
+async function serveContent(req, res, pathname) {
+  if (req.headers['sec-fetch-site'] === 'cross-site') return res.writeHead(403, privateHeaders).end();
+  if (req.method !== 'POST') return res.writeHead(405, {...privateHeaders, Allow: 'POST'}).end();
+  try {
+    const body = await readJsonBody(req, 10 * 1024 * 1024);
+    const action = String(body.action || '');
+    if (!ADMIN_ACTIONS.has(action) && !PUBLIC_ACTIONS.has(action)) return res.writeHead(400, privateHeaders).end();
+    const {action: _drop, ...rest} = body;
+    rest.userAgent = String(req.headers['user-agent'] || '').slice(0, 200);
+    const result = await censusCall(action, rest);
+    return res.writeHead(200, {...privateHeaders, 'Content-Type': 'application/json'}).end(JSON.stringify(result));
+  } catch {
+    return res.writeHead(503, privateHeaders).end();
+  }
+}
+
 http.createServer(async (req,res)=>{
   try {
     if (!isAuthorized(req)) return res.writeHead(401, authHeaders).end('Butuh login untuk melihat preview ini.');
     const url = new URL(req.url, 'http://127.0.0.1');
     if (url.pathname === '/api/roster' || url.pathname.startsWith('/api/roster/')) return await serveRoster(req, res, url.pathname);
     if (url.pathname.startsWith('/api/census/')) return await serveCensus(req, res, url.pathname);
+    if (url.pathname === '/api/content') return await serveContent(req, res, url.pathname);
     const path = resolve(root, '.' + decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
     if (!path.startsWith(root + sep)) return res.writeHead(404).end();
     const bytes = await readFile(path);
