@@ -200,6 +200,12 @@
       <label class="wide"><span data-i18n="gerejaLabel">Asal gereja</span>
         <input name="gereja" type="text" maxlength="160" required data-i18n-placeholder="gerejaPlaceholder" placeholder="Nama gereja asal">
       </label>
+      <label><span data-i18n="emailLabel">Email</span>
+        <input name="email" type="email" autocomplete="email" maxlength="160" required data-i18n-placeholder="emailPlaceholder" placeholder="nama@email.com">
+      </label>
+      <label><span data-i18n="hpLabel">No. HP Aktif</span>
+        <input name="hp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required data-i18n-placeholder="hpPlaceholder" placeholder="08xxxxxxxxxx">
+      </label>
       <fieldset>
         <legend data-i18n="interestsLegend">Minat &amp; bakat</legend>
         <div class="choices" id="interest-choices"></div>
@@ -274,11 +280,17 @@
       domisiliPlaceholder: { id: 'Jalan, RT/RW, kelurahan…', en: 'Street, RT/RW, kelurahan…', zh: '街道、RT/RW、行政村…', es: 'Calle, RT/RW, kelurahan…', ja: '通り、RT/RW、行政区…', it: 'Via, RT/RW, kelurahan…' },
       gerejaLabel: { id: 'Asal gereja', en: 'Home church', zh: '原教会', es: 'Iglesia de origen', ja: '出身教会', it: 'Chiesa di provenienza' },
       gerejaPlaceholder: { id: 'Nama gereja asal', en: 'Name of your home church', zh: '原教会名称', es: 'Nombre de tu iglesia de origen', ja: '出身教会の名称', it: 'Nome della chiesa di provenienza' },
+      emailLabel: { id: 'Email', en: 'Email', zh: '电子邮箱', es: 'Correo electrónico', ja: 'メールアドレス', it: 'Email' },
+      emailPlaceholder: { id: 'nama@email.com', en: 'name@email.com', zh: 'nama@email.com', es: 'nombre@email.com', ja: 'nama@email.com', it: 'nome@email.com' },
+      hpLabel: { id: 'No. HP Aktif', en: 'Active Phone Number', zh: '常用手机号码', es: 'Número de teléfono activo', ja: '連絡可能な電話番号', it: 'Numero di telefono attivo' },
+      hpPlaceholder: { id: '08xxxxxxxxxx', en: '08xxxxxxxxxx', zh: '08xxxxxxxxxx', es: '08xxxxxxxxxx', ja: '08xxxxxxxxxx', it: '08xxxxxxxxxx' },
+      interestRequired: { id: 'Pilih minimal satu minat & bakat.', en: 'Please select at least one interest.', zh: '请至少选择一项兴趣与才艺。', es: 'Selecciona al menos un interés.', ja: '興味・特技を1つ以上選んでください。', it: 'Seleziona almeno un interesse.' },
+      photoRequired: { id: 'Foto wajib diunggah.', en: 'A photo is required.', zh: '请上传照片。', es: 'La foto es obligatoria.', ja: '写真のアップロードが必須です。', it: 'La foto è obbligatoria.' },
       interestsLegend: { id: 'Minat &amp; bakat', en: 'Interests &amp; talents', zh: '兴趣与才艺', es: 'Intereses y talentos', ja: '興味・特技', it: 'Interessi e talenti' },
       uploadLabel: { id: 'Ngana pe foto paling gaga', en: 'Your best photo', zh: '你的靓照', es: 'Tu mejor foto', ja: 'とっておきの写真', it: 'La tua foto migliore' },
       uploadAria: { id: 'Pilih foto', en: 'Choose photo', zh: '选择照片', es: 'Elegir foto', ja: '写真を選択', it: 'Scegli foto' },
       uploadHint: { id: 'Tap/drag foto ke sini — JPG, PNG, atau WebP, maks. 5 MB', en: 'Tap or drag a photo here — JPG, PNG, or WebP, max. 5 MB', zh: '点击或拖拽照片到此处 — JPG、PNG 或 WebP，最大 5 MB', es: 'Toca o arrastra una foto aquí — JPG, PNG o WebP, máx. 5 MB', ja: 'ここをタップするか写真をドラッグ — JPG・PNG・WebP、最大5MB', it: 'Tocca o trascina una foto qui — JPG, PNG o WebP, max. 5 MB' },
-      submitButton: { id: 'Kirim sensus', en: 'Submit census', zh: '提交普查', es: 'Enviar censo', ja: 'センサスを送信', it: 'Invia censimento' },
+      submitButton: { id: 'Submit', en: 'Submit', zh: '提交', es: 'Enviar', ja: '送信', it: 'Invia' },
       sending: { id: 'Mengirim jawaban…', en: 'Sending your answers…', zh: '正在提交…', es: 'Enviando tus respuestas…', ja: '送信中…', it: 'Invio delle risposte…' },
       submitSuccess: { id: 'Terima kasih! Jawaban sensus sudah tersimpan.', en: 'Thank you! Your census answers have been saved.', zh: '谢谢！你的普查答案已保存。', es: '¡Gracias! Tus respuestas del censo se han guardado.', ja: 'ありがとうございます！回答が保存されました。', it: 'Grazie! Le tue risposte sono state salvate.' },
       submitError: { id: 'Pengiriman gagal. Silakan coba lagi.', en: 'Submission failed. Please try again.', zh: '提交失败，请重试。', es: 'Error al enviar. Inténtalo de nuevo.', ja: '送信に失敗しました。もう一度お試しください。', it: 'Invio non riuscito. Riprova.' },
@@ -316,13 +328,13 @@
     applyCensusLanguage();
 
     // Diganti otomatis dari konfigurasi admin (adminSaveFormConfig); ini hanya fallback bila server belum menjawab.
-    let WHATSAPP_COMMUNITY_LINK = 'https://chat.whatsapp.com/PLACEHOLDER-GANTI-LINK-INI';
-    const DEFAULT_INTERESTS = ['Musik', 'Menyanyi', 'Olahraga', 'Media & dokumentasi', 'Seni & desain', 'Pelayanan sosial', 'Lainnya'];
+    let WHATSAPP_COMMUNITY_LINK = 'https://chat.whatsapp.com/KvZdprF1QDoJDdvL86POWy';
+    const DEFAULT_INTERESTS = ['Musik', 'Menyanyi', 'Olahraga', 'Media & dokumentasi', 'Seni & desain', 'Pelayanan sosial'];
     // Nilai (value) pilihan minat TETAP dalam Bahasa Indonesia apa adanya — itu yang tersimpan
     // di spreadsheet. Hanya label yang tampil ke pengunjung yang mengikuti bahasa situs.
     const INTEREST_ICON = {
       'Musik': 'icon-music', 'Menyanyi': 'icon-mic', 'Olahraga': 'icon-ball', 'Media & dokumentasi': 'icon-camera-video',
-      'Seni & desain': 'icon-palette', 'Pelayanan sosial': 'icon-handshake', 'Lainnya': 'icon-sparkle',
+      'Seni & desain': 'icon-palette', 'Pelayanan sosial': 'icon-handshake',
     };
     const INTEREST_LABEL_I18N = {
       'Musik': { id: 'Musik', en: 'Music', zh: '音乐', es: 'Música', ja: '音楽', it: 'Musica' },
@@ -331,7 +343,6 @@
       'Media & dokumentasi': { id: 'Media & dokumentasi', en: 'Media & documentation', zh: '媒体与记录', es: 'Medios y documentación', ja: 'メディア・記録', it: 'Media e documentazione' },
       'Seni & desain': { id: 'Seni & desain', en: 'Art & design', zh: '艺术与设计', es: 'Arte y diseño', ja: 'アート・デザイン', it: 'Arte e design' },
       'Pelayanan sosial': { id: 'Pelayanan sosial', en: 'Social outreach', zh: '社会服务', es: 'Servicio social', ja: '社会奉仕', it: 'Servizio sociale' },
-      'Lainnya': { id: 'Lainnya', en: 'Other', zh: '其他', es: 'Otro', ja: 'その他', it: 'Altro' },
     };
     function interestLabel(value) {
       const entry = INTEREST_LABEL_I18N[value];
@@ -555,12 +566,22 @@
 
     form.addEventListener('submit', async event => {
       event.preventDefault();
+      if (!form.reportValidity()) return;
       const file = field.foto.files?.[0];
-      if (file && (file.size > maxPhoto || !fileTypes.includes(file.type))) {
+      if (!file) {
+        message(ct('photoRequired'), true);
+        return;
+      }
+      if (file.size > maxPhoto || !fileTypes.includes(file.type)) {
         message(ct('photoError'), true);
         return;
       }
-      field.minat.value = [...choicesBox.querySelectorAll('input[type=checkbox]:checked')].map(box => box.value).join('|');
+      const checkedInterests = [...choicesBox.querySelectorAll('input[type=checkbox]:checked')];
+      if (!checkedInterests.length) {
+        message(ct('interestRequired'), true);
+        return;
+      }
+      field.minat.value = checkedInterests.map(box => box.value).join('|');
       submit.disabled = true;
       message(ct('sending'));
       try {
@@ -573,6 +594,8 @@
           lahir: field.lahir.value,
           domisili: field.domisili.value,
           gereja: field.gereja.value,
+          email: field.email.value,
+          hp: field.hp.value,
           minat: field.minat.value,
           extra: JSON.stringify(collectExtraAnswers()),
         };

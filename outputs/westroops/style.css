@@ -70,10 +70,10 @@ section:focus { outline: none; }
 .newcomer-button {
   position: fixed;
   z-index: 4;
-  top: calc(var(--header-height) + 14px);
+  bottom: max(14px, env(safe-area-inset-bottom));
   right: var(--side);
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   align-items: center;
   gap: 8px;
   padding: 0;
@@ -109,13 +109,13 @@ section:focus { outline: none; }
 .newcomer-bubble::before {
   content: "";
   position: absolute;
-  top: -5px;
+  bottom: -5px;
   left: 50%;
   width: 9px;
   height: 9px;
   background: inherit;
-  border-left: 1px solid #ffffff7a;
-  border-top: 1px solid #ffffff7a;
+  border-right: 1px solid #ffffff7a;
+  border-bottom: 1px solid #ffffff7a;
   transform: translateX(-50%) rotate(45deg);
 }
 .newcomer-button:hover .newcomer-icon, .newcomer-button:focus-visible .newcomer-icon {
