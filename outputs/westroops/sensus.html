@@ -143,92 +143,200 @@
   </style>
 </head>
 <body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1-2h6l1 2h2.5A1.5 1.5 0 0 1 20 8.5v9A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="icon-rocket" viewBox="0 0 24 24"><path d="M12 2.5c3 1.6 5 4.8 5 8.8 0 2-1 4.4-2.4 6l-2.6 2.7-2.6-2.7C8 13.7 7 11.3 7 9.3c0-4 2-7.2 5-8.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="9.3" r="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 16.5 6 19.5m9.5-3 2.5 3M9.5 20l1-2.3M14.5 20l-1-2.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="icon-music" viewBox="0 0 24 24"><path d="M9 17.5a2.5 2.5 0 1 1-2.5-2.5A2.5 2.5 0 0 1 9 17.5Zm0 0V5.5l9-2v11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15.5" cy="13.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="icon-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3.5M9 20.5h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="icon-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.8v4.3l3.6 2.6-1.4 4.2H9.8l-1.4-4.2L12 8.1M4.3 9.6l3.9 1.3M19.7 9.6l-3.9 1.3M7.4 19.6l1.6-4M16.6 19.6l-1.6-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-camera-video" viewBox="0 0 24 24"><rect x="3" y="6.5" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15 10 6-3v10l-6-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8 0 1 0 0 16c1 0 1.8-.7 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.7 1.8-1.7H16a4 3.6 0 0 0 4-3.6c0-3.6-3.6-6.6-8-6.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7.3" cy="11" r="1.1" fill="currentColor"/><circle cx="9.5" cy="7.2" r="1.1" fill="currentColor"/><circle cx="14.2" cy="6.7" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="icon-handshake" viewBox="0 0 24 24"><path d="m2.5 11 4-3.3a2 2 0 0 1 2.5 0L11 9.4M21.5 11l-4-3.3a2 2 0 0 0-2.5 0L13 9.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m7 10 3.2 2.8a1.6 1.6 0 0 0 2.2-.1l.1-.1a1.5 1.5 0 0 0 0-2.1L9.8 8M17 10l-3.2 2.8M5 9.5l-2.5 2.3 3.8 4.3a1.7 1.7 0 0 0 2.4.1M19 9.5l2.5 2.3-3.8 4.3a1.7 1.7 0 0 1-2.4.1l-2.6-2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-sparkle" viewBox="0 0 24 24"><path d="M12 3.5 13.4 9l5.5 1.4L13.4 12l-1.4 5.5L10.6 12 5.1 10.4 10.6 9Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M18.5 16.5 19.2 19l2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7Z" fill="currentColor"/></symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
   <main>
     <header>
       <span class="eyebrow">Westroops Universe</span>
-      <h1>Sensus Westroops</h1>
-      <p>Pemuda &amp; Remaja GMIM Imanuel Jakarta Barat — biar kami bisa kenal ngana lebih dekat ✨</p>
+      <h1 data-i18n="title">Sensus Westroops</h1>
+      <p data-i18n="subtitle">Pemuda &amp; Remaja GMIM Imanuel Jakarta Barat — biar kami bisa kenal ngana lebih dekat ✨</p>
     </header>
     <form id="census-form">
       <input type="hidden" name="token">
       <input type="hidden" name="minat">
-      <label class="wide">Timestamp (WIB)
+      <label class="wide"><span data-i18n="timestamp">Timestamp (WIB)</span>
         <input name="timestamp" type="text" readonly>
       </label>
-      <label class="wide">Nama lengkap
-        <input name="nama" type="text" autocomplete="name" maxlength="120" required placeholder="Nama sesuai KTP/akta">
+      <label class="wide"><span data-i18n="nameLabel">Nama lengkap</span>
+        <input name="nama" type="text" autocomplete="name" maxlength="120" required data-i18n-placeholder="namePlaceholder" placeholder="Nama sesuai KTP/akta">
       </label>
-      <label>Status jemaat
+      <label><span data-i18n="statusLabel">Status jemaat</span>
         <select name="status" required>
-          <option value="">Pilih status</option>
-          <option value="Jemaat Baru">Jemaat Baru</option>
-          <option value="Sudah Terdaftar Kolom">Sudah Terdaftar Kolom</option>
+          <option value="" data-i18n="statusPlaceholder">Pilih status</option>
+          <option value="Jemaat Baru" data-i18n="statusNew">Jemaat Baru</option>
+          <option value="Sudah Terdaftar Kolom" data-i18n="statusRegistered">Sudah Terdaftar Kolom</option>
         </select>
       </label>
-      <label id="column-field" hidden>Kolom
+      <label id="column-field" hidden><span data-i18n="kolomLabel">Kolom</span>
         <select name="kolom" disabled>
-          <option value="">Pilih kolom</option>
-          <option>Kolom 1</option><option>Kolom 2</option><option>Kolom 3</option>
-          <option>Kolom 4</option><option>Kolom 5</option><option>Kolom 6</option>
+          <option value="" data-i18n="kolomPlaceholder">Pilih kolom</option>
+          <option value="Kolom 1" data-i18n="kolom1">Kolom 1</option><option value="Kolom 2" data-i18n="kolom2">Kolom 2</option><option value="Kolom 3" data-i18n="kolom3">Kolom 3</option>
+          <option value="Kolom 4" data-i18n="kolom4">Kolom 4</option><option value="Kolom 5" data-i18n="kolom5">Kolom 5</option><option value="Kolom 6" data-i18n="kolom6">Kolom 6</option>
         </select>
       </label>
-      <label>Jenis kelamin
+      <label><span data-i18n="genderLabel">Jenis kelamin</span>
         <select name="gender" required>
-          <option value="">Pilih jenis kelamin</option>
-          <option>Laki-laki</option><option>Perempuan</option>
-          <option>Memilih untuk tidak menjawab</option>
+          <option value="" data-i18n="genderPlaceholder">Pilih jenis kelamin</option>
+          <option value="Laki-laki" data-i18n="genderMale">Laki-laki</option><option value="Perempuan" data-i18n="genderFemale">Perempuan</option>
+          <option value="Memilih untuk tidak menjawab" data-i18n="genderPreferNot">Memilih untuk tidak menjawab</option>
         </select>
       </label>
-      <label>Tanggal lahir
+      <label><span data-i18n="birthLabel">Tanggal lahir</span>
         <input name="lahir" type="date" autocomplete="bday" required>
       </label>
-      <label class="wide">Domisili (Alamat di Jakarta)
-        <textarea name="domisili" autocomplete="street-address" maxlength="500" required placeholder="Jalan, RT/RW, kelurahan…"></textarea>
+      <label class="wide"><span data-i18n="domisiliLabel">Domisili (Alamat di Jakarta)</span>
+        <textarea name="domisili" autocomplete="street-address" maxlength="500" required data-i18n-placeholder="domisiliPlaceholder" placeholder="Jalan, RT/RW, kelurahan…"></textarea>
       </label>
-      <label class="wide">Asal gereja
-        <input name="gereja" type="text" maxlength="160" required placeholder="Nama gereja asal">
+      <label class="wide"><span data-i18n="gerejaLabel">Asal gereja</span>
+        <input name="gereja" type="text" maxlength="160" required data-i18n-placeholder="gerejaPlaceholder" placeholder="Nama gereja asal">
       </label>
       <fieldset>
-        <legend>Minat &amp; bakat</legend>
+        <legend data-i18n="interestsLegend">Minat &amp; bakat</legend>
         <div class="choices" id="interest-choices"></div>
       </fieldset>
       <div class="wide" id="extra-questions"></div>
-      <label class="wide">Ngana pe foto paling gaga
-        <div class="upload" id="upload-drop" tabindex="0" role="button" aria-label="Pilih foto">
-          <span class="upload-icon">📸</span>
+      <label class="wide"><span data-i18n="uploadLabel">Ngana pe foto paling gaga</span>
+        <div class="upload" id="upload-drop" tabindex="0" role="button" data-i18n-aria-label="uploadAria" aria-label="Pilih foto">
+          <span class="upload-icon"><svg aria-hidden="true" width="28" height="28"><use href="#icon-camera"/></svg></span>
           <img class="upload-preview" alt="">
-          <span class="upload-hint">Tap/drag foto ke sini — JPG, PNG, atau WebP, maks. 5 MB</span>
+          <span class="upload-hint" data-i18n="uploadHint">Tap/drag foto ke sini — JPG, PNG, atau WebP, maks. 5 MB</span>
           <span class="upload-name" hidden></span>
           <input name="foto" type="file" accept="image/jpeg,image/png,image/webp">
         </div>
       </label>
-      <div class="form-actions"><button type="submit">Kirim sensus 🚀</button></div>
+      <div class="form-actions"><button type="submit"><svg aria-hidden="true" width="16" height="16" style="vertical-align:-3px;margin-right:6px"><use href="#icon-rocket"/></svg><span data-i18n="submitButton">Kirim sensus</span></button></div>
       <p class="status" role="status"></p>
     </form>
   </main>
 
   <div class="join-overlay" id="join-overlay">
     <div class="join-card" role="dialog" aria-modal="true" aria-labelledby="join-title">
-      <button type="button" class="join-close" id="join-close" aria-label="Tutup">✕</button>
-      <span class="eyebrow">Sensus terkirim 🎉</span>
-      <h2 id="join-title">Gaskeun, join komunitas!</h2>
-      <p>Scan QR di bawah buat langsung gabung WhatsApp Community Westroops — info kegiatan &amp; keseruan lainnya ada di situ.</p>
+      <button type="button" class="join-close" id="join-close" data-i18n-aria-label="closeAria" aria-label="Tutup">✕</button>
+      <span class="eyebrow"><svg aria-hidden="true" width="13" height="13" style="vertical-align:-2px;margin-right:4px"><use href="#icon-check-circle"/></svg><span data-i18n="joinEyebrow">Sensus terkirim</span></span>
+      <h2 id="join-title" data-i18n="joinTitle">Gaskeun, join komunitas!</h2>
+      <p data-i18n="joinBody">Scan QR di bawah buat langsung gabung WhatsApp Community Westroops — info kegiatan &amp; keseruan lainnya ada di situ.</p>
       <div class="qr-frame"><img id="join-qr" alt="QR code join WhatsApp Community Westroops"></div>
       <div class="join-actions">
-        <a class="join-primary" id="join-link" href="#" target="_blank" rel="noopener">Buka link WhatsApp</a>
-        <button type="button" class="join-secondary" id="join-later">Nanti saja</button>
+        <a class="join-primary" id="join-link" href="#" target="_blank" rel="noopener" data-i18n="joinOpenLink">Buka link WhatsApp</a>
+        <button type="button" class="join-secondary" id="join-later" data-i18n="joinLater">Nanti saja</button>
       </div>
     </div>
   </div>
 
   <script>
+    // --- Display-only translation layer. ---
+    // This only changes what editors/visitors SEE on this page; every value actually
+    // submitted to the census spreadsheet (status, gender, kolom, minat) stays the
+    // canonical Indonesian string below, matching existing spreadsheet data.
+    const CENSUS_LANG_TAGS = { id: 'id', en: 'en', zh: 'zh-Hans', es: 'es', ja: 'ja', it: 'it' };
+    const CENSUS_I18N = {
+      title: { id: 'Sensus Westroops', en: 'Westroops Census', zh: 'Westroops 普查', es: 'Censo Westroops', ja: 'ウェストループス センサス', it: 'Censo Westroops' },
+      subtitle: {
+        id: 'Pemuda &amp; Remaja GMIM Imanuel Jakarta Barat — biar kami bisa kenal ngana lebih dekat ✨',
+        en: 'Youth &amp; Teens of GMIM Imanuel Jakarta Barat — so we can get to know you better ✨',
+        zh: 'GMIM Imanuel Jakarta Barat 青年与少年事工 —— 让我们更了解你 ✨',
+        es: 'Jóvenes y adolescentes de GMIM Imanuel Jakarta Barat — para conocerte mejor ✨',
+        ja: 'GMIM Imanuel Jakarta Barat ユース＆ティーンズ — あなたのことをもっと知るために ✨',
+        it: 'Giovani e adolescenti di GMIM Imanuel Jakarta Barat — per conoscerti meglio ✨',
+      },
+      timestamp: { id: 'Timestamp (WIB)', en: 'Timestamp (WIB)', zh: '时间戳（WIB）', es: 'Marca de tiempo (WIB)', ja: 'タイムスタンプ（WIB）', it: 'Timestamp (WIB)' },
+      nameLabel: { id: 'Nama lengkap', en: 'Full name', zh: '全名', es: 'Nombre completo', ja: '氏名', it: 'Nome completo' },
+      namePlaceholder: { id: 'Nama sesuai KTP/akta', en: 'Name as on your ID/birth certificate', zh: '与身份证/出生证明一致的姓名', es: 'Nombre según tu DNI/acta de nacimiento', ja: '身分証明書・出生証明書通りの氏名', it: "Nome come da documento d'identità/certificato di nascita" },
+      statusLabel: { id: 'Status jemaat', en: 'Congregation status', zh: '会众身份', es: 'Estado de membresía', ja: '会衆ステータス', it: 'Stato di appartenenza' },
+      statusPlaceholder: { id: 'Pilih status', en: 'Select a status', zh: '选择身份', es: 'Selecciona un estado', ja: 'ステータスを選択', it: 'Seleziona uno stato' },
+      statusNew: { id: 'Jemaat Baru', en: 'New Member', zh: '新会友', es: 'Miembro nuevo', ja: '新規会員', it: 'Nuovo membro' },
+      statusRegistered: { id: 'Sudah Terdaftar Kolom', en: 'Already Registered in a Column', zh: '已登记小组（Kolom）', es: 'Ya registrado en una Column', ja: 'すでにコラム（Kolom）登録済み', it: 'Già registrato in una Colonna (Kolom)' },
+      kolomLabel: { id: 'Kolom', en: 'Column', zh: '小组（Kolom）', es: 'Columna (Kolom)', ja: 'コラム（Kolom）', it: 'Colonna (Kolom)' },
+      kolomPlaceholder: { id: 'Pilih kolom', en: 'Select a column', zh: '选择小组', es: 'Selecciona una columna', ja: 'コラムを選択', it: 'Seleziona una colonna' },
+      kolom1: { id: 'Kolom 1', en: 'Column 1', zh: '小组 1', es: 'Columna 1', ja: 'コラム 1', it: 'Colonna 1' },
+      kolom2: { id: 'Kolom 2', en: 'Column 2', zh: '小组 2', es: 'Columna 2', ja: 'コラム 2', it: 'Colonna 2' },
+      kolom3: { id: 'Kolom 3', en: 'Column 3', zh: '小组 3', es: 'Columna 3', ja: 'コラム 3', it: 'Colonna 3' },
+      kolom4: { id: 'Kolom 4', en: 'Column 4', zh: '小组 4', es: 'Columna 4', ja: 'コラム 4', it: 'Colonna 4' },
+      kolom5: { id: 'Kolom 5', en: 'Column 5', zh: '小组 5', es: 'Columna 5', ja: 'コラム 5', it: 'Colonna 5' },
+      kolom6: { id: 'Kolom 6', en: 'Column 6', zh: '小组 6', es: 'Columna 6', ja: 'コラム 6', it: 'Colonna 6' },
+      genderLabel: { id: 'Jenis kelamin', en: 'Gender', zh: '性别', es: 'Género', ja: '性別', it: 'Genere' },
+      genderPlaceholder: { id: 'Pilih jenis kelamin', en: 'Select gender', zh: '选择性别', es: 'Selecciona el género', ja: '性別を選択', it: 'Seleziona il genere' },
+      genderMale: { id: 'Laki-laki', en: 'Male', zh: '男', es: 'Masculino', ja: '男性', it: 'Maschio' },
+      genderFemale: { id: 'Perempuan', en: 'Female', zh: '女', es: 'Femenino', ja: '女性', it: 'Femmina' },
+      genderPreferNot: { id: 'Memilih untuk tidak menjawab', en: 'Prefer not to say', zh: '不愿透露', es: 'Prefiero no decirlo', ja: '回答しない', it: 'Preferisco non rispondere' },
+      birthLabel: { id: 'Tanggal lahir', en: 'Date of birth', zh: '出生日期', es: 'Fecha de nacimiento', ja: '生年月日', it: 'Data di nascita' },
+      domisiliLabel: { id: 'Domisili (Alamat di Jakarta)', en: 'Address (in Jakarta)', zh: '现居住址（雅加达）', es: 'Domicilio (en Yakarta)', ja: '居住地（ジャカルタ）', it: 'Residenza (a Giacarta)' },
+      domisiliPlaceholder: { id: 'Jalan, RT/RW, kelurahan…', en: 'Street, RT/RW, kelurahan…', zh: '街道、RT/RW、行政村…', es: 'Calle, RT/RW, kelurahan…', ja: '通り、RT/RW、行政区…', it: 'Via, RT/RW, kelurahan…' },
+      gerejaLabel: { id: 'Asal gereja', en: 'Home church', zh: '原教会', es: 'Iglesia de origen', ja: '出身教会', it: 'Chiesa di provenienza' },
+      gerejaPlaceholder: { id: 'Nama gereja asal', en: 'Name of your home church', zh: '原教会名称', es: 'Nombre de tu iglesia de origen', ja: '出身教会の名称', it: 'Nome della chiesa di provenienza' },
+      interestsLegend: { id: 'Minat &amp; bakat', en: 'Interests &amp; talents', zh: '兴趣与才艺', es: 'Intereses y talentos', ja: '興味・特技', it: 'Interessi e talenti' },
+      uploadLabel: { id: 'Ngana pe foto paling gaga', en: 'Your best photo', zh: '你的靓照', es: 'Tu mejor foto', ja: 'とっておきの写真', it: 'La tua foto migliore' },
+      uploadAria: { id: 'Pilih foto', en: 'Choose photo', zh: '选择照片', es: 'Elegir foto', ja: '写真を選択', it: 'Scegli foto' },
+      uploadHint: { id: 'Tap/drag foto ke sini — JPG, PNG, atau WebP, maks. 5 MB', en: 'Tap or drag a photo here — JPG, PNG, or WebP, max. 5 MB', zh: '点击或拖拽照片到此处 — JPG、PNG 或 WebP，最大 5 MB', es: 'Toca o arrastra una foto aquí — JPG, PNG o WebP, máx. 5 MB', ja: 'ここをタップするか写真をドラッグ — JPG・PNG・WebP、最大5MB', it: 'Tocca o trascina una foto qui — JPG, PNG o WebP, max. 5 MB' },
+      submitButton: { id: 'Kirim sensus', en: 'Submit census', zh: '提交普查', es: 'Enviar censo', ja: 'センサスを送信', it: 'Invia censimento' },
+      sending: { id: 'Mengirim jawaban…', en: 'Sending your answers…', zh: '正在提交…', es: 'Enviando tus respuestas…', ja: '送信中…', it: 'Invio delle risposte…' },
+      submitSuccess: { id: 'Terima kasih! Jawaban sensus sudah tersimpan.', en: 'Thank you! Your census answers have been saved.', zh: '谢谢！你的普查答案已保存。', es: '¡Gracias! Tus respuestas del censo se han guardado.', ja: 'ありがとうございます！回答が保存されました。', it: 'Grazie! Le tue risposte sono state salvate.' },
+      submitError: { id: 'Pengiriman gagal. Silakan coba lagi.', en: 'Submission failed. Please try again.', zh: '提交失败，请重试。', es: 'Error al enviar. Inténtalo de nuevo.', ja: '送信に失敗しました。もう一度お試しください。', it: 'Invio non riuscito. Riprova.' },
+      photoError: { id: 'Pilih foto JPG, PNG, atau WebP dengan ukuran maksimal 5 MB.', en: 'Please choose a JPG, PNG, or WebP photo up to 5 MB.', zh: '请选择不超过 5MB 的 JPG、PNG 或 WebP 图片。', es: 'Elige una foto JPG, PNG o WebP de hasta 5 MB.', ja: '5MB以内のJPG・PNG・WebP画像を選んでください。', it: 'Scegli una foto JPG, PNG o WebP di massimo 5 MB.' },
+      notReady: { id: 'Formulir belum siap. Silakan muat ulang halaman.', en: "The form isn't ready yet. Please reload the page.", zh: '表单尚未就绪，请刷新页面。', es: 'El formulario aún no está listo. Recarga la página.', ja: 'フォームの準備ができていません。ページを再読み込みしてください。', it: 'Il modulo non è ancora pronto. Ricarica la pagina.' },
+      joinEyebrow: { id: 'Sensus terkirim', en: 'Census submitted', zh: '普查已提交', es: 'Censo enviado', ja: '送信完了', it: 'Censimento inviato' },
+      joinTitle: { id: 'Gaskeun, join komunitas!', en: "Let's go, join the community!", zh: '来吧，加入社群！', es: '¡Vamos, únete a la comunidad!', ja: 'さあ、コミュニティに参加しよう！', it: 'Dai, unisciti alla community!' },
+      joinBody: {
+        id: 'Scan QR di bawah buat langsung gabung WhatsApp Community Westroops — info kegiatan &amp; keseruan lainnya ada di situ.',
+        en: 'Scan the QR below to join the Westroops WhatsApp Community — event info and more fun stuff is in there.',
+        zh: '扫描下方二维码加入 Westroops WhatsApp 社群 —— 活动资讯与更多精彩都在里面。',
+        es: 'Escanea el QR de abajo para unirte a la Comunidad de WhatsApp de Westroops — ahí encontrarás info de actividades y más.',
+        ja: '下のQRコードを読み取って、WestroopsのWhatsAppコミュニティに参加しよう —— イベント情報やお楽しみがそこに。',
+        it: 'Scansiona il QR qui sotto per unirti alla Community WhatsApp di Westroops — lì trovi info sugli eventi e altro ancora.',
+      },
+      joinOpenLink: { id: 'Buka link WhatsApp', en: 'Open WhatsApp link', zh: '打开 WhatsApp 链接', es: 'Abrir enlace de WhatsApp', ja: 'WhatsAppリンクを開く', it: 'Apri il link WhatsApp' },
+      joinLater: { id: 'Nanti saja', en: 'Maybe later', zh: '稍后再说', es: 'Más tarde', ja: 'あとで', it: 'Più tardi' },
+      closeAria: { id: 'Tutup', en: 'Close', zh: '关闭', es: 'Cerrar', ja: '閉じる', it: 'Chiudi' },
+    };
+    const censusLang = (() => {
+      const preference = localStorage.getItem('westroops-language');
+      return Object.hasOwn(CENSUS_LANG_TAGS, preference) ? preference : 'en';
+    })();
+    function ct(key) {
+      const entry = CENSUS_I18N[key];
+      if (!entry) return '';
+      return entry[censusLang] ?? entry.id ?? '';
+    }
+    function applyCensusLanguage() {
+      document.documentElement.lang = CENSUS_LANG_TAGS[censusLang] || 'en';
+      for (const node of document.querySelectorAll('[data-i18n]')) node.innerHTML = ct(node.dataset.i18n);
+      for (const node of document.querySelectorAll('[data-i18n-placeholder]')) node.placeholder = ct(node.dataset.i18nPlaceholder);
+      for (const node of document.querySelectorAll('[data-i18n-aria-label]')) node.setAttribute('aria-label', ct(node.dataset.i18nAriaLabel));
+    }
+    applyCensusLanguage();
+
     // Diganti otomatis dari konfigurasi admin (adminSaveFormConfig); ini hanya fallback bila server belum menjawab.
     let WHATSAPP_COMMUNITY_LINK = 'https://chat.whatsapp.com/PLACEHOLDER-GANTI-LINK-INI';
     const DEFAULT_INTERESTS = ['Musik', 'Menyanyi', 'Olahraga', 'Media & dokumentasi', 'Seni & desain', 'Pelayanan sosial', 'Lainnya'];
-    const INTEREST_EMOJI = {
-      'Musik': '🎸', 'Menyanyi': '🎤', 'Olahraga': '⚽', 'Media & dokumentasi': '🎬',
-      'Seni & desain': '🎨', 'Pelayanan sosial': '🤝', 'Lainnya': '✨',
+    // Nilai (value) pilihan minat TETAP dalam Bahasa Indonesia apa adanya — itu yang tersimpan
+    // di spreadsheet. Hanya label yang tampil ke pengunjung yang mengikuti bahasa situs.
+    const INTEREST_ICON = {
+      'Musik': 'icon-music', 'Menyanyi': 'icon-mic', 'Olahraga': 'icon-ball', 'Media & dokumentasi': 'icon-camera-video',
+      'Seni & desain': 'icon-palette', 'Pelayanan sosial': 'icon-handshake', 'Lainnya': 'icon-sparkle',
     };
+    const INTEREST_LABEL_I18N = {
+      'Musik': { id: 'Musik', en: 'Music', zh: '音乐', es: 'Música', ja: '音楽', it: 'Musica' },
+      'Menyanyi': { id: 'Menyanyi', en: 'Singing', zh: '唱歌', es: 'Canto', ja: '歌唱', it: 'Canto' },
+      'Olahraga': { id: 'Olahraga', en: 'Sports', zh: '运动', es: 'Deportes', ja: 'スポーツ', it: 'Sport' },
+      'Media & dokumentasi': { id: 'Media & dokumentasi', en: 'Media & documentation', zh: '媒体与记录', es: 'Medios y documentación', ja: 'メディア・記録', it: 'Media e documentazione' },
+      'Seni & desain': { id: 'Seni & desain', en: 'Art & design', zh: '艺术与设计', es: 'Arte y diseño', ja: 'アート・デザイン', it: 'Arte e design' },
+      'Pelayanan sosial': { id: 'Pelayanan sosial', en: 'Social outreach', zh: '社会服务', es: 'Servicio social', ja: '社会奉仕', it: 'Servizio sociale' },
+      'Lainnya': { id: 'Lainnya', en: 'Other', zh: '其他', es: 'Otro', ja: 'その他', it: 'Altro' },
+    };
+    function interestLabel(value) {
+      const entry = INTEREST_LABEL_I18N[value];
+      return entry ? (entry[censusLang] ?? entry.id) : value;
+    }
     let extraQuestions = [];
 
     const form = document.querySelector('#census-form');
@@ -251,7 +359,19 @@
         chip.type = 'button';
         chip.className = 'chip';
         chip.setAttribute('aria-pressed', 'false');
-        chip.textContent = (INTEREST_EMOJI[value] || '•') + ' ' + value;
+        const iconId = INTEREST_ICON[value];
+        if (iconId) {
+          const svgNS = 'http://www.w3.org/2000/svg';
+          const svg = document.createElementNS(svgNS, 'svg');
+          svg.setAttribute('aria-hidden', 'true');
+          svg.setAttribute('width', '15');
+          svg.setAttribute('height', '15');
+          const use = document.createElementNS(svgNS, 'use');
+          use.setAttribute('href', '#' + iconId);
+          svg.append(use);
+          chip.append(svg);
+        }
+        chip.append(document.createTextNode(interestLabel(value)));
         chip.addEventListener('click', () => {
           box.checked = !box.checked;
           chip.setAttribute('aria-pressed', String(box.checked));
@@ -417,7 +537,7 @@
       field.token.value = session.token;
       setTime(session.openedAt);
       submit.disabled = false;
-    }).catch(() => message('Formulir belum siap. Silakan muat ulang halaman.', true));
+    }).catch(() => message(ct('notReady'), true));
 
     // --- Join community pop-up ---
     const joinOverlay = document.querySelector('#join-overlay');
@@ -437,12 +557,12 @@
       event.preventDefault();
       const file = field.foto.files?.[0];
       if (file && (file.size > maxPhoto || !fileTypes.includes(file.type))) {
-        message('Pilih foto JPG, PNG, atau WebP dengan ukuran maksimal 5 MB.', true);
+        message(ct('photoError'), true);
         return;
       }
       field.minat.value = [...choicesBox.querySelectorAll('input[type=checkbox]:checked')].map(box => box.value).join('|');
       submit.disabled = true;
-      message('Mengirim jawaban…');
+      message(ct('sending'));
       try {
         const payload = {
           token: field.token.value,
@@ -472,11 +592,11 @@
         for (const input of Array.from(field)) input.disabled = true;
         for (const chip of form.querySelectorAll('.chip')) chip.setAttribute('aria-pressed', 'false');
         uploadBox.classList.remove('has-file');
-        message('Terima kasih! Jawaban sensus sudah tersimpan.');
+        message(ct('submitSuccess'));
         openJoinPopup();
       } catch {
         submit.disabled = false;
-        message('Pengiriman gagal. Silakan coba lagi.', true);
+        message(ct('submitError'), true);
       }
     });
   </script>
