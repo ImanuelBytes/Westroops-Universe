@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "westroops-local",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["work/preview.mjs"],
+      "port": 4173
+    }
+  ]
+}

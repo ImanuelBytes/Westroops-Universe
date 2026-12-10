@@ -538,7 +538,7 @@ section:focus { outline: none; }
 .service-replay-date { margin-top: 3px; margin-bottom: 14px; color: #dbe4dc; }
 .service-player iframe { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; background: #000; }
 .profile-sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); position: relative; }
-.profile-photo { display: grid; place-items: center; width: 100%; height: 100%; min-height: 320px; background: #ded7c7; }
+.profile-photo { display: grid; grid-template-rows: 100%; place-items: center; width: 100%; height: 100%; min-height: 320px; overflow: hidden; background: #ded7c7; }
 .profile-photo > img { width: 100%; height: 100%; object-fit: cover; }
 .profile-photo > .census-portrait { width: min(100%, 340px); }
 .profile-main { padding: 56px clamp(20px, 4vw, 40px) 34px; }

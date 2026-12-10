@@ -5,39 +5,149 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sensus Westroops</title>
   <style>
-    :root { color-scheme: light; font: 16px/1.45 system-ui,sans-serif; color: #1d251e; background: #f9f7ed; }
+    :root {
+      color-scheme: dark;
+      --ink: #0d0f0c;
+      --panel: #14171299;
+      --paper: #fbf8ee;
+      --fire: #ff723e;
+      --fire-2: #ffb35c;
+      --glow: #ff723e55;
+      --rule: #343a31;
+      --body: "Segoe UI", Arial, sans-serif;
+      --display: "Arial Black", "Segoe UI", Arial, sans-serif;
+      font: 16px/1.45 var(--body);
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; }
-    main { width: min(700px, calc(100% - 32px)); margin: 0 auto; padding: 24px 0 36px; }
-    h1 { margin: 0 0 4px; font-size: clamp(1.65rem,5vw,2.15rem); line-height: 1.08; letter-spacing: -.045em; }
-    header p { margin: 0 0 18px; color: #545b50; }
-    form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+    body {
+      margin: 0; color: var(--paper); min-height: 100vh;
+      background:
+        radial-gradient(900px 500px at 15% -10%, #ff723e33, transparent 60%),
+        radial-gradient(700px 480px at 110% 20%, #4d8cff2e, transparent 55%),
+        var(--ink);
+    }
+    main { width: min(720px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48px; }
+    header { margin-bottom: 20px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px;
+      border: 1px solid #ff723e66; border-radius: 999px; font-size: .72rem; font-weight: 800;
+      letter-spacing: .14em; text-transform: uppercase; color: var(--fire-2);
+      background: #ff723e14; margin-bottom: 12px;
+    }
+    .eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--fire); box-shadow: 0 0 10px 2px var(--glow); }
+    h1 {
+      margin: 0 0 6px; font: 900 clamp(2rem,7vw,2.9rem)/.98 var(--display); letter-spacing: -.045em;
+      background: linear-gradient(135deg, #fff 35%, var(--fire-2) 75%, var(--fire));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    header p { margin: 0; color: #c9c7bb; font-size: .98rem; }
+
+    form {
+      display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px;
+      background: var(--panel); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid #ffffff1c; border-radius: 22px; padding: 22px; margin-top: 18px;
+      box-shadow: 0 30px 70px -40px #000c;
+    }
     .wide, fieldset, .status, .form-actions { grid-column: 1 / -1; }
-    label:not(.choice) { display: grid; gap: 4px; align-content: start; font-weight: 650; }
+    label:not(.choice) { display: grid; gap: 6px; align-content: start; font-weight: 700; font-size: .85rem; color: #e7e5da; }
     input, select, textarea, button { font: inherit; }
-    input:not([type=checkbox]), select, textarea { width: 100%; min-width: 0; padding: 8px 10px; color: #1d251e; background: #fff; border: 1px solid #a7ad9f; border-radius: 0; }
-    input[readonly] { background: #efefe6; }
-    input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid #b5512c; outline-offset: 2px; }
-    textarea { resize: vertical; min-height: 72px; }
-    fieldset { min-width: 0; margin: 0; padding: 9px 11px 12px; border: 1px solid #a7ad9f; }
-    legend { font-weight: 650; }
-    .choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px 10px; }
-    .choice { display: flex; align-items: baseline; gap: 6px; }
-    .form-actions { display: flex; align-items: baseline; gap: 12px; }
-    button { padding: 9px 14px; border: 1px solid #1d251e; background: #243529; color: #fff; font-weight: 750; cursor: pointer; }
-    button:disabled { opacity: .55; cursor: wait; }
-    .status { min-height: 1.45em; margin: 0; color: #565e4d; }
-    .status[data-error=true] { color: #972c19; }
-    small { line-height: 1.3; color: #565e4d; font-weight: 400; }
+    input:not([type=checkbox]):not([type=file]), select, textarea {
+      width: 100%; min-width: 0; padding: 11px 13px; color: var(--paper);
+      background: #ffffff0d; border: 1px solid #ffffff26; border-radius: 12px;
+      transition: border-color .15s, box-shadow .15s, background .15s;
+    }
+    input[readonly] { color: #aba894; }
+    select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--fire-2) 50%), linear-gradient(135deg, var(--fire-2) 50%, transparent 50%); background-position: calc(100% - 20px) center, calc(100% - 15px) center; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+    select option { background: #1b1e18; color: var(--paper); }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--fire); background: #ffffff14;
+      box-shadow: 0 0 0 4px var(--glow);
+    }
+    button:focus-visible { outline: 2px solid var(--fire-2); outline-offset: 3px; }
+    textarea { resize: vertical; min-height: 76px; }
+    fieldset { min-width: 0; margin: 0; padding: 14px 15px 15px; border: 1px solid #ffffff26; border-radius: 14px; }
+    legend { font-weight: 800; padding: 0 6px; font-size: .85rem; color: #e7e5da; }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choice { display: none; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 999px;
+      border: 1px solid #ffffff2e; background: #ffffff0d; color: #ded9c9; font-weight: 700; font-size: .86rem;
+      cursor: pointer; user-select: none; transition: transform .12s, border-color .15s, background .15s, color .15s;
+    }
+    .chip:hover { border-color: #ff723e88; transform: translateY(-1px); }
+    .chip[aria-pressed="true"] {
+      color: #190c06; background: linear-gradient(135deg, var(--fire-2), var(--fire));
+      border-color: transparent; box-shadow: 0 6px 16px -6px var(--glow);
+    }
+
+    .upload {
+      display: grid; gap: 10px; place-items: center; text-align: center; padding: 22px 14px;
+      border: 1.5px dashed #ffffff3a; border-radius: 16px; background: #ffffff08; cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+    .upload:hover, .upload.is-drag { border-color: var(--fire); background: #ff723e14; }
+    .upload input[type=file] { display: none; }
+    .upload-icon { font-size: 1.6rem; }
+    .upload-preview { display: none; width: 84px; height: 84px; border-radius: 14px; object-fit: cover; border: 2px solid var(--fire); }
+    .upload.has-file .upload-preview { display: block; }
+    .upload.has-file .upload-icon, .upload.has-file .upload-hint { display: none; }
+    .upload-hint { font-size: .82rem; color: #a7a494; }
+    .upload-name { font-size: .82rem; font-weight: 700; color: var(--fire-2); word-break: break-all; }
+
+    .form-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    button[type=submit] {
+      position: relative; padding: 13px 26px; border: none; border-radius: 999px;
+      background: linear-gradient(135deg, var(--fire-2), var(--fire)); color: #1a0d06;
+      font-weight: 900; letter-spacing: .01em; cursor: pointer;
+      box-shadow: 0 10px 26px -10px var(--glow); transition: transform .12s, box-shadow .12s, opacity .12s;
+    }
+    button[type=submit]:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 16px 34px -12px var(--glow); }
+    button[type=submit]:disabled { opacity: .45; cursor: wait; box-shadow: none; }
+    .status { min-height: 1.3em; margin: 0; color: #a7a494; font-size: .86rem; font-weight: 600; }
+    .status[data-error=true] { color: #ff8a71; }
+    small { line-height: 1.3; color: #a7a494; font-weight: 400; }
     [hidden] { display: none !important; }
-    @media (max-width: 480px) { form { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) { form { grid-template-columns: 1fr; padding: 18px; } }
+
+    /* --- Join community pop-up --- */
+    .join-overlay {
+      position: fixed; inset: 0; z-index: 20; display: none; place-items: center; padding: 20px;
+      background: #05060488; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    }
+    .join-overlay.is-open { display: grid; }
+    .join-card {
+      width: min(380px, 100%); text-align: center; padding: 28px 24px 24px; border-radius: 24px;
+      background: linear-gradient(180deg, #181b14, #0d0f0c); border: 1px solid #ffffff22;
+      box-shadow: 0 40px 90px -30px #000d; animation: pop .35s cubic-bezier(.2,1.4,.4,1);
+    }
+    @keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .join-card .eyebrow { margin: 0 auto 10px; }
+    .join-card h2 { margin: 0 0 6px; font: 900 1.5rem/1.05 var(--display); color: var(--paper); letter-spacing: -.03em; }
+    .join-card p { margin: 0 0 18px; color: #bdbaad; font-size: .92rem; }
+    .qr-frame {
+      width: 192px; height: 192px; margin: 0 auto 18px; padding: 10px; border-radius: 18px;
+      background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 1px #ffffff22, 0 14px 30px -12px var(--glow);
+    }
+    .qr-frame img { width: 100%; height: 100%; object-fit: contain; }
+    .join-actions { display: grid; gap: 10px; }
+    .join-actions a, .join-actions button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 18px; border-radius: 999px; font-weight: 800; font-size: .92rem;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent;
+    }
+    .join-primary { background: linear-gradient(135deg, var(--fire-2), var(--fire)); color: #1a0d06; box-shadow: 0 10px 24px -10px var(--glow); }
+    .join-secondary { background: transparent; color: #cfcdc1; border-color: #ffffff2e; }
+    .join-secondary:hover { border-color: #ffffff55; }
+    .join-close { position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; border-radius: 50%; border: 1px solid #ffffff2e; background: #ffffff10; color: #cfcdc1; font-size: 1rem; line-height: 1; cursor: pointer; }
+    .join-card { position: relative; }
   </style>
 </head>
 <body>
   <main>
     <header>
+      <span class="eyebrow">Westroops Universe</span>
       <h1>Sensus Westroops</h1>
-      <p>Pemuda &amp; Remaja GMIM Imanuel Jakarta Barat</p>
+      <p>Pemuda &amp; Remaja GMIM Imanuel Jakarta Barat — biar kami bisa kenal ngana lebih dekat ✨</p>
     </header>
     <form id="census-form">
       <input type="hidden" name="token">
@@ -46,7 +156,7 @@
         <input name="timestamp" type="text" readonly>
       </label>
       <label class="wide">Nama lengkap
-        <input name="nama" type="text" autocomplete="name" maxlength="120" required>
+        <input name="nama" type="text" autocomplete="name" maxlength="120" required placeholder="Nama sesuai KTP/akta">
       </label>
       <label>Status jemaat
         <select name="status" required>
@@ -73,38 +183,110 @@
         <input name="lahir" type="date" autocomplete="bday" required>
       </label>
       <label class="wide">Domisili (Alamat di Jakarta)
-        <textarea name="domisili" autocomplete="street-address" maxlength="500" required></textarea>
+        <textarea name="domisili" autocomplete="street-address" maxlength="500" required placeholder="Jalan, RT/RW, kelurahan…"></textarea>
       </label>
       <label class="wide">Asal gereja
-        <input name="gereja" type="text" maxlength="160" required>
+        <input name="gereja" type="text" maxlength="160" required placeholder="Nama gereja asal">
       </label>
       <fieldset>
         <legend>Minat &amp; bakat</legend>
         <div class="choices">
-          <label class="choice"><input type="checkbox" value="Musik">Musik</label>
-          <label class="choice"><input type="checkbox" value="Menyanyi">Menyanyi</label>
-          <label class="choice"><input type="checkbox" value="Olahraga">Olahraga</label>
-          <label class="choice"><input type="checkbox" value="Media & dokumentasi">Media &amp; dokumentasi</label>
-          <label class="choice"><input type="checkbox" value="Seni & desain">Seni &amp; desain</label>
-          <label class="choice"><input type="checkbox" value="Pelayanan sosial">Pelayanan sosial</label>
-          <label class="choice"><input type="checkbox" value="Lainnya">Lainnya</label>
+          <label class="choice"><input type="checkbox" value="Musik"></label>
+          <label class="choice"><input type="checkbox" value="Menyanyi"></label>
+          <label class="choice"><input type="checkbox" value="Olahraga"></label>
+          <label class="choice"><input type="checkbox" value="Media & dokumentasi"></label>
+          <label class="choice"><input type="checkbox" value="Seni & desain"></label>
+          <label class="choice"><input type="checkbox" value="Pelayanan sosial"></label>
+          <label class="choice"><input type="checkbox" value="Lainnya"></label>
         </div>
       </fieldset>
       <label class="wide">Ngana pe foto paling gaga
-        <input name="foto" type="file" accept="image/jpeg,image/png,image/webp">
-        <small>Opsional. JPG, PNG, atau WebP, maksimal 5 MB.</small>
+        <div class="upload" id="upload-drop" tabindex="0" role="button" aria-label="Pilih foto">
+          <span class="upload-icon">📸</span>
+          <img class="upload-preview" alt="">
+          <span class="upload-hint">Tap/drag foto ke sini — JPG, PNG, atau WebP, maks. 5 MB</span>
+          <span class="upload-name" hidden></span>
+          <input name="foto" type="file" accept="image/jpeg,image/png,image/webp">
+        </div>
       </label>
-      <div class="form-actions"><button type="submit">Kirim sensus</button></div>
+      <div class="form-actions"><button type="submit">Kirim sensus 🚀</button></div>
       <p class="status" role="status"></p>
     </form>
   </main>
+
+  <div class="join-overlay" id="join-overlay">
+    <div class="join-card" role="dialog" aria-modal="true" aria-labelledby="join-title">
+      <button type="button" class="join-close" id="join-close" aria-label="Tutup">✕</button>
+      <span class="eyebrow">Sensus terkirim 🎉</span>
+      <h2 id="join-title">Gaskeun, join komunitas!</h2>
+      <p>Scan QR di bawah buat langsung gabung WhatsApp Community Westroops — info kegiatan &amp; keseruan lainnya ada di situ.</p>
+      <div class="qr-frame"><img id="join-qr" alt="QR code join WhatsApp Community Westroops"></div>
+      <div class="join-actions">
+        <a class="join-primary" id="join-link" href="#" target="_blank" rel="noopener">Buka link WhatsApp</a>
+        <button type="button" class="join-secondary" id="join-later">Nanti saja</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    // TODO: ganti dengan link WhatsApp Community asli begitu tersedia.
+    const WHATSAPP_COMMUNITY_LINK = 'https://chat.whatsapp.com/PLACEHOLDER-GANTI-LINK-INI';
+
     const form = document.querySelector('#census-form');
     const field = form.elements;
     const statusLine = document.querySelector('.status');
     const submit = form.querySelector('[type=submit]');
     const maxPhoto = 5 * 1024 * 1024;
     const fileTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
+    // Interest chips: mirror the hidden checkboxes as tappable pill buttons.
+    const interestFieldset = document.querySelector('fieldset');
+    const choicesBox = document.querySelector('.choices');
+    const interestEmoji = {
+      'Musik': '🎸', 'Menyanyi': '🎤', 'Olahraga': '⚽', 'Media & dokumentasi': '🎬',
+      'Seni & desain': '🎨', 'Pelayanan sosial': '🤝', 'Lainnya': '✨',
+    };
+    for (const box of form.querySelectorAll('.choice input[type=checkbox]')) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip';
+      chip.setAttribute('aria-pressed', 'false');
+      chip.textContent = (interestEmoji[box.value] || '•') + ' ' + box.value;
+      chip.addEventListener('click', () => {
+        box.checked = !box.checked;
+        chip.setAttribute('aria-pressed', String(box.checked));
+      });
+      choicesBox.append(chip);
+    }
+
+    // Photo upload: clickable/drag area with live preview.
+    const uploadBox = document.querySelector('#upload-drop');
+    const uploadPreview = uploadBox.querySelector('.upload-preview');
+    const uploadName = uploadBox.querySelector('.upload-name');
+    uploadBox.addEventListener('click', () => field.foto.click());
+    uploadBox.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); field.foto.click(); }
+    });
+    for (const [type, active] of [['dragover', true], ['dragleave', false], ['drop', false]]) {
+      uploadBox.addEventListener(type, event => {
+        event.preventDefault();
+        uploadBox.classList.toggle('is-drag', active);
+        if (type === 'drop' && event.dataTransfer.files[0]) {
+          field.foto.files = event.dataTransfer.files;
+          field.foto.dispatchEvent(new Event('change'));
+        }
+      });
+    }
+    field.foto.addEventListener('change', () => {
+      const file = field.foto.files?.[0];
+      if (!file) { uploadBox.classList.remove('has-file'); uploadName.hidden = true; return; }
+      uploadName.hidden = false;
+      uploadName.textContent = file.name;
+      uploadBox.classList.add('has-file');
+      const reader = new FileReader();
+      reader.onload = () => { uploadPreview.src = String(reader.result); };
+      reader.readAsDataURL(file);
+    });
 
     function readAsBase64(file) {
       return new Promise((resolve, reject) => {
@@ -149,6 +331,20 @@
       submit.disabled = false;
     }).catch(() => message('Formulir belum siap. Silakan muat ulang halaman.', true));
 
+    // --- Join community pop-up ---
+    const joinOverlay = document.querySelector('#join-overlay');
+    const joinQr = document.querySelector('#join-qr');
+    const joinLink = document.querySelector('#join-link');
+    function openJoinPopup() {
+      joinLink.href = WHATSAPP_COMMUNITY_LINK;
+      joinQr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=' + encodeURIComponent(WHATSAPP_COMMUNITY_LINK);
+      joinOverlay.classList.add('is-open');
+    }
+    function closeJoinPopup() { joinOverlay.classList.remove('is-open'); }
+    document.querySelector('#join-close').addEventListener('click', closeJoinPopup);
+    document.querySelector('#join-later').addEventListener('click', closeJoinPopup);
+    joinOverlay.addEventListener('click', event => { if (event.target === joinOverlay) closeJoinPopup(); });
+
     form.addEventListener('submit', async event => {
       event.preventDefault();
       const file = field.foto.files?.[0];
@@ -185,7 +381,10 @@
         if (!response.ok || !result?.ok) throw Error(result?.error || '');
         form.reset();
         for (const input of Array.from(field)) input.disabled = true;
+        for (const chip of form.querySelectorAll('.chip')) chip.setAttribute('aria-pressed', 'false');
+        uploadBox.classList.remove('has-file');
         message('Terima kasih! Jawaban sensus sudah tersimpan.');
+        openJoinPopup();
       } catch {
         submit.disabled = false;
         message('Pengiriman gagal. Silakan coba lagi.', true);
