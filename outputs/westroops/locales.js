@@ -31,7 +31,7 @@ const strings = {
   aboutLead: ['About', 'About', '认识', 'Conoce a los', '紹介', 'Conosci il'],
   aboutCopy: [
     'Kenali pengurus Pemuda & Remaja GMIM Imanuel Jakarta Barat. Kami beribadah, berteman, dan melayani bersama.',
-    'Meet the leaders of Youth & Teens of GMIM Imanuel Jakarta Barat. We worship, build friendships, and serve together.',
+    'Meet our Westroopers,\nYouth & Teens of GMIM Imanuel Jakarta Barat & Sekitarnya.\nWe worship, build friendship, and serve together.',
     '认识 GMIM Imanuel Jakarta Barat 教会青年与青少年团契的同工。我们一起敬拜、交友和服事。',
     'Conoce al equipo de Jóvenes y Adolescentes de GMIM Imanuel Jakarta Barat. Adoramos, cultivamos amistades y servimos juntos.',
     'GMIM Imanuel Jakarta Barat の青年・ユース会のリーダーをご紹介します。共に礼拝し、友情を育み、仕えています。',

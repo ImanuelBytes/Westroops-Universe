@@ -315,7 +315,7 @@ section:focus { outline: none; }
 }
 .about h2 { font-size: clamp(2.25rem, 6vw, 5.7rem); }
 .about h2 em { font-family: Georgia, serif; }
-.about-copy { margin: 0 auto 18px; max-width: 54ch; font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.55; }
+.about-copy { margin: 0 auto 18px; max-width: 54ch; font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.55; white-space: pre-line; }
 .board { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(2,auto); grid-auto-flow: column; gap: 24px 20px; padding-block: 38px 54px; }
 .board-panel { --accent: #ff723e; background: #fff; padding: clamp(16px,2vw,30px); border-top: 4px solid var(--accent); min-width: 0; }
 .board-teens { --accent: #a0c6af; }
