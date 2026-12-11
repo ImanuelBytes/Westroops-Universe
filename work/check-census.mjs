@@ -6,19 +6,27 @@ const logs = [];
 const created = [];
 const cache = new Map();
 const properties = new Map();
+const formats = new Map();
 const fakeSheet = {
   getLastRow: () => logs.length,
-  getRange: () => ({
+  getLastColumn: () => Math.max(...logs.map(row => row.length)),
+  getMaxRows: () => 1000,
+  getMaxColumns: () => 26,
+  getRange: (row, column, height = 1, width = 1) => ({
     setValues(rows) {
-      logs.push(...rows);
+      rows.forEach((values, offset) => {
+        const target = logs[row - 1 + offset] ??= [];
+        values.forEach((value, index) => { target[column - 1 + index] = value; });
+      });
       return this;
     },
     setFontWeight() {},
-    getValues: () => [logs[0]],
+    setNumberFormat(format) { formats.set(row + ':' + column, format); },
+    getValues: () => Array.from({length: height}, (_, offset) =>
+      Array.from({length: width}, (_, index) => logs[row - 1 + offset]?.[column - 1 + index] ?? '')),
     createTextFinder: id => ({matchEntireCell: () => ({findNext: () => logs.find(row => row[0] === id)})}),
   }),
   setFrozenRows() {},
-  appendRow(row) { logs.push(row); },
 };
 const context = vm.createContext({
   CacheService: {getScriptCache: () => ({put: (k,v) => cache.set(k,v),get: k => cache.get(k)})},
@@ -32,7 +40,7 @@ const context = vm.createContext({
     flush() {},
   },
   Utilities: {
-    getUuid: () => 'c9665d17-8dc0-4f12-be32-cb5c01b7d21c',
+    getUuid: () => 'c9665d17-8dc0-4f12-be32-cb5c01b7d21' + logs.length,
     formatDate: (date, zone, format) => {
       assert.equal(zone, 'Asia/Jakarta');
       return format === 'yyyy-MM-dd' ? '2026-12-10' : '2026-12-10 09:30:00';
@@ -67,10 +75,14 @@ const answers = {
   lahir: '2008-12-10',
   domisili: '=A1',
   gereja: 'Gereja Fiktif',
+  email: 'demo@example.com',
+  hp: '081234567890',
   minat: 'Musik|Olahraga',
   foto: {getBytes: () => [255,216,255,0], setContentType() { return this; }, setName() { return this; }},
 };
 assert.throws(() => context.submitCensus({...answers,kolom:''}));
+assert.throws(() => context.submitCensus({...answers,email:''}), /email/);
+assert.throws(() => context.submitCensus({...answers,hp:'abc'}), /nomor HP/);
 assert.equal(context.submitCensus(answers).saved,true);
 assert.equal(context.submitCensus(answers).saved,true);
 assert.equal(logs.length,2);
@@ -79,8 +91,21 @@ assert.equal(logs[1][4],'Kolom 4');
 assert.equal(logs[1][8],'Pemuda');
 assert.equal(logs[1][9],"'=A1");
 assert.equal(logs[1][12],'https://drive.google.com/open?id=test-file-2');
+assert.deepEqual(logs[0].slice(13), ['Email', 'No. HP Aktif']);
+assert.equal(logs[1][13], 'demo@example.com');
+assert.equal(logs[1][14], '081234567890');
+assert.equal(formats.get('2:15'), '@');
 assert.equal(created.length,2);
 assert.equal(created[1].parents[0],'test-file-1');
+
+logs[0].splice(13, 2, 'Kolom pengurus');
+logs[1].splice(13, 2, 'Catatan lama');
+const nextToken = context.beginCensus().token;
+assert.equal(context.submitCensus({...answers, token: nextToken, hp: '+6281234567890'}).saved, true);
+assert.deepEqual(logs[0].slice(13), ['Kolom pengurus', 'Email', 'No. HP Aktif']);
+assert.deepEqual(logs[1].slice(13), ['Catatan lama']);
+assert.deepEqual(logs[2].slice(13), ['', 'demo@example.com', "'+6281234567890"]);
+assert.equal(formats.get('3:16'), '@');
 const html=fs.readFileSync('outputs/westroops/sensus.html','utf8');
 new vm.Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
-console.log('Census backend: age thresholds, destination, timestamp, conditional column, private upload, and retry verified with local mocks.');
+console.log('Census backend: age, timestamps, private upload, retries, contact fields, and existing sheet migration passed with local mocks.');

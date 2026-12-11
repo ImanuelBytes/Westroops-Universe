@@ -19,6 +19,14 @@
     <symbol id="flag-es" viewBox="0 0 30 20"><path fill="#aa151b" d="M0 0h30v20H0z"/><path fill="#f1bf00" d="M0 5h30v10H0z"/><path fill="#aa151b" d="M7 7h4v4q-2 4-4 0z"/><path fill="#fff" d="M9.2 8h1.4v2.5l-1.4 1z"/></symbol>
     <symbol id="flag-ja" viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></symbol>
     <symbol id="flag-it" viewBox="0 0 30 20"><path fill="#009246" d="M0 0h10v20H0z"/><path fill="#fff" d="M10 0h10v20H10z"/><path fill="#ce2b37" d="M20 0h10v20H20z"/></symbol>
+    <symbol id="flag-ko" viewBox="0 0 30 20">
+      <path fill="#fff" d="M0 0h30v20H0z"/>
+      <g transform="rotate(34 15 10)">
+        <circle cx="15" cy="10" r="5" fill="#0047a0"/>
+        <path fill="#cd2e3a" d="M10 10a5 5 0 0 1 10 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 0-5 0Z"/>
+      </g>
+      <path stroke="#111" stroke-width="1" d="m5 7 3-4M6.4 8l3-4M3.6 6l3-4m16.4 1 1.2 1.6m.6.8L26 7m-4.4-3 3 4m-.2-6 1.2 1.6m.6.8L27.4 6M3.6 14l3 4M5 13l1.2 1.6m.6.8L8 17m-1.6-5 3 4m12.2 0 1.2-1.6m.6-.8 1.2-1.6m-1.6 5 1.2-1.6m.6-.8L26 13m-1.6 5 1.2-1.6m.6-.8 1.2-1.6"/>
+    </symbol>
     <symbol id="icon-social" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m7.5 11 9-5m-9 7 9 5"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/></symbol>
     <symbol id="icon-youtube" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M21.6 6c-.3-1-1.1-1.7-2.1-2C17.6 3.6 12 3.6 12 3.6S6.4 3.6 4.5 4C3.5 4.3 2.7 5 2.4 6 2 7.9 2 12 2 12s0 4.1.4 6c.3 1 1.1 1.7 2.1 2 1.9.4 7.5.4 7.5.4s5.6 0 7.5-.4c1-.3 1.8-1 2.1-2 .4-1.9.4-6 .4-6s0-4.1-.4-6ZM10 15.5v-7L16 12l-6 3.5Z"/></symbol>
     <symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
@@ -30,14 +38,18 @@
     <div class="shell header-inner">
       <a href="#beranda" class="brand" aria-label="Westroops, beranda" data-i18n-label="brandHome"><img src="./assets/logo.png" width="1080" height="1080" alt="Westroops"></a>
       <details class="language-picker">
-        <summary aria-label="Language" data-i18n-label="language"><svg aria-hidden="true"><use class="current-flag" href="#flag-en"/></svg></summary>
+        <summary aria-label="Language" data-i18n-label="language">
+          <svg class="language-flag" aria-hidden="true"><use class="current-flag" href="#flag-en"/></svg>
+          <svg class="language-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m2 5 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
         <div class="language-flags" role="group" aria-label="Language" data-i18n-label="language">
-          <button type="button" data-language="en" aria-label="English"><svg aria-hidden="true"><use href="#flag-en"/></svg></button>
-          <button type="button" data-language="id" aria-label="Bahasa Indonesia"><svg aria-hidden="true"><use href="#flag-id"/></svg></button>
-          <button type="button" data-language="zh" aria-label="简体中文"><svg aria-hidden="true"><use href="#flag-zh"/></svg></button>
-          <button type="button" data-language="es" aria-label="Español"><svg aria-hidden="true"><use href="#flag-es"/></svg></button>
-          <button type="button" data-language="ja" aria-label="日本語"><svg aria-hidden="true"><use href="#flag-ja"/></svg></button>
-          <button type="button" data-language="it" aria-label="Italiano"><svg aria-hidden="true"><use href="#flag-it"/></svg></button>
+          <button type="button" data-language="id" aria-label="Bahasa Indonesia" aria-pressed="false"><svg class="language-flag" aria-hidden="true"><use href="#flag-id"/></svg>ID</button>
+          <button type="button" data-language="en" aria-label="English" aria-pressed="true"><svg class="language-flag" aria-hidden="true"><use href="#flag-en"/></svg>EN</button>
+          <button type="button" data-language="zh" aria-label="简体中文" aria-pressed="false"><svg class="language-flag" aria-hidden="true"><use href="#flag-zh"/></svg>CN</button>
+          <button type="button" data-language="es" aria-label="Español" aria-pressed="false"><svg class="language-flag" aria-hidden="true"><use href="#flag-es"/></svg>ES</button>
+          <button type="button" data-language="it" aria-label="Italiano" aria-pressed="false"><svg class="language-flag" aria-hidden="true"><use href="#flag-it"/></svg>IT</button>
+          <button type="button" data-language="ko" aria-label="한국어" aria-pressed="false"><svg class="language-flag" aria-hidden="true"><use href="#flag-ko"/></svg>KR</button>
+          <button type="button" data-language="ja" aria-label="日本語" aria-pressed="false"><svg class="language-flag" aria-hidden="true"><use href="#flag-ja"/></svg>JP</button>
         </div>
       </details>
       <button class="menu-toggle" type="button" aria-controls="menu-utama" aria-expanded="false" aria-label="Buka menu"><span></span></button>
@@ -51,7 +63,7 @@
   </header>
   <button class="newcomer-button" type="button" aria-haspopup="dialog" aria-controls="census-dialog">
     <span class="newcomer-icon"><svg aria-hidden="true"><use href="#icon-newcomer"/></svg></span>
-    <span class="newcomer-bubble" data-i18n="newcomer">Saya baru disini</span>
+    <span class="newcomer-bubble" data-i18n="newcomer">I’m new here</span>
   </button>
 
   <main id="utama">

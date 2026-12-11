@@ -39,7 +39,7 @@ const newcomerButton = document.querySelector('.newcomer-button');
 newcomerButton.addEventListener('click', () => {
   const frame = document.createElement('iframe');
   frame.title = t('censusTitle');
-  frame.src = './sensus.html';
+  frame.src = './sensus.html?lang=' + language;
   censusDialog.querySelector('.census-frame').replaceChildren(frame);
   censusDialog.showModal();
 });
@@ -851,7 +851,16 @@ async function loadContentOverrides() {
     });
     if (!response.ok) return;
     const {strings: overrideStrings, photos} = await response.json();
-    if (overrideStrings) Object.assign(strings, overrideStrings);
+    for (const [key, overrides] of Object.entries(overrideStrings ?? {})) {
+      if (!Object.hasOwn(strings, key) || !Array.isArray(overrides)) continue;
+      strings[key] = strings[key].map((fallback, index) => {
+        const value = overrides[index];
+        if (typeof value !== 'string' || !value.trim()) return fallback;
+        // The old default was sometimes copied into other languages as a content override.
+        if (key === 'newcomer' && /^saya baru di\s*sini[.!]?$/i.test(value.trim())) return fallback;
+        return value;
+      });
+    }
     if (photos) {
       if (photos['hero.photo']) {
         // heroMedia.photo is copied by value into the AWAKEN event card and the AWAKEN 5.0 memori entry at load time, so every copy needs updating.

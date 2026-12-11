@@ -244,9 +244,9 @@
     // This only changes what editors/visitors SEE on this page; every value actually
     // submitted to the census spreadsheet (status, gender, kolom, minat) stays the
     // canonical Indonesian string below, matching existing spreadsheet data.
-    const CENSUS_LANG_TAGS = { id: 'id', en: 'en', zh: 'zh-Hans', es: 'es', ja: 'ja', it: 'it' };
+    const CENSUS_LANG_TAGS = { id: 'id', en: 'en', zh: 'zh-Hans', es: 'es', ja: 'ja', it: 'it', ko: 'ko' };
     const CENSUS_I18N = {
-      title: { id: 'Sensus Westroops', en: 'Westroops Census', zh: 'Westroops 普查', es: 'Censo Westroops', ja: 'ウェストループス センサス', it: 'Censo Westroops' },
+      title: { id: 'Sensus Westroops', en: 'Westroops Census', zh: 'Westroops 普查', es: 'Censo Westroops', ja: 'ウェストループス センサス', it: 'Censo Westroops', ko: "Westroops 교인 등록" },
       subtitle: {
         id: 'Pemuda &amp; Remaja GMIM Imanuel Jakarta Barat — biar kami bisa kenal ngana lebih dekat ✨',
         en: 'Youth &amp; Teens of GMIM Imanuel Jakarta Barat — so we can get to know you better ✨',
@@ -254,50 +254,51 @@
         es: 'Jóvenes y adolescentes de GMIM Imanuel Jakarta Barat — para conocerte mejor ✨',
         ja: 'GMIM Imanuel Jakarta Barat ユース＆ティーンズ — あなたのことをもっと知るために ✨',
         it: 'Giovani e adolescenti di GMIM Imanuel Jakarta Barat — per conoscerti meglio ✨',
+        ko: "GMIM Imanuel Jakarta Barat 청년·청소년부입니다. 여러분을 더 알아가고 싶어요 ✨",
       },
-      timestamp: { id: 'Timestamp (WIB)', en: 'Timestamp (WIB)', zh: '时间戳（WIB）', es: 'Marca de tiempo (WIB)', ja: 'タイムスタンプ（WIB）', it: 'Timestamp (WIB)' },
-      nameLabel: { id: 'Nama lengkap', en: 'Full name', zh: '全名', es: 'Nombre completo', ja: '氏名', it: 'Nome completo' },
-      namePlaceholder: { id: 'Nama sesuai KTP/akta', en: 'Name as on your ID/birth certificate', zh: '与身份证/出生证明一致的姓名', es: 'Nombre según tu DNI/acta de nacimiento', ja: '身分証明書・出生証明書通りの氏名', it: "Nome come da documento d'identità/certificato di nascita" },
-      statusLabel: { id: 'Status jemaat', en: 'Congregation status', zh: '会众身份', es: 'Estado de membresía', ja: '会衆ステータス', it: 'Stato di appartenenza' },
-      statusPlaceholder: { id: 'Pilih status', en: 'Select a status', zh: '选择身份', es: 'Selecciona un estado', ja: 'ステータスを選択', it: 'Seleziona uno stato' },
-      statusNew: { id: 'Jemaat Baru', en: 'New Member', zh: '新会友', es: 'Miembro nuevo', ja: '新規会員', it: 'Nuovo membro' },
-      statusRegistered: { id: 'Sudah Terdaftar Kolom', en: 'Already Registered in a Column', zh: '已登记小组（Kolom）', es: 'Ya registrado en una Column', ja: 'すでにコラム（Kolom）登録済み', it: 'Già registrato in una Colonna (Kolom)' },
-      kolomLabel: { id: 'Kolom', en: 'Column', zh: '小组（Kolom）', es: 'Columna (Kolom)', ja: 'コラム（Kolom）', it: 'Colonna (Kolom)' },
-      kolomPlaceholder: { id: 'Pilih kolom', en: 'Select a column', zh: '选择小组', es: 'Selecciona una columna', ja: 'コラムを選択', it: 'Seleziona una colonna' },
-      kolom1: { id: 'Kolom 1', en: 'Column 1', zh: '小组 1', es: 'Columna 1', ja: 'コラム 1', it: 'Colonna 1' },
-      kolom2: { id: 'Kolom 2', en: 'Column 2', zh: '小组 2', es: 'Columna 2', ja: 'コラム 2', it: 'Colonna 2' },
-      kolom3: { id: 'Kolom 3', en: 'Column 3', zh: '小组 3', es: 'Columna 3', ja: 'コラム 3', it: 'Colonna 3' },
-      kolom4: { id: 'Kolom 4', en: 'Column 4', zh: '小组 4', es: 'Columna 4', ja: 'コラム 4', it: 'Colonna 4' },
-      kolom5: { id: 'Kolom 5', en: 'Column 5', zh: '小组 5', es: 'Columna 5', ja: 'コラム 5', it: 'Colonna 5' },
-      kolom6: { id: 'Kolom 6', en: 'Column 6', zh: '小组 6', es: 'Columna 6', ja: 'コラム 6', it: 'Colonna 6' },
-      genderLabel: { id: 'Jenis kelamin', en: 'Gender', zh: '性别', es: 'Género', ja: '性別', it: 'Genere' },
-      genderPlaceholder: { id: 'Pilih jenis kelamin', en: 'Select gender', zh: '选择性别', es: 'Selecciona el género', ja: '性別を選択', it: 'Seleziona il genere' },
-      genderMale: { id: 'Laki-laki', en: 'Male', zh: '男', es: 'Masculino', ja: '男性', it: 'Maschio' },
-      genderFemale: { id: 'Perempuan', en: 'Female', zh: '女', es: 'Femenino', ja: '女性', it: 'Femmina' },
-      genderPreferNot: { id: 'Memilih untuk tidak menjawab', en: 'Prefer not to say', zh: '不愿透露', es: 'Prefiero no decirlo', ja: '回答しない', it: 'Preferisco non rispondere' },
-      birthLabel: { id: 'Tanggal lahir', en: 'Date of birth', zh: '出生日期', es: 'Fecha de nacimiento', ja: '生年月日', it: 'Data di nascita' },
-      domisiliLabel: { id: 'Domisili (Alamat di Jakarta)', en: 'Address (in Jakarta)', zh: '现居住址（雅加达）', es: 'Domicilio (en Yakarta)', ja: '居住地（ジャカルタ）', it: 'Residenza (a Giacarta)' },
-      domisiliPlaceholder: { id: 'Jalan, RT/RW, kelurahan…', en: 'Street, RT/RW, kelurahan…', zh: '街道、RT/RW、行政村…', es: 'Calle, RT/RW, kelurahan…', ja: '通り、RT/RW、行政区…', it: 'Via, RT/RW, kelurahan…' },
-      gerejaLabel: { id: 'Asal gereja', en: 'Home church', zh: '原教会', es: 'Iglesia de origen', ja: '出身教会', it: 'Chiesa di provenienza' },
-      gerejaPlaceholder: { id: 'Nama gereja asal', en: 'Name of your home church', zh: '原教会名称', es: 'Nombre de tu iglesia de origen', ja: '出身教会の名称', it: 'Nome della chiesa di provenienza' },
-      emailLabel: { id: 'Email', en: 'Email', zh: '电子邮箱', es: 'Correo electrónico', ja: 'メールアドレス', it: 'Email' },
-      emailPlaceholder: { id: 'nama@email.com', en: 'name@email.com', zh: 'nama@email.com', es: 'nombre@email.com', ja: 'nama@email.com', it: 'nome@email.com' },
-      hpLabel: { id: 'No. HP Aktif', en: 'Active Phone Number', zh: '常用手机号码', es: 'Número de teléfono activo', ja: '連絡可能な電話番号', it: 'Numero di telefono attivo' },
-      hpPlaceholder: { id: '08xxxxxxxxxx', en: '08xxxxxxxxxx', zh: '08xxxxxxxxxx', es: '08xxxxxxxxxx', ja: '08xxxxxxxxxx', it: '08xxxxxxxxxx' },
-      interestRequired: { id: 'Pilih minimal satu minat & bakat.', en: 'Please select at least one interest.', zh: '请至少选择一项兴趣与才艺。', es: 'Selecciona al menos un interés.', ja: '興味・特技を1つ以上選んでください。', it: 'Seleziona almeno un interesse.' },
-      photoRequired: { id: 'Foto wajib diunggah.', en: 'A photo is required.', zh: '请上传照片。', es: 'La foto es obligatoria.', ja: '写真のアップロードが必須です。', it: 'La foto è obbligatoria.' },
-      interestsLegend: { id: 'Minat &amp; bakat', en: 'Interests &amp; talents', zh: '兴趣与才艺', es: 'Intereses y talentos', ja: '興味・特技', it: 'Interessi e talenti' },
-      uploadLabel: { id: 'Ngana pe foto paling gaga', en: 'Your best photo', zh: '你的靓照', es: 'Tu mejor foto', ja: 'とっておきの写真', it: 'La tua foto migliore' },
-      uploadAria: { id: 'Pilih foto', en: 'Choose photo', zh: '选择照片', es: 'Elegir foto', ja: '写真を選択', it: 'Scegli foto' },
-      uploadHint: { id: 'Tap/drag foto ke sini — JPG, PNG, atau WebP, maks. 5 MB', en: 'Tap or drag a photo here — JPG, PNG, or WebP, max. 5 MB', zh: '点击或拖拽照片到此处 — JPG、PNG 或 WebP，最大 5 MB', es: 'Toca o arrastra una foto aquí — JPG, PNG o WebP, máx. 5 MB', ja: 'ここをタップするか写真をドラッグ — JPG・PNG・WebP、最大5MB', it: 'Tocca o trascina una foto qui — JPG, PNG o WebP, max. 5 MB' },
-      submitButton: { id: 'Submit', en: 'Submit', zh: '提交', es: 'Enviar', ja: '送信', it: 'Invia' },
-      sending: { id: 'Mengirim jawaban…', en: 'Sending your answers…', zh: '正在提交…', es: 'Enviando tus respuestas…', ja: '送信中…', it: 'Invio delle risposte…' },
-      submitSuccess: { id: 'Terima kasih! Jawaban sensus sudah tersimpan.', en: 'Thank you! Your census answers have been saved.', zh: '谢谢！你的普查答案已保存。', es: '¡Gracias! Tus respuestas del censo se han guardado.', ja: 'ありがとうございます！回答が保存されました。', it: 'Grazie! Le tue risposte sono state salvate.' },
-      submitError: { id: 'Pengiriman gagal. Silakan coba lagi.', en: 'Submission failed. Please try again.', zh: '提交失败，请重试。', es: 'Error al enviar. Inténtalo de nuevo.', ja: '送信に失敗しました。もう一度お試しください。', it: 'Invio non riuscito. Riprova.' },
-      photoError: { id: 'Pilih foto JPG, PNG, atau WebP dengan ukuran maksimal 5 MB.', en: 'Please choose a JPG, PNG, or WebP photo up to 5 MB.', zh: '请选择不超过 5MB 的 JPG、PNG 或 WebP 图片。', es: 'Elige una foto JPG, PNG o WebP de hasta 5 MB.', ja: '5MB以内のJPG・PNG・WebP画像を選んでください。', it: 'Scegli una foto JPG, PNG o WebP di massimo 5 MB.' },
-      notReady: { id: 'Formulir belum siap. Silakan muat ulang halaman.', en: "The form isn't ready yet. Please reload the page.", zh: '表单尚未就绪，请刷新页面。', es: 'El formulario aún no está listo. Recarga la página.', ja: 'フォームの準備ができていません。ページを再読み込みしてください。', it: 'Il modulo non è ancora pronto. Ricarica la pagina.' },
-      joinEyebrow: { id: 'Sensus terkirim', en: 'Census submitted', zh: '普查已提交', es: 'Censo enviado', ja: '送信完了', it: 'Censimento inviato' },
-      joinTitle: { id: 'Gaskeun, join komunitas!', en: "Let's go, join the community!", zh: '来吧，加入社群！', es: '¡Vamos, únete a la comunidad!', ja: 'さあ、コミュニティに参加しよう！', it: 'Dai, unisciti alla community!' },
+      timestamp: { id: 'Timestamp (WIB)', en: 'Timestamp (WIB)', zh: '时间戳（WIB）', es: 'Marca de tiempo (WIB)', ja: 'タイムスタンプ（WIB）', it: 'Timestamp (WIB)', ko: "작성 시간 (WIB)" },
+      nameLabel: { id: 'Nama lengkap', en: 'Full name', zh: '全名', es: 'Nombre completo', ja: '氏名', it: 'Nome completo', ko: "성명" },
+      namePlaceholder: { id: 'Nama sesuai KTP/akta', en: 'Name as on your ID/birth certificate', zh: '与身份证/出生证明一致的姓名', es: 'Nombre según tu DNI/acta de nacimiento', ja: '身分証明書・出生証明書通りの氏名', it: "Nome come da documento d'identità/certificato di nascita", ko: "신분증 또는 출생증명서의 이름" },
+      statusLabel: { id: 'Status jemaat', en: 'Congregation status', zh: '会众身份', es: 'Estado de membresía', ja: '会衆ステータス', it: 'Stato di appartenenza', ko: "교인 등록 상태" },
+      statusPlaceholder: { id: 'Pilih status', en: 'Select a status', zh: '选择身份', es: 'Selecciona un estado', ja: 'ステータスを選択', it: 'Seleziona uno stato', ko: "등록 상태 선택" },
+      statusNew: { id: 'Jemaat Baru', en: 'New Member', zh: '新会友', es: 'Miembro nuevo', ja: '新規会員', it: 'Nuovo membro', ko: "새 교인" },
+      statusRegistered: { id: 'Sudah Terdaftar Kolom', en: 'Already Registered in a Column', zh: '已登记小组（Kolom）', es: 'Ya registrado en una Column', ja: 'すでにコラム（Kolom）登録済み', it: 'Già registrato in una Colonna (Kolom)', ko: "이미 소그룹(Kolom)에 등록됨" },
+      kolomLabel: { id: 'Kolom', en: 'Column', zh: '小组（Kolom）', es: 'Columna (Kolom)', ja: 'コラム（Kolom）', it: 'Colonna (Kolom)', ko: "소그룹 (Kolom)" },
+      kolomPlaceholder: { id: 'Pilih kolom', en: 'Select a column', zh: '选择小组', es: 'Selecciona una columna', ja: 'コラムを選択', it: 'Seleziona una colonna', ko: "소그룹 선택" },
+      kolom1: { id: 'Kolom 1', en: 'Column 1', zh: '小组 1', es: 'Columna 1', ja: 'コラム 1', it: 'Colonna 1', ko: "소그룹 1" },
+      kolom2: { id: 'Kolom 2', en: 'Column 2', zh: '小组 2', es: 'Columna 2', ja: 'コラム 2', it: 'Colonna 2', ko: "소그룹 2" },
+      kolom3: { id: 'Kolom 3', en: 'Column 3', zh: '小组 3', es: 'Columna 3', ja: 'コラム 3', it: 'Colonna 3', ko: "소그룹 3" },
+      kolom4: { id: 'Kolom 4', en: 'Column 4', zh: '小组 4', es: 'Columna 4', ja: 'コラム 4', it: 'Colonna 4', ko: "소그룹 4" },
+      kolom5: { id: 'Kolom 5', en: 'Column 5', zh: '小组 5', es: 'Columna 5', ja: 'コラム 5', it: 'Colonna 5', ko: "소그룹 5" },
+      kolom6: { id: 'Kolom 6', en: 'Column 6', zh: '小组 6', es: 'Columna 6', ja: 'コラム 6', it: 'Colonna 6', ko: "소그룹 6" },
+      genderLabel: { id: 'Jenis kelamin', en: 'Gender', zh: '性别', es: 'Género', ja: '性別', it: 'Genere', ko: "성별" },
+      genderPlaceholder: { id: 'Pilih jenis kelamin', en: 'Select gender', zh: '选择性别', es: 'Selecciona el género', ja: '性別を選択', it: 'Seleziona il genere', ko: "성별 선택" },
+      genderMale: { id: 'Laki-laki', en: 'Male', zh: '男', es: 'Masculino', ja: '男性', it: 'Maschio', ko: "남성" },
+      genderFemale: { id: 'Perempuan', en: 'Female', zh: '女', es: 'Femenino', ja: '女性', it: 'Femmina', ko: "여성" },
+      genderPreferNot: { id: 'Memilih untuk tidak menjawab', en: 'Prefer not to say', zh: '不愿透露', es: 'Prefiero no decirlo', ja: '回答しない', it: 'Preferisco non rispondere', ko: "응답하지 않음" },
+      birthLabel: { id: 'Tanggal lahir', en: 'Date of birth', zh: '出生日期', es: 'Fecha de nacimiento', ja: '生年月日', it: 'Data di nascita', ko: "생년월일" },
+      domisiliLabel: { id: 'Domisili (Alamat di Jakarta)', en: 'Address (in Jakarta)', zh: '现居住址（雅加达）', es: 'Domicilio (en Yakarta)', ja: '居住地（ジャカルタ）', it: 'Residenza (a Giacarta)', ko: "거주지 (자카르타 주소)" },
+      domisiliPlaceholder: { id: 'Jalan, RT/RW, kelurahan…', en: 'Street, RT/RW, kelurahan…', zh: '街道、RT/RW、行政村…', es: 'Calle, RT/RW, kelurahan…', ja: '通り、RT/RW、行政区…', it: 'Via, RT/RW, kelurahan…', ko: "도로명, RT/RW, 행정동 등" },
+      gerejaLabel: { id: 'Asal gereja', en: 'Home church', zh: '原教会', es: 'Iglesia de origen', ja: '出身教会', it: 'Chiesa di provenienza', ko: "출석 교회" },
+      gerejaPlaceholder: { id: 'Nama gereja asal', en: 'Name of your home church', zh: '原教会名称', es: 'Nombre de tu iglesia de origen', ja: '出身教会の名称', it: 'Nome della chiesa di provenienza', ko: "출석 교회 이름" },
+      emailLabel: { id: 'Email', en: 'Email', zh: '电子邮箱', es: 'Correo electrónico', ja: 'メールアドレス', it: 'Email', ko: "이메일" },
+      emailPlaceholder: { id: 'nama@email.com', en: 'name@email.com', zh: 'nama@email.com', es: 'nombre@email.com', ja: 'nama@email.com', it: 'nome@email.com', ko: "name@example.com" },
+      hpLabel: { id: 'No. HP Aktif', en: 'Active Phone Number', zh: '常用手机号码', es: 'Número de teléfono activo', ja: '連絡可能な電話番号', it: 'Numero di telefono attivo', ko: "사용 중인 휴대전화 번호" },
+      hpPlaceholder: { id: '08xxxxxxxxxx', en: '08xxxxxxxxxx', zh: '08xxxxxxxxxx', es: '08xxxxxxxxxx', ja: '08xxxxxxxxxx', it: '08xxxxxxxxxx', ko: "08xxxxxxxxxx" },
+      interestRequired: { id: 'Pilih minimal satu minat & bakat.', en: 'Please select at least one interest.', zh: '请至少选择一项兴趣与才艺。', es: 'Selecciona al menos un interés.', ja: '興味・特技を1つ以上選んでください。', it: 'Seleziona almeno un interesse.', ko: "관심사나 재능을 하나 이상 선택해 주세요." },
+      photoRequired: { id: 'Foto wajib diunggah.', en: 'A photo is required.', zh: '请上传照片。', es: 'La foto es obligatoria.', ja: '写真のアップロードが必須です。', it: 'La foto è obbligatoria.', ko: "사진을 올려 주세요." },
+      interestsLegend: { id: 'Minat &amp; bakat', en: 'Interests &amp; talents', zh: '兴趣与才艺', es: 'Intereses y talentos', ja: '興味・特技', it: 'Interessi e talenti', ko: "관심사와 재능" },
+      uploadLabel: { id: 'Ngana pe foto paling gaga', en: 'Your best photo', zh: '你的靓照', es: 'Tu mejor foto', ja: 'とっておきの写真', it: 'La tua foto migliore', ko: "가장 마음에 드는 사진" },
+      uploadAria: { id: 'Pilih foto', en: 'Choose photo', zh: '选择照片', es: 'Elegir foto', ja: '写真を選択', it: 'Scegli foto', ko: "사진 선택" },
+      uploadHint: { id: 'Tap/drag foto ke sini — JPG, PNG, atau WebP, maks. 5 MB', en: 'Tap or drag a photo here — JPG, PNG, or WebP, max. 5 MB', zh: '点击或拖拽照片到此处 — JPG、PNG 或 WebP，最大 5 MB', es: 'Toca o arrastra una foto aquí — JPG, PNG o WebP, máx. 5 MB', ja: 'ここをタップするか写真をドラッグ — JPG・PNG・WebP、最大5MB', it: 'Tocca o trascina una foto qui — JPG, PNG o WebP, max. 5 MB', ko: "사진을 선택하거나 이곳에 끌어다 놓으세요. JPG, PNG, WebP, 최대 5MB." },
+      submitButton: { id: 'Submit', en: 'Submit', zh: '提交', es: 'Enviar', ja: '送信', it: 'Invia', ko: "제출" },
+      sending: { id: 'Mengirim jawaban…', en: 'Sending your answers…', zh: '正在提交…', es: 'Enviando tus respuestas…', ja: '送信中…', it: 'Invio delle risposte…', ko: "응답을 보내는 중…" },
+      submitSuccess: { id: 'Terima kasih! Jawaban sensus sudah tersimpan.', en: 'Thank you! Your census answers have been saved.', zh: '谢谢！你的普查答案已保存。', es: '¡Gracias! Tus respuestas del censo se han guardado.', ja: 'ありがとうございます！回答が保存されました。', it: 'Grazie! Le tue risposte sono state salvate.', ko: "감사합니다! 응답이 저장되었습니다." },
+      submitError: { id: 'Pengiriman gagal. Silakan coba lagi.', en: 'Submission failed. Please try again.', zh: '提交失败，请重试。', es: 'Error al enviar. Inténtalo de nuevo.', ja: '送信に失敗しました。もう一度お試しください。', it: 'Invio non riuscito. Riprova.', ko: "제출에 실패했습니다. 다시 시도해 주세요." },
+      photoError: { id: 'Pilih foto JPG, PNG, atau WebP dengan ukuran maksimal 5 MB.', en: 'Please choose a JPG, PNG, or WebP photo up to 5 MB.', zh: '请选择不超过 5MB 的 JPG、PNG 或 WebP 图片。', es: 'Elige una foto JPG, PNG o WebP de hasta 5 MB.', ja: '5MB以内のJPG・PNG・WebP画像を選んでください。', it: 'Scegli una foto JPG, PNG o WebP di massimo 5 MB.', ko: "최대 5MB의 JPG, PNG 또는 WebP 사진을 선택해 주세요." },
+      notReady: { id: 'Formulir belum siap. Silakan muat ulang halaman.', en: "The form isn't ready yet. Please reload the page.", zh: '表单尚未就绪，请刷新页面。', es: 'El formulario aún no está listo. Recarga la página.', ja: 'フォームの準備ができていません。ページを再読み込みしてください。', it: 'Il modulo non è ancora pronto. Ricarica la pagina.', ko: "양식이 아직 준비되지 않았습니다. 페이지를 새로고침해 주세요." },
+      joinEyebrow: { id: 'Sensus terkirim', en: 'Census submitted', zh: '普查已提交', es: 'Censo enviado', ja: '送信完了', it: 'Censimento inviato', ko: "등록 완료" },
+      joinTitle: { id: 'Gaskeun, join komunitas!', en: "Let's go, join the community!", zh: '来吧，加入社群！', es: '¡Vamos, únete a la comunidad!', ja: 'さあ、コミュニティに参加しよう！', it: 'Dai, unisciti alla community!', ko: "커뮤니티에 함께해요!" },
       joinBody: {
         id: 'Scan QR di bawah buat langsung gabung WhatsApp Community Westroops — info kegiatan &amp; keseruan lainnya ada di situ.',
         en: 'Scan the QR below to join the Westroops WhatsApp Community — event info and more fun stuff is in there.',
@@ -305,14 +306,22 @@
         es: 'Escanea el QR de abajo para unirte a la Comunidad de WhatsApp de Westroops — ahí encontrarás info de actividades y más.',
         ja: '下のQRコードを読み取って、WestroopsのWhatsAppコミュニティに参加しよう —— イベント情報やお楽しみがそこに。',
         it: 'Scansiona il QR qui sotto per unirti alla Community WhatsApp di Westroops — lì trovi info sugli eventi e altro ancora.',
+        ko: "아래 QR 코드를 스캔해 Westroops WhatsApp 커뮤니티에 참여하고 활동 소식을 받아 보세요.",
       },
-      joinOpenLink: { id: 'Buka link WhatsApp', en: 'Open WhatsApp link', zh: '打开 WhatsApp 链接', es: 'Abrir enlace de WhatsApp', ja: 'WhatsAppリンクを開く', it: 'Apri il link WhatsApp' },
-      joinLater: { id: 'Nanti saja', en: 'Maybe later', zh: '稍后再说', es: 'Más tarde', ja: 'あとで', it: 'Più tardi' },
-      closeAria: { id: 'Tutup', en: 'Close', zh: '关闭', es: 'Cerrar', ja: '閉じる', it: 'Chiudi' },
+      joinOpenLink: { id: 'Buka link WhatsApp', en: 'Open WhatsApp link', zh: '打开 WhatsApp 链接', es: 'Abrir enlace de WhatsApp', ja: 'WhatsAppリンクを開く', it: 'Apri il link WhatsApp', ko: "WhatsApp 링크 열기" },
+      joinLater: { id: 'Nanti saja', en: 'Maybe later', zh: '稍后再说', es: 'Más tarde', ja: 'あとで', it: 'Più tardi', ko: "나중에" },
+      closeAria: { id: 'Tutup', en: 'Close', zh: '关闭', es: 'Cerrar', ja: '閉じる', it: 'Chiudi', ko: "닫기" },
     };
     const censusLang = (() => {
-      const preference = localStorage.getItem('westroops-language');
-      return Object.hasOwn(CENSUS_LANG_TAGS, preference) ? preference : 'en';
+      const requested = new URLSearchParams(location.search).get('lang');
+      if (Object.hasOwn(CENSUS_LANG_TAGS, requested)) return requested;
+      try {
+        const preference = localStorage.getItem('westroops-language');
+        if (Object.hasOwn(CENSUS_LANG_TAGS, preference)) return preference;
+      } catch {
+        // The embedded form can still use the language sent by the site.
+      }
+      return 'en';
     })();
     function ct(key) {
       const entry = CENSUS_I18N[key];
@@ -320,7 +329,8 @@
       return entry[censusLang] ?? entry.id ?? '';
     }
     function applyCensusLanguage() {
-      document.documentElement.lang = CENSUS_LANG_TAGS[censusLang] || 'en';
+      document.documentElement.lang = CENSUS_LANG_TAGS[censusLang];
+      document.title = ct('title');
       for (const node of document.querySelectorAll('[data-i18n]')) node.innerHTML = ct(node.dataset.i18n);
       for (const node of document.querySelectorAll('[data-i18n-placeholder]')) node.placeholder = ct(node.dataset.i18nPlaceholder);
       for (const node of document.querySelectorAll('[data-i18n-aria-label]')) node.setAttribute('aria-label', ct(node.dataset.i18nAriaLabel));
@@ -337,12 +347,12 @@
       'Seni & desain': 'icon-palette', 'Pelayanan sosial': 'icon-handshake',
     };
     const INTEREST_LABEL_I18N = {
-      'Musik': { id: 'Musik', en: 'Music', zh: '音乐', es: 'Música', ja: '音楽', it: 'Musica' },
-      'Menyanyi': { id: 'Menyanyi', en: 'Singing', zh: '唱歌', es: 'Canto', ja: '歌唱', it: 'Canto' },
-      'Olahraga': { id: 'Olahraga', en: 'Sports', zh: '运动', es: 'Deportes', ja: 'スポーツ', it: 'Sport' },
-      'Media & dokumentasi': { id: 'Media & dokumentasi', en: 'Media & documentation', zh: '媒体与记录', es: 'Medios y documentación', ja: 'メディア・記録', it: 'Media e documentazione' },
-      'Seni & desain': { id: 'Seni & desain', en: 'Art & design', zh: '艺术与设计', es: 'Arte y diseño', ja: 'アート・デザイン', it: 'Arte e design' },
-      'Pelayanan sosial': { id: 'Pelayanan sosial', en: 'Social outreach', zh: '社会服务', es: 'Servicio social', ja: '社会奉仕', it: 'Servizio sociale' },
+      'Musik': { id: 'Musik', en: 'Music', zh: '音乐', es: 'Música', ja: '音楽', it: 'Musica', ko: "음악" },
+      'Menyanyi': { id: 'Menyanyi', en: 'Singing', zh: '唱歌', es: 'Canto', ja: '歌唱', it: 'Canto', ko: "노래" },
+      'Olahraga': { id: 'Olahraga', en: 'Sports', zh: '运动', es: 'Deportes', ja: 'スポーツ', it: 'Sport', ko: "스포츠" },
+      'Media & dokumentasi': { id: 'Media & dokumentasi', en: 'Media & documentation', zh: '媒体与记录', es: 'Medios y documentación', ja: 'メディア・記録', it: 'Media e documentazione', ko: "미디어·기록" },
+      'Seni & desain': { id: 'Seni & desain', en: 'Art & design', zh: '艺术与设计', es: 'Arte y diseño', ja: 'アート・デザイン', it: 'Arte e design', ko: "예술·디자인" },
+      'Pelayanan sosial': { id: 'Pelayanan sosial', en: 'Social outreach', zh: '社会服务', es: 'Servicio social', ja: '社会奉仕', it: 'Servizio sociale', ko: "지역사회 봉사" },
     };
     function interestLabel(value) {
       const entry = INTEREST_LABEL_I18N[value];

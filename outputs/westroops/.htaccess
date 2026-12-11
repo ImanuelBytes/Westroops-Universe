@@ -1,0 +1,4 @@
+DirectoryIndex index.html
+RewriteEngine On
+RewriteRule (^|/)(census|roster)-connection\.json$ - [R=404,L,NC]
+RewriteRule ^api(?:/(?!index\.php$).*)?$ api/index.php [L]
