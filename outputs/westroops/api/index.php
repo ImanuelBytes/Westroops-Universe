@@ -154,12 +154,8 @@ function serveDirectory(): never
 
 function servePhoto(string $id): never
 {
-    $image = appsScript('census', 'photo', ['memberId' => $id]);
-    $error = $image->error ?? '';
-    // Some Apps Script versions return Google's localized message instead of a not_found code.
-    if (is_string($error) && ($error === 'not_found'
-        || str_starts_with($error, 'Item dengan ID yang ditetapkan tidak dapat ditemukan')
-        || str_starts_with($error, 'No item with the given ID could be found'))) {
+    $image = appsScript('roster', 'photo', ['memberId' => $id]);
+    if (($image->error ?? '') === 'not_found') {
         sendJson(404, ['ok' => false, 'error' => 'not_found']);
     }
     if (($image->ok ?? false) !== true || !in_array($image->mime ?? '', PHOTO_TYPES, true) || !is_string($image->base64 ?? null)) {
@@ -180,6 +176,13 @@ if (($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') {
 
 try {
     switch ($route) {
+        case '/api/activities':
+            requireMethod('GET');
+            $schedule = appsScript('roster', 'activities');
+            if (($schedule->ok ?? false) !== true || !is_array($schedule->activities ?? null)) {
+                throw new RuntimeException('invalid activities response');
+            }
+            sendJson(200, ['activities' => $schedule->activities]);
         case '/api/roster':
             requireMethod('GET');
             serveDirectory();

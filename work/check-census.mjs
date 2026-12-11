@@ -69,9 +69,9 @@ const token = context.beginCensus().token;
 const answers = {
   token,
   nama: 'Demo Westroops',
-  status: 'Sudah Terdaftar Kolom',
+  status: 'Sudah Terdaftar di Jemaat',
   kolom: 'Kolom 4',
-  gender: 'Memilih untuk tidak menjawab',
+  gender: 'Perempuan',
   lahir: '2008-12-10',
   domisili: '=A1',
   gereja: 'Gereja Fiktif',
@@ -83,10 +83,12 @@ const answers = {
 assert.throws(() => context.submitCensus({...answers,kolom:''}));
 assert.throws(() => context.submitCensus({...answers,email:''}), /email/);
 assert.throws(() => context.submitCensus({...answers,hp:'abc'}), /nomor HP/);
+assert.throws(() => context.submitCensus({...answers,gender:'Memilih untuk tidak menjawab'}), /jenis kelamin/);
 assert.equal(context.submitCensus(answers).saved,true);
 assert.equal(context.submitCensus(answers).saved,true);
 assert.equal(logs.length,2);
 assert.equal(logs[1][1],'2026-12-10 09:30:00');
+assert.equal(logs[1][3],'Sudah Terdaftar di Jemaat');
 assert.equal(logs[1][4],'Kolom 4');
 assert.equal(logs[1][8],'Pemuda');
 assert.equal(logs[1][9],"'=A1");
@@ -101,7 +103,8 @@ assert.equal(created[1].parents[0],'test-file-1');
 logs[0].splice(13, 2, 'Kolom pengurus');
 logs[1].splice(13, 2, 'Catatan lama');
 const nextToken = context.beginCensus().token;
-assert.equal(context.submitCensus({...answers, token: nextToken, hp: '+6281234567890'}).saved, true);
+assert.equal(context.submitCensus({...answers, token: nextToken, status:'Sudah Terdaftar Kolom', hp: '+6281234567890'}).saved, true);
+assert.equal(logs[2][3],'Sudah Terdaftar di Jemaat');
 assert.deepEqual(logs[0].slice(13), ['Kolom pengurus', 'Email', 'No. HP Aktif']);
 assert.deepEqual(logs[1].slice(13), ['Catatan lama']);
 assert.deepEqual(logs[2].slice(13), ['', 'demo@example.com', "'+6281234567890"]);

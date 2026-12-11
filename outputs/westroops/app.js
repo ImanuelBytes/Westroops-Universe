@@ -231,72 +231,131 @@ function mountHeroVideo(videoId) {
 
 mountHeroVideo(heroMedia.youtubeId);
 
-const eventTrack = document.querySelector('.event-track');
-const activityTabs = document.querySelector('.activity-tabs');
-let activityIndex = 0;
+const activityGroups = document.querySelector('#daftar-kegiatan');
 function renderEvents() {
-  const position = eventTrack.scrollLeft;
-  for (const [tabIndex, tab] of Array.from(activityTabs.children).entries()) {
-    tab.setAttribute('aria-pressed', String(tabIndex === activityIndex));
-  }
-  const cards = kegiatanKategori[activityIndex].kegiatan.map(event => {
-    const card = document.createElement('article');
-    card.className = 'event';
-    const art = document.createElement('div');
-    art.className = 'event-art';
-    if (event.photo) {
-      art.append(makeImage(event.photo, t(event.alt)));
-    } else {
-      art.classList.add('poster', 'poster-' + event.poster);
-      art.setAttribute('aria-hidden', 'true');
-      for (const word of event.display) {
-        const line = document.createElement('span');
-        line.textContent = t(word);
-        art.append(line);
-      }
-    }
-
-    const info = document.createElement('div');
-    info.className = 'event-info';
-    const heading = document.createElement('h3');
-    heading.textContent = t(event.title);
-    info.append(heading);
-    if (event.schedule) {
-      const schedule = document.createElement('p');
-      schedule.className = 'schedule';
-      schedule.textContent = t(event.schedule, {time: t('serviceTime')});
-      info.append(schedule);
-    }
-    const description = document.createElement('p');
-    description.textContent = t(event.description);
-    info.append(description);
-    const details = document.createElement('button');
-    details.type = 'button';
-    details.className = 'event-open';
-    details.textContent = t('details');
-    details.setAttribute('aria-label', t('activityDetails', {name: heading.textContent}));
-    details.setAttribute('aria-haspopup', 'dialog');
-    details.addEventListener('click', () => openEvent(event));
-    info.append(details);
-    card.append(art, info);
-    return card;
+  const groups = kegiatanKategori.map(category => {
+    const section = document.createElement('section');
+    section.className = 'activity-group';
+    const title = document.createElement('h3');
+    title.textContent = t(category.label);
+    const track = document.createElement('div');
+    track.className = 'event-track';
+    track.append(...category.kegiatan.map(makeActivityCard));
+    section.append(title, track);
+    if (category.id === 'sports') renderDocumentation(memoriSports, section, 'h4');
+    return section;
   });
-  eventTrack.replaceChildren(...cards);
-  eventTrack.scrollLeft = position;
+  activityGroups.replaceChildren(...groups);
 }
 
-function showActivityCategory(index) {
-  activityIndex = index;
-  renderEvents();
+function makeActivityCard(event) {
+  const card = document.createElement('article');
+  card.className = 'event';
+  const art = document.createElement('div');
+  art.className = 'event-art';
+  if (event.photo) {
+    art.append(makeImage(event.photo, t(event.alt)));
+  } else {
+    art.classList.add('poster', 'poster-' + event.poster);
+    art.setAttribute('aria-hidden', 'true');
+    for (const word of event.display) {
+      const line = document.createElement('span');
+      line.textContent = t(word);
+      art.append(line);
+    }
+  }
+
+  const info = document.createElement('div');
+  info.className = 'event-info';
+  const heading = document.createElement('h4');
+  heading.textContent = t(event.title);
+  info.append(heading);
+  if (event.schedule) {
+    const schedule = document.createElement('p');
+    schedule.className = 'schedule';
+    schedule.textContent = t(event.schedule, {time: t('serviceTime')});
+    info.append(schedule);
+  }
+  const description = document.createElement('p');
+  description.textContent = t(event.description);
+  info.append(description);
+  const details = document.createElement('button');
+  details.type = 'button';
+  details.className = 'event-open';
+  details.textContent = t('details');
+  details.setAttribute('aria-label', t('activityDetails', {name: heading.textContent}));
+  details.setAttribute('aria-haspopup', 'dialog');
+  details.addEventListener('click', () => openEvent(event));
+  info.append(details);
+  card.append(art, info);
+  return card;
 }
 
-for (const [index, category] of kegiatanKategori.entries()) {
-  const tab = document.createElement('button');
-  tab.type = 'button';
-  tab.dataset.i18n = category.label;
-  tab.setAttribute('aria-controls', 'daftar-kegiatan');
-  tab.addEventListener('click', () => showActivityCategory(index));
-  activityTabs.append(tab);
+const upcomingTrack = document.querySelector('#upcoming-activities');
+const upcomingStatus = document.querySelector('#upcoming-status');
+let upcoming = [];
+let upcomingState = 'upcomingLoading';
+
+function renderUpcoming() {
+  const [activity] = upcoming;
+  upcomingStatus.hidden = Boolean(activity);
+  upcomingStatus.textContent = t(upcomingState);
+  if (!activity) {
+    upcomingTrack.replaceChildren();
+    return;
+  }
+  const locale = languages[language].tag;
+  const dateFormat = new Intl.DateTimeFormat(locale, {dateStyle: 'long', timeZone: 'UTC'});
+  const dayFormat = new Intl.DateTimeFormat(locale, {day: 'numeric', timeZone: 'UTC'});
+  const monthYearFormat = new Intl.DateTimeFormat(locale, {month: 'short', year: 'numeric', timeZone: 'UTC'});
+  const card = document.createElement('details');
+  card.className = 'upcoming-card';
+  card.open = upcomingTrack.firstElementChild?.open ?? false;
+  const summary = document.createElement('summary');
+  const title = document.createElement('span');
+  title.className = 'upcoming-title';
+  title.textContent = activity.title;
+  const date = document.createElement('time');
+  date.dateTime = activity.date;
+  const instant = new Date(activity.date + 'T00:00:00Z');
+  date.setAttribute('aria-label', dateFormat.format(instant));
+  const day = document.createElement('strong');
+  day.textContent = dayFormat.format(instant);
+  const month = document.createElement('small');
+  month.textContent = monthYearFormat.format(instant);
+  date.append(day, month);
+  summary.append(date, title);
+  const details = document.createElement('div');
+  details.className = 'upcoming-details';
+  for (const [label, value] of [['', activity.description], ['activityPic', activity.pic], ['activityKhadim', activity.khadim]]) {
+    if (!value) continue;
+    const field = document.createElement('p');
+    field.textContent = label ? t(label) + ' · ' + value : value;
+    details.append(field);
+  }
+  if (details.childElementCount) {
+    card.append(summary, details);
+    upcomingTrack.replaceChildren(card);
+  } else {
+    const entry = document.createElement('article');
+    entry.className = 'upcoming-static';
+    entry.append(date, title);
+    upcomingTrack.replaceChildren(entry);
+  }
+}
+
+async function loadUpcoming() {
+  try {
+    const response = await fetch('/api/activities');
+    if (!response.ok) throw Error('Schedule unavailable');
+    const {activities} = await response.json();
+    if (!Array.isArray(activities)) throw Error('Invalid schedule');
+    upcoming = activities.slice(0, 1);
+    upcomingState = 'upcomingEmpty';
+  } catch {
+    upcomingState = 'upcomingUnavailable';
+  }
+  renderUpcoming();
 }
 
 const eventDialog = document.querySelector('.event-dialog');
@@ -305,6 +364,9 @@ const eventCopy = eventDialog.querySelector('#event-copy');
 const eventSchedule = eventDialog.querySelector('#event-schedule');
 const extraTitle = eventDialog.querySelector('#event-extra-title');
 const extraContent = eventDialog.querySelector('#event-extra-content');
+const eventExtra = eventDialog.querySelector('.event-extra');
+const archiveYears = eventDialog.querySelector('.archive-years');
+const extraControls = eventExtra.querySelector('.controls');
 const extraPrevious = eventDialog.querySelector('[data-extra-prev]');
 const extraNext = eventDialog.querySelector('[data-extra-next]');
 const replay = eventDialog.querySelector('.service-replay');
@@ -313,6 +375,44 @@ let extraPages = [];
 let extraIndex = 0;
 let touchOrigin;
 let swipedAt = 0;
+let archiveStrings = {};
+let archivePhotos = {};
+const eventArchives = new Map();
+
+function renderDocumentation(collection, target, headingTag = 'h3') {
+  const photos = collection.filter(photo => photo.photo);
+  if (!photos.length) return;
+  const heading = document.createElement(headingTag);
+  heading.textContent = t('eventDocumentation');
+  const grid = document.createElement('div');
+  grid.className = 'event-documentation';
+  grid.append(...photos.map((photo, index) => makePhotoButton(photo, index, photos, false)));
+  target.append(heading, grid);
+}
+
+function archiveValue(edition, field) {
+  const value = archiveStrings[annualFieldKey(edition.id, field)]?.[0];
+  return typeof value === 'string' ? value.trim() : edition[field];
+}
+
+function archivePortrait(edition, field) {
+  return contentPhotoUrl(archivePhotos[annualFieldKey(edition.id, field)]) ||
+    defaultArchivePortrait(edition, field, archiveValue(edition, field));
+}
+
+function refreshArchives() {
+  for (const [id, event] of Object.entries(annualEvents)) {
+    const editions = annualEditions(id, archiveStrings[annualFieldKey(id, 'years')]?.[0]);
+    for (const edition of editions) {
+      for (const item of edition.photos) item.photo = contentPhotoUrl(archivePhotos['memori.' + item.id]) || item.photo;
+    }
+    const records = editions.filter(edition => edition.year || edition.photos.some(item => item.photo) ||
+      Object.keys(annualFields).some(field => archiveValue(edition, field) || archivePortrait(edition, field)));
+    eventArchives.set(id, records);
+    kategoriMemori[event.memoryIndex].foto = records.flatMap(edition => edition.photos.filter(item => item.photo));
+  }
+}
+refreshArchives();
 
 function renderCalendar(month, schedule) {
   const locale = languages[language].tag;
@@ -391,30 +491,108 @@ function showReplay() {
   replayPlayer.replaceChildren(frame);
 }
 
-function renderEdition(edition, photos) {
+function archiveDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value ?? '')) return null;
+  const date = new Date(value + 'T00:00:00Z');
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value ? date : null;
+}
+
+function renderEdition(edition) {
   const panel = document.createElement('article');
-  panel.className = 'edition-slide';
-  if (edition.upcoming) panel.classList.add('edition-upcoming');
+  panel.className = 'archive-edition';
+  const header = document.createElement('header');
+  header.className = 'archive-edition-head';
+  const editionLabel = document.createElement('p');
+  editionLabel.className = 'archive-edition-label';
+  editionLabel.textContent = [t(edition.title), edition.year].filter(Boolean).join(' · ');
+  const theme = archiveValue(edition, 'theme');
   const title = document.createElement('h4');
-  title.textContent = [t(edition.title), edition.year].filter(Boolean).join(' · ');
-  panel.append(title);
-  if (edition.photo) {
-    panel.append(makePhotoButton(edition, photos.indexOf(edition), photos, false));
+  title.textContent = theme || editionLabel.textContent;
+  if (theme) header.append(editionLabel);
+  header.append(title);
+  const start = archiveDate(archiveValue(edition, 'dateStart'));
+  const end = archiveDate(archiveValue(edition, 'dateEnd'));
+  const venue = archiveValue(edition, 'venue');
+  const details = document.createElement('dl');
+  details.className = 'archive-facts';
+  if (start) {
+    const dateLabel = document.createElement('dt');
+    dateLabel.textContent = t('eventDate');
+    const date = document.createElement('dd');
+    const format = new Intl.DateTimeFormat(languages[language].tag, {dateStyle: 'long', timeZone: 'UTC'});
+    date.textContent = end && end > start ? format.formatRange(start, end) : format.format(start);
+    details.append(dateLabel, date);
   }
-  if (edition.text) {
+  if (venue) {
+    const venueLabel = document.createElement('dt');
+    venueLabel.textContent = t('eventVenue');
+    const location = document.createElement('dd');
+    location.textContent = venue;
+    details.append(venueLabel, location);
+  }
+  if (details.childElementCount) header.append(details);
+  const scripture = archiveValue(edition, 'scripture');
+  if (scripture) {
+    const reference = document.createElement('p');
+    reference.className = 'archive-scripture';
+    reference.textContent = t('eventScripture') + ' · ' + scripture;
+    header.append(reference);
+  }
+  const explanation = archiveValue(edition, 'explanation');
+  if (explanation) {
     const text = document.createElement('p');
-    text.textContent = t(edition.text);
-    panel.append(text);
+    text.className = 'archive-explanation';
+    text.textContent = explanation;
+    header.append(text);
   }
-  if (edition.video) {
-    const video = document.createElement('a');
-    video.className = 'history-video';
-    video.href = edition.video.url;
-    video.target = '_blank';
-    video.rel = 'noopener';
-    video.textContent = t(edition.video.title);
-    panel.append(video);
+  panel.append(header);
+  const team = document.createElement('div');
+  team.className = 'event-team';
+  for (const field of annualPhotoFields) {
+    const name = archiveValue(edition, field);
+    const url = archivePortrait(edition, field);
+    if (!name && !url) continue;
+    const person = document.createElement('div');
+    person.className = 'archive-person';
+    const label = document.createElement('h5');
+    label.textContent = t(annualFields[field]);
+    const portrait = makePortrait({nama: name?.replace(/^Pnt\.\s*/i, '') || label.textContent, foto: url}, '');
+    person.append(portrait);
+    if (name) {
+      const text = document.createElement('p');
+      text.textContent = name;
+      person.append(text);
+    }
+    person.append(label);
+    team.append(person);
   }
+  if (team.childElementCount) panel.append(team);
+  const song = archiveValue(edition, 'themeSong');
+  const songUrl = archiveValue(edition, 'themeSongUrl');
+  if (song || songUrl) {
+    const songCard = document.createElement('div');
+    songCard.className = 'archive-song';
+    const songLabel = document.createElement('h5');
+    songLabel.textContent = t('eventThemeSong');
+    songCard.append(songLabel);
+    if (/^https:\/\/\S+$/i.test(songUrl ?? '')) {
+      const link = document.createElement('a');
+      link.href = songUrl;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = song || t('eventThemeSong');
+      songCard.append(link);
+    } else if (song) {
+      const text = document.createElement('p');
+      text.textContent = song;
+      songCard.append(text);
+    }
+    panel.append(songCard);
+  }
+  const gallery = document.createElement('div');
+  gallery.className = 'archive-gallery';
+  renderDocumentation(edition.photos, gallery, 'h5');
+  if (gallery.childElementCount) panel.append(gallery);
   return [panel];
 }
 
@@ -423,6 +601,9 @@ function showExtra(index) {
   extraContent.replaceChildren(...extraPages[index]());
   extraPrevious.disabled = index === 0;
   extraNext.disabled = index === extraPages.length - 1;
+  for (const [yearIndex, button] of Array.from(archiveYears.children).entries()) {
+    button.setAttribute('aria-pressed', String(yearIndex === index));
+  }
 }
 
 function moveExtra(direction) {
@@ -430,14 +611,46 @@ function moveExtra(direction) {
   if (index >= 0 && index < extraPages.length) showExtra(index);
 }
 
+function renderArchive(id, selectedYear) {
+  const editions = eventArchives.get(id);
+  archiveYears.replaceChildren();
+  archiveYears.hidden = editions.length === 0;
+  extraTitle.textContent = t('history');
+  extraPages = editions.map(edition => () => renderEdition(edition));
+  if (!editions.length) {
+    const message = document.createElement('p');
+    message.className = 'archive-empty';
+    message.textContent = t('archiveEmpty');
+    extraContent.replaceChildren(message);
+    return;
+  }
+  for (const [index, edition] of editions.entries()) {
+    const year = document.createElement('button');
+    year.type = 'button';
+    year.value = edition.year || '';
+    year.textContent = edition.year || t('archiveUndated');
+    year.setAttribute('aria-controls', 'event-extra-content');
+    year.addEventListener('click', () => showExtra(index));
+    archiveYears.append(year);
+  }
+  const selected = editions.findIndex(edition => (edition.year || '') === selectedYear);
+  showExtra(selected < 0 ? editions.length - 1 : selected);
+}
+
 function openEvent(event) {
   eventDialog.dataset.activity = event.poster || 'awaken';
+  eventDialog.dataset.annual = event.eventId || '';
+  eventDialog.classList.toggle('annual-dialog', Boolean(event.eventId));
   eventTitle.textContent = t(event.title);
   eventCopy.textContent = t(event.detail || event.description);
   eventSchedule.textContent = event.schedule ? t(event.schedule, {time: t('serviceTime')}) : '';
   eventSchedule.hidden = !event.schedule;
   replay.hidden = !event.calendar;
   replayPlayer.replaceChildren();
+  eventExtra.hidden = !event.calendar && !event.eventId;
+  archiveYears.replaceChildren();
+  archiveYears.hidden = true;
+  extraControls.hidden = Boolean(event.eventId);
 
   touchOrigin = null;
   swipedAt = 0;
@@ -449,15 +662,10 @@ function openEvent(event) {
     extraPages = months.map(month => () => renderCalendar(month, event.calendar));
     showExtra(0);
     showReplay();
+  } else if (event.eventId) {
+    renderArchive(event.eventId);
   } else {
-    extraTitle.textContent = t('history');
-    extraPrevious.setAttribute('aria-label', t('previousEdition'));
-    extraNext.setAttribute('aria-label', t('nextEdition'));
-    const photos = (event.memoryIds || []).map(id => memori.find(photo => photo.id === id)).filter(Boolean);
-    const history = photos.length ? photos : [{title: event.title, text: 'noHistory'}];
-    const editions = [...history, {...event.nextEdition, upcoming: true}];
-    extraPages = editions.map(edition => () => renderEdition(edition, photos));
-    showExtra(history.length - 1);
+    extraPages = [];
   }
   eventDialog.showModal();
   eventDialog.scrollTop = 0;
@@ -466,7 +674,7 @@ function openEvent(event) {
 extraPrevious.addEventListener('click', () => moveExtra(-1));
 extraNext.addEventListener('click', () => moveExtra(1));
 eventDialog.addEventListener('keydown', event => {
-  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+  if (!eventExtra.hidden && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
     event.preventDefault();
     moveExtra(event.key === 'ArrowLeft' ? -1 : 1);
   }
@@ -738,7 +946,9 @@ function showMemoryCategory(index) {
   for (const [tabIndex, tab] of Array.from(memoryTabs.children).entries()) {
     tab.setAttribute('aria-pressed', String(tabIndex === index));
   }
-  const thumbnails = category.foto.map(photo => photo.photo ? makePhotoButton(photo, 0, [photo]) : makeMemoryPlaceholder(photo));
+  const photos = category.foto.filter(photo => photo.photo);
+  const thumbnails = category.foto.filter(photo => photo.photo || photo.year).map(photo =>
+    photo.photo ? makePhotoButton(photo, photos.indexOf(photo), photos) : makeMemoryPlaceholder(photo));
   if (thumbnails.length) {
     memoryGrid.replaceChildren(...thumbnails);
   } else {
@@ -771,34 +981,6 @@ lightbox.addEventListener('keydown', event => {
   }
 });
 
-function connectCarousel(track, previous, next) {
-  const update = () => {
-    const end = track.scrollWidth - track.clientWidth;
-    previous.disabled = track.scrollLeft < 2;
-    next.disabled = track.scrollLeft >= end - 2;
-  };
-  const step = (direction) => {
-    const first = track.firstElementChild;
-    if (!first) return;
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    track.scrollBy({
-      left: direction * (first.getBoundingClientRect().width + gap),
-      behavior: motion.matches ? 'instant' : 'smooth',
-    });
-  };
-  previous.addEventListener('click', () => step(-1));
-  next.addEventListener('click', () => step(1));
-  track.addEventListener('scroll', update, {passive: true});
-  track.addEventListener('keydown', event => {
-    if (event.target === track && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
-      event.preventDefault();
-      step(event.key === 'ArrowLeft' ? -1 : 1);
-    }
-  });
-  new ResizeObserver(update).observe(track);
-  update();
-}
-
 function applyLanguage() {
   languagePicker.querySelector('.current-flag').setAttribute('href', '#flag-' + language);
   for (const flag of languageFlags) flag.setAttribute('aria-pressed', String(flag.dataset.language === language));
@@ -815,6 +997,10 @@ function applyLanguage() {
   heroPhoto.alt = t(heroMedia.alt);
   setMenu(menu.getAttribute('aria-expanded') === 'true');
   renderEvents();
+  renderUpcoming();
+  if (eventDialog.open && eventDialog.dataset.annual) {
+    renderArchive(eventDialog.dataset.annual, archiveYears.querySelector('[aria-pressed="true"]')?.value);
+  }
   showMemoryCategory(memoryIndex);
 }
 
@@ -833,10 +1019,10 @@ for (const flag of languageFlags) {
 }
 applyLanguage();
 loadMemberDirectory();
+loadUpcoming();
 window.setInterval(() => {
   if (!document.hidden) loadMemberDirectory();
 }, 60000);
-connectCarousel(eventTrack, document.querySelector('[data-event-prev]'), document.querySelector('[data-event-next]'));
 
 function slugifyName(value) {
   return String(value).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -851,6 +1037,8 @@ async function loadContentOverrides() {
     });
     if (!response.ok) return;
     const {strings: overrideStrings, photos} = await response.json();
+    archiveStrings = overrideStrings ?? {};
+    archivePhotos = photos ?? {};
     for (const [key, overrides] of Object.entries(overrideStrings ?? {})) {
       if (!Object.hasOwn(strings, key) || !Array.isArray(overrides)) continue;
       strings[key] = strings[key].map((fallback, index) => {
@@ -862,29 +1050,30 @@ async function loadContentOverrides() {
       });
     }
     if (photos) {
-      if (photos['hero.photo']) {
+      const heroUrl = contentPhotoUrl(photos['hero.photo']);
+      if (heroUrl) {
         // heroMedia.photo is copied by value into the AWAKEN event card and the AWAKEN 5.0 memori entry at load time, so every copy needs updating.
-        const url = photos['hero.photo'].url;
-        heroMedia.photo = url;
-        heroPhoto.src = url;
+        heroMedia.photo = heroUrl;
+        heroPhoto.src = heroUrl;
         const awakenEvent = kegiatanKategori[1]?.kegiatan.find(item => item.title === 'AWAKEN');
-        if (awakenEvent) awakenEvent.photo = url;
+        if (awakenEvent) awakenEvent.photo = heroUrl;
         const awakenMemori = memori.find(item => item.id === 'awaken-5');
-        if (awakenMemori) awakenMemori.photo = url;
+        if (awakenMemori) awakenMemori.photo = heroUrl;
       }
       for (const group of board) {
         for (const member of group.anggota) {
-          const override = photos['member.' + slugifyName(member.nama)];
+          const override = contentPhotoUrl(photos['member.' + slugifyName(member.nama)]);
           if (!override) continue;
-          member.foto = override.url;
-          boardImages.get(member.nama)?.setAttribute('src', override.url);
+          member.foto = override;
+          boardImages.get(member.nama)?.setAttribute('src', override);
         }
       }
-      for (const item of memori) {
-        const override = photos['memori.' + item.id];
-        if (override) item.photo = override.url;
+      for (const item of memoriSports) {
+        const override = contentPhotoUrl(photos['memori.' + item.id]);
+        if (override) item.photo = override;
       }
     }
+    refreshArchives();
     applyLanguage();
   } catch {
     // Keep the static default content if overrides are unavailable.

@@ -12,28 +12,24 @@ const DIRECTORY_INTERESTS = {
   'Pelayanan sosial': 'outreach', 'Lainnya': 'otherInterest',
 };
 
-function doGet() {
-  return directoryJson_({ok: false, error: 'unauthorized'});
-}
-
-function doPost(event) {
+function directoryDispatch_(request, bodyLength) {
+  const key = PropertiesService.getScriptProperties().getProperty(DIRECTORY_KEY);
+  if (!directoryKeyMatches_(key, request?.token)) return null;
   try {
-    if (!event?.postData || event.postData.length > 1024) return directoryJson_({ok: false, error: 'invalid_request'});
-    const request = JSON.parse(event.postData.contents);
-    const key = PropertiesService.getScriptProperties().getProperty(DIRECTORY_KEY);
-    if (!directoryKeyMatches_(key, request?.token)) return directoryJson_({ok: false, error: 'unauthorized'});
+    if (bodyLength > 1024) return directoryJson_({ok: false, error: 'invalid_request'});
+    if (request.action === 'activities') return directoryJson_({ok: true, activities: upcomingActivities_()});
     if (!['list', 'photo'].includes(request.action)) return directoryJson_({ok: false, error: 'invalid_request'});
 
     const members = directoryMembers_();
     if (request.action === 'list') {
       return directoryJson_({
         ok: true,
-        members: members.map(({photoId, ...member}) => ({...member, hasPhoto: Boolean(photoId)})),
+        members: members.map(({photo, ...member}) => ({...member, hasPhoto: Boolean(photo)})),
       });
     }
     const member = members.find(item => item.id === request.memberId);
-    if (!member?.photoId) return directoryJson_({ok: false, error: 'not_found'});
-    return directoryJson_(directoryPhoto_(member.photoId));
+    if (!member?.photo) return directoryJson_({ok: false, error: 'not_found'});
+    return directoryJson_(directoryPhoto_(member.photo));
   } catch {
     return directoryJson_({ok: false, error: 'source_unavailable'});
   }
@@ -60,18 +56,23 @@ function directoryMembers_() {
   const interestColumn = position('Minat & Bakat');
   const photoColumn = position('Ngana pe foto paling gaga');
   if ([idColumn, nameColumn, birthColumn, photoColumn].some(index => index < 0)) throw Error('Required census columns missing');
+  const photoRange = tab.getRange(2, photoColumn + 1, rows.length, 1);
+  const photoLinks = photoRange.getRichTextValues();
+  const photoFormulas = photoRange.getFormulas();
 
   const today = Utilities.formatDate(new Date(), DIRECTORY_TZ, 'yyyy-MM-dd');
   const sheetZone = book.getSpreadsheetTimeZone();
   const members = [];
-  for (const row of rows) {
+  for (const [index, row] of rows.entries()) {
     const id = String(row[idColumn] || '').trim().toLowerCase();
     const name = String(row[nameColumn] || '').trim().replace(/\s+/g, ' ');
     if (!name || !DIRECTORY_MEMBER_ID.test(id) || DIRECTORY_TEST_IDS.has(id) ||
         /^kimi antonelli$/i.test(name) || /^uji sensus\b/i.test(name)) continue;
     const age = directoryAge_(row[birthColumn], today, sheetZone);
     if (age === null) continue;
-    const photo = String(row[photoColumn] || '').match(/^https:\/\/drive\.google\.com\/open\?id=([A-Za-z0-9_-]+)$/);
+    const richText = photoLinks[index][0];
+    const photo = [row[photoColumn], photoFormulas[index][0], richText?.getLinkUrl(),
+      ...(richText?.getRuns().map(run => run.getLinkUrl()) || [])].map(directoryPhotoRef_).find(Boolean);
     const interests = String(row[interestColumn] || '').split(',').map(label => DIRECTORY_INTERESTS[label.trim()]).filter(Boolean);
     members.push({
       id,
@@ -81,7 +82,7 @@ function directoryMembers_() {
       lewatBatas: age > 31,
       asalGereja: String(row[churchColumn] || '').trim(),
       minat: [...new Set(interests)],
-      photoId: photo?.[1] || '',
+      photo,
     });
   }
   return members;
@@ -95,15 +96,26 @@ function directoryAge_(value, today, sheetZone) {
   return Number(today.slice(0, 4)) - Number(iso.slice(0, 4)) - Number(today.slice(5) < iso.slice(5));
 }
 
-function directoryPhoto_(id) {
-  const response = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(id) + '?alt=media', {
-    headers: {Authorization: 'Bearer ' + ScriptApp.getOAuthToken()},
-    muteHttpExceptions: true,
-    followRedirects: false,
-  });
-  if (response.getResponseCode() !== 200) return {ok: false, error: 'not_found'};
-  const blob = response.getBlob();
-  const mime = blob.getContentType();
+function directoryPhotoRef_(value) {
+  const url = String(value || '').match(/https:\/\/drive\.google\.com\/[^\s"'<>]+/i)?.[0];
+  if (!url) return null;
+  const id = url.match(/\/file\/d\/([\w-]+)/)?.[1] || url.match(/[?&]id=([\w-]+)/i)?.[1];
+  const resourceKey = url.match(/[?&]resourcekey=([\w-]+)/i)?.[1];
+  return id ? {id, resourceKey} : null;
+}
+
+function directoryPhoto_({id, resourceKey}) {
+  let blob;
+  try {
+    const file = resourceKey ? DriveApp.getFileByIdAndResourceKey(id, resourceKey) : DriveApp.getFileById(id);
+    blob = file.getBlob();
+  } catch (error) {
+    if (/No item with the given ID|Item dengan ID yang ditetapkan/i.test(String(error))) {
+      return {ok: false, error: 'not_found'};
+    }
+    throw error;
+  }
+  const mime = String(blob.getContentType() || '').split(';')[0].toLowerCase();
   const bytes = blob.getBytes();
   if (!DIRECTORY_PHOTO_TYPES.includes(mime) || !bytes.length || bytes.length > DIRECTORY_PHOTO_LIMIT) return {ok: false, error: 'not_found'};
   return {ok: true, mime, base64: Utilities.base64Encode(bytes)};

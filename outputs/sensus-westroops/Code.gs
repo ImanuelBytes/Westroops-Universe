@@ -39,8 +39,11 @@ function submitCensus(form) {
 
     const today = Utilities.formatDate(new Date(started), WIB, 'yyyy-MM-dd');
     const birth = birthInfo_(text_(form.lahir), today);
-    const status = select_(form.status, ['Jemaat Baru', 'Sudah Terdaftar Kolom'], 'status jemaat');
-    const kolom = status === 'Sudah Terdaftar Kolom'
+    const statusValue = text_(form.status);
+    const registeredStatus = 'Sudah Terdaftar di Jemaat';
+    const status = select_(statusValue === 'Sudah Terdaftar Kolom' ? registeredStatus : statusValue,
+      ['Jemaat Baru', registeredStatus], 'status jemaat');
+    const kolom = status === registeredStatus
       ? select_(form.kolom, ['Kolom 1', 'Kolom 2', 'Kolom 3', 'Kolom 4', 'Kolom 5', 'Kolom 6'], 'kolom')
       : '';
     const interests = [...new Set(text_(form.minat).split('|').filter(Boolean))];
@@ -55,7 +58,7 @@ function submitCensus(form) {
       required_(form.nama, 120, 'nama lengkap'),
       status,
       kolom,
-      select_(form.gender, ['Laki-laki', 'Perempuan', 'Memilih untuk tidak menjawab'], 'jenis kelamin'),
+      select_(form.gender, ['Laki-laki', 'Perempuan'], 'jenis kelamin'),
       birth.date,
       birth.age,
       birth.category,

@@ -174,7 +174,7 @@
         <select name="status" required>
           <option value="" data-i18n="statusPlaceholder">Pilih status</option>
           <option value="Jemaat Baru" data-i18n="statusNew">Jemaat Baru</option>
-          <option value="Sudah Terdaftar Kolom" data-i18n="statusRegistered">Sudah Terdaftar Kolom</option>
+          <option value="Sudah Terdaftar di Jemaat" data-i18n="statusRegistered">Sudah Terdaftar di Jemaat</option>
         </select>
       </label>
       <label id="column-field" hidden><span data-i18n="kolomLabel">Kolom</span>
@@ -188,7 +188,6 @@
         <select name="gender" required>
           <option value="" data-i18n="genderPlaceholder">Pilih jenis kelamin</option>
           <option value="Laki-laki" data-i18n="genderMale">Laki-laki</option><option value="Perempuan" data-i18n="genderFemale">Perempuan</option>
-          <option value="Memilih untuk tidak menjawab" data-i18n="genderPreferNot">Memilih untuk tidak menjawab</option>
         </select>
       </label>
       <label><span data-i18n="birthLabel">Tanggal lahir</span>
@@ -262,7 +261,7 @@
       statusLabel: { id: 'Status jemaat', en: 'Congregation status', zh: '会众身份', es: 'Estado de membresía', ja: '会衆ステータス', it: 'Stato di appartenenza', ko: "교인 등록 상태" },
       statusPlaceholder: { id: 'Pilih status', en: 'Select a status', zh: '选择身份', es: 'Selecciona un estado', ja: 'ステータスを選択', it: 'Seleziona uno stato', ko: "등록 상태 선택" },
       statusNew: { id: 'Jemaat Baru', en: 'New Member', zh: '新会友', es: 'Miembro nuevo', ja: '新規会員', it: 'Nuovo membro', ko: "새 교인" },
-      statusRegistered: { id: 'Sudah Terdaftar Kolom', en: 'Already Registered in a Column', zh: '已登记小组（Kolom）', es: 'Ya registrado en una Column', ja: 'すでにコラム（Kolom）登録済み', it: 'Già registrato in una Colonna (Kolom)', ko: "이미 소그룹(Kolom)에 등록됨" },
+      statusRegistered: { id: 'Sudah Terdaftar di Jemaat', en: 'Already Registered with the Congregation', zh: '已在本堂会登记', es: 'Ya inscrito en la congregación', ja: '教会に登録済み', it: 'Già registrato presso la comunità ecclesiale', ko: '이미 교회에 등록됨' },
       kolomLabel: { id: 'Kolom', en: 'Column', zh: '小组（Kolom）', es: 'Columna (Kolom)', ja: 'コラム（Kolom）', it: 'Colonna (Kolom)', ko: "소그룹 (Kolom)" },
       kolomPlaceholder: { id: 'Pilih kolom', en: 'Select a column', zh: '选择小组', es: 'Selecciona una columna', ja: 'コラムを選択', it: 'Seleziona una colonna', ko: "소그룹 선택" },
       kolom1: { id: 'Kolom 1', en: 'Column 1', zh: '小组 1', es: 'Columna 1', ja: 'コラム 1', it: 'Colonna 1', ko: "소그룹 1" },
@@ -275,7 +274,6 @@
       genderPlaceholder: { id: 'Pilih jenis kelamin', en: 'Select gender', zh: '选择性别', es: 'Selecciona el género', ja: '性別を選択', it: 'Seleziona il genere', ko: "성별 선택" },
       genderMale: { id: 'Laki-laki', en: 'Male', zh: '男', es: 'Masculino', ja: '男性', it: 'Maschio', ko: "남성" },
       genderFemale: { id: 'Perempuan', en: 'Female', zh: '女', es: 'Femenino', ja: '女性', it: 'Femmina', ko: "여성" },
-      genderPreferNot: { id: 'Memilih untuk tidak menjawab', en: 'Prefer not to say', zh: '不愿透露', es: 'Prefiero no decirlo', ja: '回答しない', it: 'Preferisco non rispondere', ko: "응답하지 않음" },
       birthLabel: { id: 'Tanggal lahir', en: 'Date of birth', zh: '出生日期', es: 'Fecha de nacimiento', ja: '生年月日', it: 'Data di nascita', ko: "생년월일" },
       domisiliLabel: { id: 'Domisili (Alamat di Jakarta)', en: 'Address (in Jakarta)', zh: '现居住址（雅加达）', es: 'Domicilio (en Yakarta)', ja: '居住地（ジャカルタ）', it: 'Residenza (a Giacarta)', ko: "거주지 (자카르타 주소)" },
       domisiliPlaceholder: { id: 'Jalan, RT/RW, kelurahan…', en: 'Street, RT/RW, kelurahan…', zh: '街道、RT/RW、行政村…', es: 'Calle, RT/RW, kelurahan…', ja: '通り、RT/RW、行政区…', it: 'Via, RT/RW, kelurahan…', ko: "도로명, RT/RW, 행정동 등" },
@@ -543,7 +541,7 @@
     setTime(opened);
 
     field.status.addEventListener('change', () => {
-      const registered = field.status.value === 'Sudah Terdaftar Kolom';
+      const registered = field.status.value === 'Sudah Terdaftar di Jemaat';
       document.querySelector('#column-field').hidden = !registered;
       field.kolom.disabled = !registered;
       field.kolom.required = registered;

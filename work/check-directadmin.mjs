@@ -57,17 +57,23 @@ const publicFields = ['nama', 'umur', 'kelompok', 'lewatBatas', 'asalGereja', 'm
 for (const member of roster.members) {
   assert.ok(Object.keys(member).every(key => publicFields.includes(key)), 'Only public roster fields');
 }
-const photo = roster.members.find(member => member.foto)?.foto;
+const photo = roster.members.find(member => member.kelompok === 'youth' && member.foto)?.foto;
 if (photo) {
   assert.match(photo, /^\/api\/roster\/photo\/[0-9a-f-]{36}$/);
-  const response = await request(photo, {}, [200, 404], 'Roster photo');
-  if (response.status === 404) {
-    assert.equal((await response.json()).error, 'not_found');
-    console.warn('One roster photo was not available from Apps Script/Drive. The page can show initials.');
-  } else {
-    assert.match(response.headers.get('content-type') ?? '', /^image\/(jpeg|png|webp)$/);
-    assert.ok((await response.arrayBuffer()).byteLength > 0);
-  }
+  const response = await request(photo, {}, 200, 'Youth roster photo');
+  assert.match(response.headers.get('content-type') ?? '', /^image\/(jpeg|png|webp)$/);
+  assert.ok((await response.arrayBuffer()).byteLength > 0);
+}
+
+const schedule = await jsonRequest('/api/activities');
+assert.ok(Array.isArray(schedule.activities));
+let previousDate = '';
+for (const activity of schedule.activities) {
+  assert.match(activity.date, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(activity.date >= previousDate, 'Activities are in date order');
+  assert.ok(activity.title);
+  if (!/^(ibadah|worship)\b/i.test(activity.category)) assert.equal(activity.khadim, undefined);
+  previousDate = activity.date;
 }
 
 const content = await jsonRequest('/api/content', post({action: 'getContent'}));
@@ -91,9 +97,10 @@ assert.equal(rejectedSubmission.ok, false, 'Apps Script rejects a submission wit
 assert.notEqual(rejectedSubmission.saved, true);
 await jsonRequest('/api/content', post({action: 'unsupported'}), 400);
 await jsonRequest('/api/roster', {headers: {'Sec-Fetch-Site': 'cross-site'}}, 403);
+await jsonRequest('/api/activities', {method: 'POST'}, 405);
 await jsonRequest('/api/roster/photo/invalid', {}, 404);
 for (const privatePath of ['/census-connection.json', '/roster-connection.json', '/work/census-connection.json']) {
   await request(privatePath, {}, 404);
 }
 
-console.log('DirectAdmin smoke checks passed for the public site, census, roster, content, and Admin Console session checks.');
+console.log('DirectAdmin smoke checks passed for the public site, census, roster, Activities, content, and Admin Console sessions.');

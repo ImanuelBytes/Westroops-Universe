@@ -333,6 +333,7 @@ button.ghost:hover { background: #ffffff1a; border-color: var(--fire-2); }
 }
 .photo-tile:hover { border-color: #ffffff33; transform: translateY(-2px); }
 .photo-tile img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #2a2a22; display: block; }
+.photo-tile img[hidden] { display: none; }
 .photo-tile .photo-label { font-size: .78rem; font-weight: 700; padding: 9px 9px 2px; color: #e9e6da; }
 .photo-tile .photo-actions { display: flex; gap: 6px; padding: 7px 9px 11px; }
 .photo-tile input[type="file"] { display: none; }
@@ -400,7 +401,16 @@ button.ghost:hover { background: #ffffff1a; border-color: var(--fire-2); }
 
 .form-block { margin-bottom: 26px; }
 .form-block label { display: grid; gap: 6px; font-weight: 700; font-size: .88rem; max-width: 480px; color: #e3dfd0; }
-.form-block input[type="url"] {
+.annual-editor { display: grid; gap: 12px; }
+.form-block.inline.archive-year-form { align-items: end; }
+.admin-archive-edition { margin-block: 10px; border: 1px solid #ffffff30; border-radius: 10px; padding: 12px; }
+.admin-archive-edition summary { cursor: pointer; font-weight: 750; }
+.admin-archive-edition[open] summary { margin-bottom: 14px; }
+.archive-admin-warning { margin: 0 0 14px; padding: 8px 10px; color: #ffe4af; background: #493519; border-inline-start: 3px solid #e6ad5a; border-radius: 5px; }
+.annual-editor textarea { min-height: 5rem; resize: vertical; }
+#schedule-admin a { color: var(--paper); }
+#schedule-admin li { margin-block: 6px; }
+.form-block input[type="url"], .annual-editor input, .annual-editor textarea {
   padding: 10px 13px;
   border: 1px solid #ffffff26;
   background: var(--panel-2);
@@ -410,7 +420,7 @@ button.ghost:hover { background: #ffffff1a; border-color: var(--fire-2); }
   box-sizing: border-box;
   transition: border-color .15s, box-shadow .15s;
 }
-.form-block input[type="url"]:focus { outline: none; border-color: var(--fire); box-shadow: 0 0 0 3px var(--glow); }
+.form-block input[type="url"]:focus, .annual-editor :is(input, textarea):focus { outline: none; border-color: var(--fire); box-shadow: 0 0 0 3px var(--glow); }
 .form-block .hint { color: var(--muted); font-size: .82rem; margin: 8px 0 0; }
 .form-block.inline { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .form-block.inline input, .form-block.inline select {

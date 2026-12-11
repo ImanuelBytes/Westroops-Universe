@@ -74,7 +74,7 @@ async function serveRoster(req, res, pathname) {
     }
     const photo = pathname.match(memberPhotoPattern);
     if (!photo) return res.writeHead(404, privateHeaders).end();
-    const image = await censusPhoto(photo[1]);
+    const image = await readRoster('photo', photo[1]);
     if (image.error === 'not_found') return res.writeHead(404, privateHeaders).end();
     if (!image.ok || !photoTypes.has(image.mime) || typeof image.base64 !== 'string') throw Error('Photo unavailable');
     const bytes = Buffer.from(image.base64, 'base64');
@@ -85,19 +85,16 @@ async function serveRoster(req, res, pathname) {
   }
 }
 
-async function censusPhoto(memberId) {
-  const {url, token} = JSON.parse(await readFile(censusConnectionPath, 'utf8'));
-  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url) || !/^[a-f0-9]{64}$/.test(token)) {
-    throw Error('Census connection is not configured');
+async function serveActivities(req, res) {
+  if (req.headers['sec-fetch-site'] === 'cross-site') return res.writeHead(403, privateHeaders).end();
+  if (req.method !== 'GET') return res.writeHead(405, {...privateHeaders, Allow: 'GET'}).end();
+  try {
+    const {ok, activities} = await readRoster('activities');
+    if (!ok || !Array.isArray(activities)) throw Error('Schedule unavailable');
+    return res.writeHead(200, {...privateHeaders, 'Content-Type': 'application/json'}).end(JSON.stringify({activities}));
+  } catch {
+    return res.writeHead(503, privateHeaders).end();
   }
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({token, action: 'photo', memberId}),
-    signal: AbortSignal.timeout(25000),
-  });
-  if (!response.ok) throw Error('Census service unavailable');
-  return response.json();
 }
 
 async function censusAction(action, form) {
@@ -193,6 +190,7 @@ http.createServer(async (req,res)=>{
   try {
     if (!isAuthorized(req)) return res.writeHead(401, authHeaders).end('Butuh login untuk melihat preview ini.');
     const url = new URL(req.url, 'http://127.0.0.1');
+    if (url.pathname === '/api/activities') return await serveActivities(req, res);
     if (url.pathname === '/api/roster' || url.pathname.startsWith('/api/roster/')) return await serveRoster(req, res, url.pathname);
     if (url.pathname.startsWith('/api/census/')) return await serveCensus(req, res, url.pathname);
     if (url.pathname === '/api/content') return await serveContent(req, res, url.pathname);

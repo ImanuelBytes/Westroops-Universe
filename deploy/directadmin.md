@@ -38,11 +38,28 @@ Paket ini menggunakan PHP 8.3 atau lebih baru dengan ekstensi cURL. Web server h
 
    Bila API mengembalikan 503, cek error log PHP untuk entri `[Westroops API]`. Log membedakan file koneksi yang hilang, ekstensi cURL yang belum aktif, dan kegagalan koneksi ke Apps Script. Bila rute API menghasilkan 404 HTML, periksa document root dan dukungan rewrite `.htaccess`.
 
-   Bila direktori muncul tetapi satu foto tidak tersedia, cek akses Drive untuk file foto pada deployment Apps Script Sensus. Halaman menampilkan inisial jika foto tidak dapat dimuat.
+   Bila direktori muncul tetapi satu foto tidak tersedia, cek apakah akun eksekusi Apps Script Direktori dapat membaca file foto yang dirujuk oleh baris sensus. Halaman menampilkan inisial jika foto tidak dapat dimuat.
+
+## Apps Script Direktori dan jadwal Activities
+
+Proyek Apps Script **Sensus Westroops · Pengiriman** memiliki deployment Sensus dan Direktori yang masing-masing menunjuk ke versi tersendiri. Tambahkan [Directory.gs](../outputs/sensus-westroops/Directory.gs) dan [Activities.gs](../outputs/sensus-westroops/Activities.gs) di editor proyek tersebut. Pertahankan `Kode.gs`, `Index.html`, dan manifest proyek yang aktif. Di dalam `doPost` pada `Kode.gs`, tepat setelah `const request = JSON.parse(event.postData.contents);`, tambahkan:
+
+```js
+const directoryResponse = directoryDispatch_(request, event.postData.length);
+if (directoryResponse) return directoryResponse;
+```
+
+`directoryDispatch_` memakai token direktori dari properti skrip yang sudah tersedia. Manifest produksi sudah menyertakan `drive.readonly`. Akun eksekusi perlu akses baca ke file foto sensus dan [tab Activities di Living Document](https://docs.google.com/spreadsheets/d/19Sbw3KdjJfgEHc65MZcOfuIMC4BBZSg5/edit#gid=356965200). Terbitkan versi baru hanya pada deployment Direktori dengan URL yang tercatat di `roster-connection.json`. Setelah daftar anggota, foto, dan jadwal bisa dibaca dari deployment tersebut, rilis checkout situs melalui DirectAdmin.
+
+Isi `Tanggal`, `Title Kegiatan`, `Description Kegiatan`, `PIC`, `Jenis Kegiatan`, dan `Khadim` di tab Activities. Gunakan sel tanggal atau format `YYYY-MM-DD`. Isi `Jenis Kegiatan` dengan `Ibadah` untuk menampilkan Khadim. Situs menampilkan baris mulai dari hari ini menurut WIB. Perubahan jadwal terbaca dalam lima menit. Gunakan nama PIC yang boleh tampil di situs publik.
 
 ## Admin Console
 
 Admin Console tersedia di [halaman admin Westroops](https://youth.gmimimanueljakarta.or.id/admin.html). Halaman, aset, dan proxy `/api/content` ikut checkout yang sama. Pengelola situs masuk memakai akun Admin Console yang sudah terdaftar di Apps Script dan memiliki peran yang sesuai. Setelah deploy, uji dengan masuk, membuka **Konten Situs**, **Form Sensus**, dan **Log Aktivitas**, lalu keluar. Menu **Pengguna** tersedia untuk akun dengan peran admin.
+
+Di **Konten Situs**, bagian **Kegiatan** per acara memuat data dan foto dokumentasi menurut tahun. Gunakan **Tambah edisi** untuk menambah tahun. Foto dokumentasi yang disimpan di sana juga digunakan di Memories. Dokumentasi lama yang belum memiliki tahun tersedia di **Tanpa Tahun**. **Kegiatan · Event Terdekat** menampilkan data dari tab Activities dan menyediakan tautan untuk mengubahnya.
+
+Untuk perubahan pilihan sensus, terapkan pembaruan validasi `submitCensus` dari [Code.gs](../outputs/sensus-westroops/Code.gs) ke fungsi yang sama di `Kode.gs` tanpa menimpa handler Admin Console. Perbarui pilihan di [Index.html](../outputs/sensus-westroops/Index.html) proyek Google, lalu deploy versi baru pada deployment **Sensus** sebelum merilis halaman publik.
 
 ## Update rutin
 

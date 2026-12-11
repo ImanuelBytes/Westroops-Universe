@@ -94,13 +94,17 @@
       <div class="shell">
         <div class="section-head">
           <h2 id="judul-kegiatan" data-i18n="activities">Kegiatan</h2>
-          <div class="controls" aria-label="Kontrol carousel kegiatan" data-i18n-label="activityControls">
-            <button type="button" class="control previous" data-event-prev aria-controls="daftar-kegiatan" aria-label="Kegiatan sebelumnya" data-i18n-label="previousActivity"><span aria-hidden="true"></span></button>
-            <button type="button" class="control next" data-event-next aria-controls="daftar-kegiatan" aria-label="Kegiatan berikutnya" data-i18n-label="nextActivity"><span aria-hidden="true"></span></button>
-          </div>
         </div>
-        <div class="activity-tabs" role="group" aria-label="Kategori kegiatan" data-i18n-label="activityCategories"></div>
-        <div class="event-track" id="daftar-kegiatan" role="region" aria-label="Daftar kegiatan" data-i18n-label="activities" tabindex="0"></div>
+        <div class="activities-layout">
+          <aside class="upcoming-panel" aria-labelledby="upcoming-title">
+            <h3 id="upcoming-title" data-i18n="upcomingActivities">Upcoming Event</h3>
+            <div class="upcoming-feed">
+              <p id="upcoming-status" role="status"></p>
+              <div id="upcoming-activities"></div>
+            </div>
+          </aside>
+          <div id="daftar-kegiatan"></div>
+        </div>
       </div>
     </section>
 
@@ -176,6 +180,7 @@
               <button type="button" class="control next" data-extra-next aria-controls="event-extra-content"><span aria-hidden="true"></span></button>
             </div>
           </div>
+          <div class="archive-years" hidden></div>
           <div id="event-extra-content" aria-live="polite"></div>
         </section>
       </div>

@@ -126,26 +126,32 @@ try {
       }
     } else {
       console.log('checks',label,await js(`(async () => {
-        const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
         const require = (condition, label) => { if(!condition) throw Error(label); };
         require(document.querySelector('.site-header').classList.contains('is-scrolled'),'Sticky header');
         for(const link of document.querySelectorAll('.main-nav a')) {
           require(document.querySelector('main '+link.hash),'Navigation target: '+link.hash);
         }
-        const track=document.querySelector('.event-track');
-        const events=[...track.querySelectorAll('.event-open')];
+        const groups=[...document.querySelectorAll('#daftar-kegiatan .activity-group')];
+        require(groups.length===3,'Worship, Annual Event, and Sports groups');
+        require(!document.querySelector('#kegiatan [aria-pressed], [data-event-next], [data-event-prev]'),'Activities has no tabs or carousel controls');
+        const sports=[...groups[2].querySelectorAll('.event')];
+        const columns=innerWidth<600 ? 1 : 3;
+        require(sports[columns-1].offsetTop===sports[0].offsetTop && sports[columns].offsetTop>sports[0].offsetTop,'Sports wrap onto another row');
+        const events=[...document.querySelectorAll('#daftar-kegiatan .event-open')];
         const details=document.querySelector('.event-dialog');
-        for (const [index,title] of ['Ibadah Pemuda','AWAKEN','MISSIO DEI','Ibadah Menyambut Natal'].entries()){
+        for (const [index,title] of [[0,'Ibadah Pemuda'],[2,'AWAKEN'],[3,'MISSIO DEI'],[4,'Ibadah Menyambut Natal']]){
           events[index].click();
           require(details.open && details.querySelector('h2').textContent===title,'Event detail: '+title);
           const schedule=details.querySelector('.schedule');
           require(index===0 ? !schedule.hidden && schedule.textContent.includes('12.30 WIB') : schedule.hidden,'Confirmed schedule only');
-          require(details.querySelector('.history-empty').hidden===(index===1),'Match documentation availability');
-          if(index===1) {
-            const photos=details.querySelectorAll('.memory-item');
-            require(photos.length===4,'Four AWAKEN editions');
-            require(details.querySelector('.history-video').href.includes('zJUvkh6JsuE'),'AWAKEN 5.0 link');
-            photos[1].click();
+          if(index===2) {
+            const years=[...details.querySelectorAll('.archive-years button')];
+            require(years.length>=5,'Five AWAKEN editions');
+            require(details.querySelector('.archive-edition h4').textContent==='Release','Latest AWAKEN theme');
+            require(details.querySelector('.archive-song a').href.includes('zJUvkh6JsuE'),'AWAKEN 5.0 song link');
+            years.find(button => button.textContent==='2023').click();
+            require(details.querySelector('.archive-edition h4').textContent==='Stay With ME','Theme changes with archive year');
+            details.querySelector('.event-documentation button').click();
             const viewer=document.querySelector('.lightbox');
             await viewer.querySelector('img').decode();
             require(viewer.open && viewer.querySelector('figcaption').textContent.includes('AWAKEN 2.0'),'History photo viewer');
@@ -155,12 +161,6 @@ try {
           details.querySelector('[data-event-close]').click();
           require(!details.open,'Close event detail');
         }
-        document.querySelector('[data-event-next]').click();
-        await wait(750);
-        require(track.scrollLeft>2,'Advance carousel');
-        document.querySelector('[data-event-prev]').click();
-        await wait(750);
-        require(track.scrollLeft<2,'Return carousel');
         document.querySelectorAll('.memory-item')[1].click();
         const dialog=document.querySelector('.lightbox');
         const photo=dialog.querySelector('img');
@@ -197,18 +197,9 @@ try {
         await tap('.main-nav a[href="#kegiatan"]');
         await pause(800);
         if (!await js("location.hash==='#kegiatan' && !document.body.classList.contains('menu-open')")) throw Error('Follow mobile link and close menu');
-        const y = await js("Math.round(document.querySelector('.event-track').getBoundingClientRect().top+100)");
-        await touch('touchStart',325,y);
-        for (let x=305;x>=45;x-=20) {
-          await touch('touchMove',x,y);
-          await pause(15);
-        }
-        await touch('touchEnd');
-        await pause(550);
-        if (!await js("document.querySelector('.event-track').scrollLeft>100")) throw Error('Mobile touch swipe');
-        console.log('mobile real tap and swipe passed');
+        console.log('mobile activity navigation passed');
       }
-      await js("document.querySelectorAll('.event-open')[1].click()");
+      await js("document.querySelectorAll('.event-open')[2].click()");
       await pause(400);
       await capture('work/qa-detail-'+label+'.png');
       await js("document.querySelector('.event-dialog').close(); document.querySelector('.board').scrollIntoView({block:'start',behavior:'instant'})");

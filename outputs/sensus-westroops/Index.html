@@ -52,7 +52,7 @@
         <select name="status" required>
           <option value="">Pilih status</option>
           <option value="Jemaat Baru">Jemaat Baru</option>
-          <option value="Sudah Terdaftar Kolom">Sudah Terdaftar Kolom</option>
+          <option value="Sudah Terdaftar di Jemaat">Sudah Terdaftar di Jemaat</option>
         </select>
       </label>
       <label id="column-field" hidden>Kolom
@@ -66,7 +66,6 @@
         <select name="gender" required>
           <option value="">Pilih jenis kelamin</option>
           <option>Laki-laki</option><option>Perempuan</option>
-          <option>Memilih untuk tidak menjawab</option>
         </select>
       </label>
       <label>Tanggal lahir
@@ -130,7 +129,7 @@
     setTime(opened);
 
     field.status.addEventListener('change', () => {
-      const registered = field.status.value === 'Sudah Terdaftar Kolom';
+      const registered = field.status.value === 'Sudah Terdaftar di Jemaat';
       document.querySelector('#column-field').hidden = !registered;
       field.kolom.disabled = !registered;
       field.kolom.required = registered;

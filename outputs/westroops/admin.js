@@ -93,7 +93,7 @@
     },
     {
       id: 'kegiatan', label: 'Kegiatan',
-      keys: ['activityControls', 'previousActivity', 'nextActivity', 'details', 'activityDetails', 'closeActivity', 'activityCategories', 'categoryWorship', 'categoryEvent', 'service', 'servicePosterTop', 'servicePosterBottom', 'serviceSchedule', 'serviceTime', 'serviceSummary', 'serviceDetail', 'calendar', 'creativeWorship', 'focusGroup', 'latestReplay', 'openReplay', 'previousMonth', 'nextMonth', 'congregationWorship', 'regionalWorship', 'regionalPosterTop', 'regionalPosterBottom', 'regionalWorshipSummary', 'awakenSummary', 'awakenDetail', 'awakenSoon', 'missioSummary', 'missioDetail', 'missioNext', 'missioSoon', 'christmas', 'christmasPosterTop', 'christmasPosterBottom', 'christmasSummary', 'christmasDetail', 'christmasNext', 'christmasSoon', 'comingSoonActivity', 'sportBadminton', 'sportTennis', 'sportPadel', 'sportBasketball', 'sportEsports', 'history', 'noHistory', 'previousEdition', 'nextEdition'],
+      keys: ['details', 'activityDetails', 'closeActivity', 'categoryWorship', 'categoryAnnualEvent', 'upcomingActivities', 'upcomingLoading', 'upcomingEmpty', 'upcomingUnavailable', 'service', 'servicePosterTop', 'servicePosterBottom', 'serviceSchedule', 'serviceTime', 'serviceSummary', 'serviceDetail', 'calendar', 'creativeWorship', 'focusGroup', 'latestReplay', 'openReplay', 'previousMonth', 'nextMonth', 'congregationWorship', 'regionalWorship', 'regionalPosterTop', 'regionalPosterBottom', 'regionalWorshipSummary', 'awakenSummary', 'awakenDetail', 'awakenSoon', 'missioSummary', 'missioDetail', 'missioNext', 'missioSoon', 'christmas', 'christmasPosterTop', 'christmasPosterBottom', 'christmasSummary', 'christmasDetail', 'christmasNext', 'christmasSoon', 'comingSoonActivity', 'sportBadminton', 'sportTennis', 'sportPadel', 'sportBasketball', 'sportEsports', 'history', 'noHistory', 'previousEdition', 'nextEdition'],
     },
     {
       id: 'tentang', label: 'Tentang Kami (Pengurus)',
@@ -117,16 +117,15 @@
         slots.push({ key: 'member.' + slugify(member.nama), label: member.nama + ' (' + t_(group.komisi) + ')', fallback: member.foto, section: 'tentang' });
       }
     }
-    for (const item of memori) {
-      if (!item.photo) continue;
-      slots.push({ key: 'memori.' + item.id, label: item.title, fallback: item.photo, section: 'memori' });
+    for (const [index, item] of memoriSports.entries()) {
+      slots.push({ key: 'memori.' + item.id, label: 'Dokumentasi Sports ' + (index + 1) + ' · ' + item.title, section: 'sports' });
     }
     return slots;
   }
 
   function currentPhotoUrl(slot) {
     if (Object.hasOwn(state.dirtyPhotos, slot.key)) return state.dirtyPhotos[slot.key];
-    if (Object.hasOwn(state.content.photos, slot.key)) return state.content.photos[slot.key];
+    if (Object.hasOwn(state.content.photos, slot.key)) return contentPhotoUrl(state.content.photos[slot.key]);
     return slot.fallback;
   }
 
@@ -135,7 +134,9 @@
     tile.className = 'photo-tile';
     if (Object.hasOwn(state.dirtyPhotos, slot.key)) tile.classList.add('is-dirty');
     const img = document.createElement('img');
-    img.src = currentPhotoUrl(slot);
+    const url = currentPhotoUrl(slot);
+    if (url) img.src = url;
+    img.hidden = !url;
     img.alt = slot.label;
     img.loading = 'lazy';
     const label = document.createElement('p');
@@ -174,7 +175,9 @@
       const result = await call('adminUploadPhoto', { base64, mime: file.type, filename: file.name, slotKey: slot.key });
       state.dirtyPhotos[slot.key] = result.url;
       img.src = result.url;
+      img.hidden = false;
       tile.classList.add('is-dirty');
+      slot.onChange?.();
       contentStatus.textContent = 'Foto siap — klik "Simpan Perubahan" untuk menerapkan.';
     } catch (error) {
       contentStatus.textContent = error.message;
@@ -224,13 +227,178 @@
     return row;
   }
 
+  function renderAnnualEdition(edition, expanded) {
+    const panel = document.createElement('details');
+    panel.className = 'admin-archive-edition';
+    panel.open = expanded;
+    const summary = document.createElement('summary');
+    summary.textContent = [t_(edition.title), edition.year].filter(Boolean).join(' · ');
+    panel.append(summary);
+    const warning = document.createElement('p');
+    warning.className = 'archive-admin-warning';
+    warning.setAttribute('role', 'status');
+    panel.append(warning);
+    const fields = document.createElement('div');
+    fields.className = 'form-block annual-editor';
+    const inputs = new Map();
+    for (const [field, keyLabel] of Object.entries(annualFields)) {
+      const key = annualFieldKey(edition.id, field);
+      const label = document.createElement('label');
+      label.textContent = t_(keyLabel);
+      const input = document.createElement(field === 'explanation' ? 'textarea' : 'input');
+      if (field === 'themeSongUrl') input.type = 'url';
+      if (field === 'dateStart' || field === 'dateEnd') input.type = 'date';
+      input.value = state.dirtyStrings[key]?.[0] ?? state.content.strings[key]?.[0] ?? edition[field] ?? '';
+      inputs.set(field, input);
+      input.addEventListener('input', () => {
+        state.dirtyStrings[key] = Object.values(languages).map(() => input.value);
+        updateWarning();
+      });
+      label.append(input);
+      fields.append(label);
+    }
+    panel.append(fields);
+    const slots = [
+      ...annualPhotoFields.map(role => {
+        const key = annualFieldKey(edition.id, role);
+        const name = inputs.get(role).value.trim();
+        return {key, label: 'Foto ' + t_(annualFields[role]), fallback: defaultArchivePortrait(edition, role, name), onChange: updateWarning};
+      }),
+      ...edition.photos.map((photo, index) => ({
+        key: 'memori.' + photo.id, label: 'Dokumentasi ' + (index + 1), fallback: photo.photo, onChange: updateWarning,
+      })),
+    ];
+    function updateWarning() {
+      const missing = ['theme', 'dateStart', 'venue', 'explanation', 'scripture', 'chair', 'coordinator']
+        .filter(field => !inputs.get(field).value.trim()).map(field => t_(annualFields[field]));
+      const song = inputs.get('themeSong').value.trim();
+      if (!song || /^tba$/i.test(song)) missing.push(t_('eventThemeSong'));
+      else if (!/^https:\/\/\S+$/i.test(inputs.get('themeSongUrl').value.trim())) missing.push(t_('eventThemeSongUrl'));
+      for (const role of ['chair', 'coordinator']) {
+        const name = inputs.get(role).value.trim();
+        const slot = slots.find(photo => photo.key === annualFieldKey(edition.id, role));
+        if (name && !currentPhotoUrl({...slot, fallback: defaultArchivePortrait(edition, role, name)})) missing.push(slot.label);
+      }
+      if (edition.photos.length && !slots.slice(annualPhotoFields.length).some(currentPhotoUrl)) missing.push('Foto dokumentasi');
+      const from = inputs.get('dateStart').value;
+      const to = inputs.get('dateEnd').value;
+      const invalidRange = from && to && to < from;
+      inputs.get('dateEnd').setAttribute('aria-invalid', String(Boolean(invalidRange)));
+      warning.textContent = [
+        missing.length ? 'Lengkapi ' + missing.join(', ') + '.' : '',
+        invalidRange ? 'Tanggal selesai harus sama dengan atau setelah tanggal mulai.' : '',
+      ].filter(Boolean).join(' ');
+      warning.hidden = !warning.textContent;
+    }
+    updateWarning();
+    const heading = document.createElement('p');
+    heading.className = 'subgroup-title';
+    heading.textContent = 'Foto';
+    const grid = document.createElement('div');
+    grid.className = 'photo-grid';
+    grid.append(...slots.map(buildPhotoTile));
+    panel.append(heading, grid);
+    return panel;
+  }
+
+  function configuredAnnualYears(id) {
+    const key = annualFieldKey(id, 'years');
+    return state.dirtyStrings[key]?.[0] ?? state.content.strings[key]?.[0];
+  }
+
+  function renderAnnualEditor(id) {
+    const yearsKey = annualFieldKey(id, 'years');
+    const editor = document.createElement('div');
+    const add = document.createElement('form');
+    add.className = 'form-block inline archive-year-form';
+    const label = document.createElement('label');
+    label.textContent = 'Tahun edisi';
+    const input = document.createElement('input');
+    input.inputMode = 'numeric';
+    input.pattern = '[1-9][0-9]{3}';
+    input.required = true;
+    label.append(input);
+    const button = document.createElement('button');
+    button.className = 'ghost';
+    button.textContent = 'Tambah edisi';
+    add.append(label, button);
+    const list = document.createElement('div');
+    const render = highlightedYear => {
+      const editions = annualEditions(id, configuredAnnualYears(id));
+      list.replaceChildren(...editions.slice().reverse().map(edition =>
+        renderAnnualEdition(edition, Boolean(edition.year && edition.year === (highlightedYear || editions.at(-1).year)))));
+    };
+    add.addEventListener('submit', event => {
+      event.preventDefault();
+      const year = input.value;
+      if (annualEditions(id, configuredAnnualYears(id)).some(edition => edition.year === year)) {
+        input.setCustomValidity('Edisi untuk tahun ini sudah ada.');
+        input.reportValidity();
+        return;
+      }
+      state.dirtyStrings[yearsKey] = [[...annualYears(configuredAnnualYears(id)), year].sort().join(',')];
+      input.value = '';
+      render(year);
+      contentStatus.textContent = 'Edisi siap diisi. Klik “Simpan Perubahan” untuk menerapkan.';
+    });
+    input.addEventListener('input', () => input.setCustomValidity(''));
+    editor.append(add, list);
+    render();
+    return editor;
+  }
+
+  let scheduleMessage = 'Memuat jadwal…';
+  let scheduleRows = [];
+
+  function renderScheduleEditor() {
+    const panel = document.createElement('div');
+    panel.className = 'form-block';
+    const link = document.createElement('a');
+    link.href = activitiesWorkbook;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Tambah atau ubah jadwal di Living Document';
+    panel.append(link);
+    const list = document.createElement('ul');
+    for (const row of scheduleRows) {
+      const item = document.createElement('li');
+      item.textContent = [row.date, row.title, row.category, row.description, row.pic && 'PIC ' + row.pic,
+        row.khadim && 'Khadim ' + row.khadim].filter(Boolean).join(' · ');
+      list.append(item);
+    }
+    const status = document.createElement('p');
+    status.textContent = scheduleMessage;
+    panel.append(status, list);
+    return panel;
+  }
+
+  async function loadSchedule() {
+    try {
+      const response = await fetch('/api/activities');
+      if (!response.ok) throw Error();
+      const result = await response.json();
+      if (!Array.isArray(result.activities)) throw Error();
+      scheduleRows = result.activities;
+      scheduleMessage = scheduleRows.length ? '' : 'Belum ada event terjadwal.';
+    } catch {
+      scheduleMessage = 'Jadwal dari tab Activities belum dapat dimuat.';
+    }
+    const panel = document.querySelector('#schedule-admin');
+    if (panel) panel.replaceChildren(renderScheduleEditor());
+  }
+
   function renderContent(filter = '') {
     contentSectionsBox.replaceChildren();
     const term = filter.trim().toLowerCase();
     const slots = photoSlots();
     const assignedKeys = new Set(CONTENT_SECTIONS.flatMap(section => section.keys));
     const leftoverKeys = Object.keys(strings).filter(key => !assignedKeys.has(key)).sort();
-    const sections = [...CONTENT_SECTIONS, { id: 'lainnya', label: 'Lainnya', keys: leftoverKeys }];
+    const activityEditors = [
+      {id: 'schedule', label: 'Kegiatan · Event Terdekat', keys: []},
+      ...Object.entries(annualEvents).map(([id, event]) => ({id, label: 'Kegiatan · ' + event.title, keys: []})),
+      {id: 'sports', label: 'Kegiatan · Sports', keys: []},
+    ];
+    const sections = [...CONTENT_SECTIONS, ...activityEditors, { id: 'lainnya', label: 'Lainnya', keys: leftoverKeys }];
 
     for (const section of sections) {
       const sectionSlots = term ? slots.filter(slot => slot.section === section.id && slot.label.toLowerCase().includes(term)) : slots.filter(slot => slot.section === section.id);
@@ -239,7 +407,14 @@
         const values = currentStringValue(key);
         return (key + ' ' + values.join(' ')).toLowerCase().includes(term);
       });
-      if (!sectionSlots.length && !sectionKeys.length) continue;
+      const matches = !term || section.label.toLowerCase().includes(term);
+      const isAnnual = Object.hasOwn(annualEvents, section.id);
+      const matchesEdition = isAnnual && annualEditions(section.id, configuredAnnualYears(section.id))
+        .some(edition => [edition.year, edition.theme, ...Object.keys(annualFields).map(field => {
+          const key = annualFieldKey(edition.id, field);
+          return state.dirtyStrings[key]?.[0] ?? state.content.strings[key]?.[0];
+        })].some(value => String(value ?? '').toLowerCase().includes(term)));
+      if (!sectionSlots.length && !sectionKeys.length && !matchesEdition && !(matches && (isAnnual || section.id === 'schedule'))) continue;
 
       const details = document.createElement('details');
       details.className = 'content-section';
@@ -248,13 +423,21 @@
       summary.textContent = section.label;
       details.append(summary);
 
-      if (sectionSlots.length) {
+      if (isAnnual) details.append(renderAnnualEditor(section.id));
+      if (section.id === 'schedule') {
+        const schedule = document.createElement('div');
+        schedule.id = 'schedule-admin';
+        schedule.append(renderScheduleEditor());
+        details.append(schedule);
+      }
+      const visibleSlots = matches ? slots.filter(slot => slot.section === section.id) : sectionSlots;
+      if (visibleSlots.length) {
         const heading = document.createElement('p');
         heading.className = 'subgroup-title';
         heading.textContent = 'Foto';
         const grid = document.createElement('div');
         grid.className = 'photo-grid';
-        for (const slot of sectionSlots) grid.append(buildPhotoTile(slot));
+        for (const slot of visibleSlots) grid.append(buildPhotoTile(slot));
         details.append(heading, grid);
       }
       if (sectionKeys.length) {
@@ -502,6 +685,7 @@
       contentStatus.classList.add('is-error');
     }
     renderContent();
+    loadSchedule();
 
     try {
       const formResult = await call('getFormConfig');
