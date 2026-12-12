@@ -14,7 +14,7 @@ const CONTENT_ACTIONS = [
     'adminSaveFormConfig', 'adminAuditLog', 'adminUploadPhoto',
 ];
 
-function sendJson(int $status, array|object $payload): never
+function sendJson(int $status, $payload)
 {
     $body = json_encode($payload, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
     http_response_code($status);
@@ -127,7 +127,7 @@ function appsScript(string $service, string $action, array $fields = []): object
     return $result;
 }
 
-function serveDirectory(): never
+function serveDirectory()
 {
     $result = appsScript('roster', 'list');
     if (($result->ok ?? false) !== true || !is_array($result->members ?? null)) {
@@ -152,7 +152,7 @@ function serveDirectory(): never
     sendJson(200, ['members' => $members]);
 }
 
-function servePhoto(string $id): never
+function servePhoto(string $id)
 {
     $image = appsScript('roster', 'photo', ['memberId' => $id]);
     if (($image->error ?? '') === 'not_found') {
@@ -199,7 +199,7 @@ try {
             if (!in_array($action, CONTENT_ACTIONS, true)) {
                 sendJson(400, ['ok' => false, 'error' => 'invalid_action']);
             }
-            if (str_starts_with($action, 'admin') && $action !== 'adminLogin') {
+            if (strncmp($action, 'admin', 5) === 0 && $action !== 'adminLogin') {
                 $session = $body['sessionToken'] ?? null;
                 if (!is_string($session) || trim($session) === '') {
                     sendJson(401, ['ok' => false, 'error' => 'session_required']);
