@@ -19,15 +19,29 @@
     return row[0] || key;
   }
 
+  const ERROR_MESSAGES = {
+    payload_too_large: 'Berkas terlalu besar untuk diunggah.',
+    session_required: 'Sesi admin telah berakhir. Silakan login kembali.',
+    invalid_action: 'Aksi tidak dikenali oleh server.',
+    invalid_request: 'Permintaan tidak valid.',
+    service_unavailable: 'Layanan sedang tidak tersedia. Coba lagi sebentar lagi.',
+  };
+
   async function call(action, payload = {}) {
     const response = await fetch(API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action, sessionToken: state.sessionToken, ...payload }),
     });
-    if (!response.ok) throw Error('Layanan tidak tersedia.');
-    const result = await response.json();
-    if (!result.ok) throw Error(result.error || 'Terjadi kesalahan.');
+    // The server always answers with JSON, success or not — read it before
+    // deciding, so a non-2xx response (e.g. 413 for a too-large photo) still
+    // surfaces a specific reason instead of a generic "service unavailable".
+    const result = await response.json().catch(() => null);
+    if (!response.ok) {
+      const code = result?.error;
+      throw Error(ERROR_MESSAGES[code] || code || ('Layanan tidak tersedia (HTTP ' + response.status + ').'));
+    }
+    if (!result || !result.ok) throw Error(ERROR_MESSAGES[result?.error] || result?.error || 'Terjadi kesalahan.');
     return result;
   }
 

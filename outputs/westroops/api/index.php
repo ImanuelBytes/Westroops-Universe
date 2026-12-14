@@ -194,7 +194,9 @@ try {
             sendJson(200, appsScript('census', 'submit', ['form' => requestJson(8 * MIB)]));
         case '/api/content':
             requireMethod('POST');
-            $body = (array) requestJson(10 * MIB);
+            // adminUploadPhoto_ allows photos up to 8 MiB raw; base64 inflates that to
+            // roughly 10.7 MiB before JSON overhead, so the body limit must clear that.
+            $body = (array) requestJson(12 * MIB);
             $action = $body['action'] ?? '';
             if (!in_array($action, CONTENT_ACTIONS, true)) {
                 sendJson(400, ['ok' => false, 'error' => 'invalid_action']);

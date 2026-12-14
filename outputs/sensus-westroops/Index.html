@@ -96,8 +96,8 @@
         </div>
       </fieldset>
       <label class="wide">Ngana pe foto paling gaga
-        <input name="foto" type="file" accept="image/jpeg,image/png,image/webp">
-        <small>Opsional. JPG, PNG, atau WebP, maksimal 5 MB.</small>
+        <input name="foto" type="file" accept="image/*,.heic,.heif">
+        <small>Opsional. Dari HP mana saja, maksimal 5 MB.</small>
       </label>
       <div class="form-actions"><button type="submit">Kirim sensus</button></div>
       <p class="status" role="status"></p>
@@ -110,7 +110,33 @@
     const submit = form.querySelector('[type=submit]');
     const backend = window.google?.script;
     const maxPhoto = 5 * 1024 * 1024;
-    const fileTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    const nativePhotoTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
+    // Many phones (iPhone by default) save photos as HEIC/HEIF, which the backend can't
+    // store. If the browser can decode the file (Safari/iOS can, natively, even for HEIC),
+    // re-encode it to JPEG here so any photo format from any phone can be submitted.
+    async function normalizePhoto(file) {
+      if (nativePhotoTypes.includes(file.type)) return file;
+      if (!('createImageBitmap' in window)) throw Error('unsupported');
+      let bitmap;
+      try {
+        bitmap = await createImageBitmap(file);
+      } catch {
+        throw Error('unsupported');
+      }
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = bitmap.width;
+        canvas.height = bitmap.height;
+        canvas.getContext('2d').drawImage(bitmap, 0, 0);
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.92));
+        if (!blob) throw Error('unsupported');
+        const name = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+        return new File([blob], name, {type: 'image/jpeg'});
+      } finally {
+        bitmap.close?.();
+      }
+    }
 
     function message(value, error = false) {
       statusLine.textContent = value;
@@ -147,12 +173,27 @@
       message('Preview lokal. Jawaban belum dikirim ke Google Sheets.');
     }
 
-    form.addEventListener('submit', event => {
+    form.addEventListener('submit', async event => {
       event.preventDefault();
       const file = field.foto.files?.[0];
-      if (file && (file.size > maxPhoto || !fileTypes.includes(file.type))) {
-        message('Pilih foto JPG, PNG, atau WebP dengan ukuran maksimal 5 MB.', true);
-        return;
+      if (file) {
+        let photo;
+        try {
+          message('Memproses foto…');
+          photo = await normalizePhoto(file);
+        } catch {
+          message('Format foto ini tidak bisa diproses oleh browser ngana. Coba pilih foto lain atau ubah dulu ke JPG/PNG.', true);
+          return;
+        }
+        if (photo.size > maxPhoto) {
+          message('Ukuran foto maksimal 5 MB.', true);
+          return;
+        }
+        if (photo !== file) {
+          const transfer = new DataTransfer();
+          transfer.items.add(photo);
+          field.foto.files = transfer.files;
+        }
       }
       if (!backend) {
         message('Formulir ini masih dalam preview. Jawaban belum dikirim.');
