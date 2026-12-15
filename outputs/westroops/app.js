@@ -401,7 +401,7 @@ function archivePortrait(edition, field) {
 }
 
 function refreshArchives() {
-  for (const [id, event] of Object.entries(annualEvents)) {
+  for (const id of Object.keys(annualEvents)) {
     const editions = annualEditions(id, archiveStrings[annualFieldKey(id, 'years')]?.[0]);
     for (const edition of editions) {
       for (const item of edition.photos) item.photo = contentPhotoUrl(archivePhotos['memori.' + item.id]) || item.photo;
@@ -409,7 +409,6 @@ function refreshArchives() {
     const records = editions.filter(edition => edition.year || edition.photos.some(item => item.photo) ||
       Object.keys(annualFields).some(field => archiveValue(edition, field) || archivePortrait(edition, field)));
     eventArchives.set(id, records);
-    kategoriMemori[event.memoryIndex].foto = records.flatMap(edition => edition.photos.filter(item => item.photo));
   }
 }
 refreshArchives();
@@ -742,9 +741,6 @@ function openProfile(member, group) {
   age.classList.toggle('over-youth-age', overLimit);
   age.textContent = member.umur == null ? t('ageMissing') : t('ageValue', {age: member.umur});
   if (overLimit) age.append(' · ' + t('overYouthAge'));
-  const fullName = profile.querySelector('.profile-full-name');
-  fullName.hidden = !member.namaLengkap || member.namaLengkap === member.nama;
-  fullName.textContent = member.namaLengkap || '';
   const focus = profile.querySelector('.profile-focus');
   focus.hidden = profile.querySelector('.profile-focus-label').hidden = !member.fokus;
   focus.textContent = member.fokus ? t(member.fokus) : '';
@@ -825,7 +821,9 @@ async function loadMemberDirectory() {
     if (!response.ok) throw Error('Directory unavailable');
     const {members} = await response.json();
     if (!Array.isArray(members)) throw Error('Invalid directory');
-    if (JSON.stringify(members) !== JSON.stringify(memberDirectory)) memberDirectory = members;
+    const publicMembers = members.filter(member => typeof member?.namaPanggilan === 'string' && member.namaPanggilan.trim())
+      .map(member => ({...member, nama: member.namaPanggilan.trim()}));
+    if (JSON.stringify(publicMembers) !== JSON.stringify(memberDirectory)) memberDirectory = publicMembers;
     directoryStatus = '';
   } catch {
     memberDirectory = undefined;
@@ -852,7 +850,7 @@ for (const [index, group] of board.entries()) {
     card.setAttribute('aria-haspopup', 'dialog');
     card.dataset.profileName = member.nama;
     const image = makeImage(member.foto, '');
-    boardImages.set(member.nama, image);
+    boardImages.set(member.photoKey, image);
     const info = document.createElement('span');
     info.className = 'profile-card-info';
     const role = document.createElement('small');
@@ -873,7 +871,7 @@ profile.addEventListener('click', event => {
   if (event.target === profile) profile.close();
 });
 
-const memoryGrid = document.querySelector('.memory-grid');
+const memoryGrid = document.querySelector('#daftar-memori');
 const memoryTabs = document.querySelector('.memory-tabs');
 const lightbox = document.querySelector('.lightbox');
 const lightboxPhoto = lightbox.querySelector('img');
@@ -923,20 +921,6 @@ function makePhotoButton(photo, index, collection, showCaption = true) {
   return button;
 }
 
-function makeMemoryPlaceholder(item) {
-  const card = document.createElement('div');
-  card.className = 'memory-item memory-placeholder';
-  const title = document.createElement('strong');
-  title.textContent = item.title;
-  const year = document.createElement('small');
-  year.textContent = item.year;
-  const note = document.createElement('span');
-  note.className = 'memory-placeholder-note';
-  note.textContent = t('comingSoonActivity');
-  card.append(title, year, note);
-  return card;
-}
-
 const photoPrevious = lightbox.querySelector('[data-photo-prev]');
 const photoNext = lightbox.querySelector('[data-photo-next]');
 let memoryIndex = 0;
@@ -946,11 +930,33 @@ function showMemoryCategory(index) {
   for (const [tabIndex, tab] of Array.from(memoryTabs.children).entries()) {
     tab.setAttribute('aria-pressed', String(tabIndex === index));
   }
-  const photos = category.foto.filter(photo => photo.photo);
-  const thumbnails = category.foto.filter(photo => photo.photo || photo.year).map(photo =>
-    photo.photo ? makePhotoButton(photo, photos.indexOf(photo), photos) : makeMemoryPlaceholder(photo));
-  if (thumbnails.length) {
-    memoryGrid.replaceChildren(...thumbnails);
+  const editions = category.eventId
+    ? eventArchives.get(category.eventId)
+    : memoriSports.map(edition => ({...edition, photos: [edition]}));
+  const groups = [];
+  for (const edition of editions) {
+    const photos = edition.photos.filter(photo => photo.photo);
+    if (!photos.length && category.eventId) continue;
+    const group = document.createElement('section');
+    const heading = document.createElement('h3');
+    const grid = document.createElement('div');
+    group.className = 'memory-group';
+    heading.textContent = [t(edition.title), edition.year && !edition.title.includes(edition.year) ? edition.year : '']
+      .filter(Boolean).join(' · ');
+    grid.className = 'memory-grid';
+    grid.append(...photos.map((photo, photoIndex) => makePhotoButton(photo, photoIndex, photos)));
+    group.append(heading);
+    if (photos.length) {
+      group.append(grid);
+    } else {
+      const empty = document.createElement('p');
+      empty.textContent = t('noPhotos', {name: heading.textContent});
+      group.append(empty);
+    }
+    groups.push(group);
+  }
+  if (groups.length) {
+    memoryGrid.replaceChildren(...groups);
   } else {
     const message = document.createElement('p');
     message.className = 'memory-empty';
@@ -1024,10 +1030,6 @@ window.setInterval(() => {
   if (!document.hidden) loadMemberDirectory();
 }, 60000);
 
-function slugifyName(value) {
-  return String(value).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-}
-
 async function loadContentOverrides() {
   try {
     const response = await fetch('/api/content', {
@@ -1062,10 +1064,10 @@ async function loadContentOverrides() {
       }
       for (const group of board) {
         for (const member of group.anggota) {
-          const override = contentPhotoUrl(photos['member.' + slugifyName(member.nama)]);
+          const override = contentPhotoUrl(photos['member.' + member.photoKey]);
           if (!override) continue;
           member.foto = override;
-          boardImages.get(member.nama)?.setAttribute('src', override);
+          boardImages.get(member.photoKey)?.setAttribute('src', override);
         }
       }
       for (const item of memoriSports) {

@@ -172,6 +172,9 @@
       <label class="wide"><span data-i18n="nameLabel">Nama lengkap</span>
         <input name="nama" type="text" autocomplete="name" maxlength="120" required data-i18n-placeholder="namePlaceholder" placeholder="Nama sesuai KTP/akta">
       </label>
+      <label class="wide"><span data-i18n="nicknameLabel">Nama Panggilan</span>
+        <input name="namaPanggilan" type="text" autocomplete="nickname" maxlength="60" pattern=".*\S.*" required>
+      </label>
       <label><span data-i18n="statusLabel">Status jemaat</span>
         <select name="status" required>
           <option value="" data-i18n="statusPlaceholder">Pilih status</option>
@@ -267,19 +270,20 @@
       },
       timestamp: { id: 'Timestamp (WIB)', en: 'Timestamp (WIB)', zh: '时间戳（WIB）', es: 'Marca de tiempo (WIB)', ja: 'タイムスタンプ（WIB）', it: 'Timestamp (WIB)', ko: "작성 시간 (WIB)" },
       nameLabel: { id: 'Nama lengkap', en: 'Full name', zh: '全名', es: 'Nombre completo', ja: '氏名', it: 'Nome completo', ko: "성명" },
+      nicknameLabel: { id: 'Nama Panggilan', en: 'Nickname', zh: '昵称', es: 'Apodo', ja: 'ニックネーム', it: 'Soprannome', ko: '별명' },
       namePlaceholder: { id: 'Nama sesuai KTP/akta', en: 'Name as on your ID/birth certificate', zh: '与身份证/出生证明一致的姓名', es: 'Nombre según tu DNI/acta de nacimiento', ja: '身分証明書・出生証明書通りの氏名', it: "Nome come da documento d'identità/certificato di nascita", ko: "신분증 또는 출생증명서의 이름" },
       statusLabel: { id: 'Status jemaat', en: 'Congregation status', zh: '会众身份', es: 'Estado de membresía', ja: '会衆ステータス', it: 'Stato di appartenenza', ko: "교인 등록 상태" },
       statusPlaceholder: { id: 'Pilih status', en: 'Select a status', zh: '选择身份', es: 'Selecciona un estado', ja: 'ステータスを選択', it: 'Seleziona uno stato', ko: "등록 상태 선택" },
       statusNew: { id: 'Jemaat Baru', en: 'New Member', zh: '新会友', es: 'Miembro nuevo', ja: '新規会員', it: 'Nuovo membro', ko: "새 교인" },
       statusRegistered: { id: 'Sudah Terdaftar di Jemaat', en: 'Already Registered with the Congregation', zh: '已在本堂会登记', es: 'Ya inscrito en la congregación', ja: '教会に登録済み', it: 'Già registrato presso la comunità ecclesiale', ko: '이미 교회에 등록됨' },
-      kolomLabel: { id: 'Kolom', en: 'Column', zh: '小组（Kolom）', es: 'Columna (Kolom)', ja: 'コラム（Kolom）', it: 'Colonna (Kolom)', ko: "소그룹 (Kolom)" },
-      kolomPlaceholder: { id: 'Pilih kolom', en: 'Select a column', zh: '选择小组', es: 'Selecciona una columna', ja: 'コラムを選択', it: 'Seleziona una colonna', ko: "소그룹 선택" },
-      kolom1: { id: 'Kolom 1', en: 'Column 1', zh: '小组 1', es: 'Columna 1', ja: 'コラム 1', it: 'Colonna 1', ko: "소그룹 1" },
-      kolom2: { id: 'Kolom 2', en: 'Column 2', zh: '小组 2', es: 'Columna 2', ja: 'コラム 2', it: 'Colonna 2', ko: "소그룹 2" },
-      kolom3: { id: 'Kolom 3', en: 'Column 3', zh: '小组 3', es: 'Columna 3', ja: 'コラム 3', it: 'Colonna 3', ko: "소그룹 3" },
-      kolom4: { id: 'Kolom 4', en: 'Column 4', zh: '小组 4', es: 'Columna 4', ja: 'コラム 4', it: 'Colonna 4', ko: "소그룹 4" },
-      kolom5: { id: 'Kolom 5', en: 'Column 5', zh: '小组 5', es: 'Columna 5', ja: 'コラム 5', it: 'Colonna 5', ko: "소그룹 5" },
-      kolom6: { id: 'Kolom 6', en: 'Column 6', zh: '小组 6', es: 'Columna 6', ja: 'コラム 6', it: 'Colonna 6', ko: "소그룹 6" },
+      kolomLabel: { id: 'Kolom', en: 'Kolom', zh: '小组（Kolom）', es: 'Columna (Kolom)', ja: 'コラム（Kolom）', it: 'Colonna (Kolom)', ko: "소그룹 (Kolom)" },
+      kolomPlaceholder: { id: 'Pilih kolom', en: 'Select a Kolom', zh: '选择小组', es: 'Selecciona una columna', ja: 'コラムを選択', it: 'Seleziona una colonna', ko: "소그룹 선택" },
+      kolom1: { id: 'Kolom 1', en: 'Kolom 1', zh: '小组 1', es: 'Columna 1', ja: 'コラム 1', it: 'Colonna 1', ko: "소그룹 1" },
+      kolom2: { id: 'Kolom 2', en: 'Kolom 2', zh: '小组 2', es: 'Columna 2', ja: 'コラム 2', it: 'Colonna 2', ko: "소그룹 2" },
+      kolom3: { id: 'Kolom 3', en: 'Kolom 3', zh: '小组 3', es: 'Columna 3', ja: 'コラム 3', it: 'Colonna 3', ko: "소그룹 3" },
+      kolom4: { id: 'Kolom 4', en: 'Kolom 4', zh: '小组 4', es: 'Columna 4', ja: 'コラム 4', it: 'Colonna 4', ko: "소그룹 4" },
+      kolom5: { id: 'Kolom 5', en: 'Kolom 5', zh: '小组 5', es: 'Columna 5', ja: 'コラム 5', it: 'Colonna 5', ko: "소그룹 5" },
+      kolom6: { id: 'Kolom 6', en: 'Kolom 6', zh: '小组 6', es: 'Columna 6', ja: 'コラム 6', it: 'Colonna 6', ko: "소그룹 6" },
       genderLabel: { id: 'Jenis kelamin', en: 'Gender', zh: '性别', es: 'Género', ja: '性別', it: 'Genere', ko: "성별" },
       genderPlaceholder: { id: 'Pilih jenis kelamin', en: 'Select gender', zh: '选择性别', es: 'Selecciona el género', ja: '性別を選択', it: 'Seleziona il genere', ko: "성별 선택" },
       genderMale: { id: 'Laki-laki', en: 'Male', zh: '男', es: 'Masculino', ja: '男性', it: 'Maschio', ko: "남성" },
@@ -676,6 +680,7 @@
         const payload = {
           token: field.token.value,
           nama: field.nama.value,
+          namaPanggilan: field.namaPanggilan.value.trim(),
           status: field.status.value,
           kolom: field.kolom.value,
           gender: field.gender.value,

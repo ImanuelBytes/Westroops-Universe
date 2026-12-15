@@ -53,7 +53,7 @@ assert.ok(Number.isFinite(Date.parse(census.openedAt)));
 
 const roster = await jsonRequest('/api/roster');
 assert.ok(Array.isArray(roster.members));
-const publicFields = ['nama', 'umur', 'kelompok', 'lewatBatas', 'asalGereja', 'minat', 'foto'];
+const publicFields = ['nama', 'namaPanggilan', 'umur', 'kelompok', 'lewatBatas', 'asalGereja', 'minat', 'foto'];
 for (const member of roster.members) {
   assert.ok(Object.keys(member).every(key => publicFields.includes(key)), 'Only public roster fields');
 }

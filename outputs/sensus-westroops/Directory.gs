@@ -50,12 +50,13 @@ function directoryMembers_() {
   const headings = rows.shift();
   const position = label => headings.indexOf(label);
   const idColumn = position('ID Pengiriman');
-  const nameColumn = position('Nama lengkap');
+  const nicknameColumn = position('Nama Panggilan');
   const birthColumn = position('Tanggal lahir');
   const churchColumn = position('Asal gereja');
   const interestColumn = position('Minat & Bakat');
   const photoColumn = position('Ngana pe foto paling gaga');
-  if ([idColumn, nameColumn, birthColumn, photoColumn].some(index => index < 0)) throw Error('Required census columns missing');
+  if ([idColumn, birthColumn, photoColumn].some(index => index < 0)) throw Error('Required census columns missing');
+  if (nicknameColumn < 0) return [];
   const photoRange = tab.getRange(2, photoColumn + 1, rows.length, 1);
   const photoLinks = photoRange.getRichTextValues();
   const photoFormulas = photoRange.getFormulas();
@@ -65,9 +66,9 @@ function directoryMembers_() {
   const members = [];
   for (const [index, row] of rows.entries()) {
     const id = String(row[idColumn] || '').trim().toLowerCase();
-    const name = String(row[nameColumn] || '').trim().replace(/\s+/g, ' ');
-    if (!name || !DIRECTORY_MEMBER_ID.test(id) || DIRECTORY_TEST_IDS.has(id) ||
-        /^kimi antonelli$/i.test(name) || /^uji sensus\b/i.test(name)) continue;
+    const nickname = String(row[nicknameColumn] || '').trim().replace(/\s+/g, ' ');
+    if (!nickname || !DIRECTORY_MEMBER_ID.test(id) || DIRECTORY_TEST_IDS.has(id) ||
+        /^kimi antonelli$/i.test(nickname) || /^uji sensus\b/i.test(nickname)) continue;
     const age = directoryAge_(row[birthColumn], today, sheetZone);
     if (age === null) continue;
     const richText = photoLinks[index][0];
@@ -76,7 +77,7 @@ function directoryMembers_() {
     const interests = String(row[interestColumn] || '').split(',').map(label => DIRECTORY_INTERESTS[label.trim()]).filter(Boolean);
     members.push({
       id,
-      nama: name,
+      namaPanggilan: nickname,
       umur: age,
       kelompok: age < 18 ? 'teens' : 'youth',
       lewatBatas: age > 31,

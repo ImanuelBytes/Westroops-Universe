@@ -80,6 +80,7 @@ const token = context.beginCensus().token;
 const answers = {
   token,
   nama: 'Demo Westroops',
+  namaPanggilan: 'Demo',
   status: 'Sudah Terdaftar di Jemaat',
   kolom: 'Kolom 4',
   gender: 'Perempuan',
@@ -92,6 +93,7 @@ const answers = {
   foto: {getBytes: () => [255,216,255,0], setContentType() { return this; }, setName() { return this; }},
 };
 assert.throws(() => context.submitCensus({...answers,kolom:''}));
+assert.throws(() => context.submitCensus({...answers,namaPanggilan:'  '}), /nama panggilan/);
 assert.throws(() => context.submitCensus({...answers,email:''}), /email/);
 assert.throws(() => context.submitCensus({...answers,hp:'abc'}), /nomor HP/);
 assert.throws(() => context.submitCensus({...answers,gender:'Memilih untuk tidak menjawab'}), /jenis kelamin/);
@@ -104,21 +106,22 @@ assert.equal(logs[1][4],'Kolom 4');
 assert.equal(logs[1][8],'Pemuda');
 assert.equal(logs[1][9],"'=A1");
 assert.equal(logs[1][12],'https://drive.google.com/open?id=test-file-2');
-assert.deepEqual(logs[0].slice(13), ['Email', 'No. HP Aktif']);
+assert.deepEqual(logs[0].slice(13), ['Email', 'No. HP Aktif', 'Nama Panggilan']);
 assert.equal(logs[1][13], 'demo@example.com');
 assert.equal(logs[1][14], '081234567890');
+assert.equal(logs[1][15], 'Demo');
 assert.equal(formats.get('2:15'), '@');
 assert.equal(created.length,2);
 assert.equal(created[1].parents[0],'test-file-1');
 
-logs[0].splice(13, 2, 'Kolom pengurus');
-logs[1].splice(13, 2, 'Catatan lama');
+logs[0].splice(13, 3, 'Kolom pengurus');
+logs[1].splice(13, 3, 'Catatan lama');
 const nextToken = context.beginCensus().token;
 assert.equal(context.submitCensus({...answers, token: nextToken, status:'Sudah Terdaftar Kolom', hp: '+6281234567890'}).saved, true);
 assert.equal(logs[2][3],'Sudah Terdaftar di Jemaat');
-assert.deepEqual(logs[0].slice(13), ['Kolom pengurus', 'Email', 'No. HP Aktif']);
+assert.deepEqual(logs[0].slice(13), ['Kolom pengurus', 'Email', 'No. HP Aktif', 'Nama Panggilan']);
 assert.deepEqual(logs[1].slice(13), ['Catatan lama']);
-assert.deepEqual(logs[2].slice(13), ['', 'demo@example.com', "'+6281234567890"]);
+assert.deepEqual(logs[2].slice(13), ['', 'demo@example.com', "'+6281234567890", 'Demo']);
 assert.equal(formats.get('3:16'), '@');
 const html=fs.readFileSync('outputs/westroops/sensus.html','utf8');
 new vm.Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]);

@@ -52,10 +52,11 @@ async function memberList() {
   pendingDirectory ??= (async () => {
     const result = await readRoster('list');
     if (!result.ok || !Array.isArray(result.members)) throw Error('Roster service unavailable');
-    const members = result.members.map(({id, nama, umur, kelompok, lewatBatas, asalGereja, minat, hasPhoto}) => ({
-      nama, umur, kelompok, lewatBatas, asalGereja, minat,
-      foto: hasPhoto ? '/api/roster/photo/' + id : null,
-    }));
+    const members = result.members.filter(member => typeof member?.namaPanggilan === 'string' && member.namaPanggilan.trim())
+      .map(({id, namaPanggilan, umur, kelompok, lewatBatas, asalGereja, minat, hasPhoto}) => ({
+        nama: namaPanggilan.trim(), namaPanggilan: namaPanggilan.trim(), umur, kelompok, lewatBatas, asalGereja, minat,
+        foto: hasPhoto ? '/api/roster/photo/' + id : null,
+      }));
     cachedDirectory = {members, expires: Date.now() + 15000};
     return members;
   })().finally(() => { pendingDirectory = undefined; });

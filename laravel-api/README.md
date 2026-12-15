@@ -23,3 +23,5 @@ php -d memory_limit=256M vendor/bin/phpunit
 Pengujian PHPUnit memakai respons Apps Script tiruan. Batas request JSON di Laravel adalah 28 MiB. Apps Script menerima foto admin hingga 20 MiB dan foto sensus hingga 5 MiB. Laravel memberi POST unggah admin dan POST pengiriman sensus waktu hingga 45 detik, lalu hingga 12 detik untuk membaca hasil redirect. Perintah server lokal di atas memakai batas PHP yang sama dengan uji staging. Saat menyiapkan server, beri PHP dan web server waktu yang cukup untuk keseluruhan request.
 
 Pada deployment Apps Script yang terpisah, ganti fungsi `censusApiPhoto_` dalam `Kode.gs` dengan fungsi senama dari [Code.gs](../outputs/sensus-westroops/Code.gs). Jika Laravel dirilis, document root-nya harus menunjuk ke `laravel-api/public`.
+
+Untuk rilis nama panggilan, terapkan validasi dan penyimpanan `namaPanggilan` dari `submitCensus` dan `ensureHeaders_` pada `Kode.gs`, sambil mempertahankan kolom `Jawaban Tambahan` dan handler Admin Console yang aktif. Perbarui juga [Directory.gs](../outputs/sensus-westroops/Directory.gs). Roster hanya memuat anggota dengan kolom `Nama Panggilan` yang sudah terisi.

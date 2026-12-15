@@ -22,6 +22,8 @@ const strings = {
   openMenu: ['Buka menu', 'Open menu', '打开菜单', 'Abrir menú', 'メニューを開く', 'Apri menu', "메뉴 열기"],
   closeMenu: ['Tutup menu', 'Close menu', '关闭菜单', 'Cerrar menú', 'メニューを閉じる', 'Chiudi menu', "메뉴 닫기"],
   welcome: ['Welcome to', 'Welcome to', '欢迎来到', 'Te damos la bienvenida a', 'ようこそ', 'Benvenuti a', "환영합니다"],
+  heroSubtitle: ['Kami Pemuda & Remaja GMIM Imanuel Jakarta Barat.', 'We are the youth and teens of GMIM Imanuel Jakarta Barat.', '我们是 GMIM Imanuel Jakarta Barat 的青年与少年团契。', 'Somos los jóvenes y adolescentes de GMIM Imanuel Jakarta Barat.', '私たちは GMIM Imanuel Jakarta Barat のユース＆ティーンズです。', 'Siamo i giovani e gli adolescenti di GMIM Imanuel Jakarta Barat.', '저희는 GMIM Imanuel Jakarta Barat 청년·청소년부입니다.'],
+  churchMap: ['Lokasi Gereja', 'Church Location', '教会位置', 'Ubicación de la iglesia', '教会の場所', 'Dove siamo', '교회 위치'],
   community: ['Pemuda & Remaja GMIM Imanuel Jakarta Barat', 'Youth & Teens of GMIM Imanuel Jakarta Barat', 'GMIM Imanuel Jakarta Barat 教会青年与青少年团契', 'Jóvenes y Adolescentes de GMIM Imanuel Jakarta Barat', 'GMIM Imanuel Jakarta Barat 青年・ユース会', 'Giovani e Adolescenti di GMIM Imanuel Jakarta Barat', "GMIM Imanuel Jakarta Barat 청년·청소년 공동체"],
   siteDescription: ['Kenali kegiatan, jadwal ibadah, dan cerita kami.', 'Explore our activities, worship schedule, and stories.', '了解我们的活动、礼拜时间和故事。', 'Conoce nuestras actividades, horarios de culto e historias.', '活動内容、礼拝スケジュール、私たちの物語をご紹介します。', 'Scopri le nostre attività, gli orari di culto e le nostre storie.', "활동, 예배 일정, 그리고 우리의 이야기를 만나 보세요."],
   annualTheme: ['Tema tahunan: Faith in Action', 'Annual theme: Faith in Action', '年度主题：Faith in Action', 'Tema anual: Faith in Action', '年間テーマ：Faith in Action', 'Tema annuale: Faith in Action', "올해의 주제 “행동하는 믿음”"],

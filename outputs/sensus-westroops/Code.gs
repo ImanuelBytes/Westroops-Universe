@@ -7,7 +7,7 @@ const HEADERS = [
   'Jenis kelamin', 'Tanggal lahir', 'Umur saat mengisi', 'Kategori umur',
   'Domisili (Alamat di Jakarta)', 'Asal gereja', 'Minat & Bakat', 'Ngana pe foto paling gaga',
 ];
-const CONTACT_HEADERS = ['Email', 'No. HP Aktif'];
+const ADDITIONAL_HEADERS = ['Email', 'No. HP Aktif', 'Nama Panggilan'];
 const INTERESTS = [
   'Musik', 'Menyanyi', 'Olahraga', 'Media & dokumentasi', 'Seni & desain', 'Pelayanan sosial', 'Lainnya',
 ];
@@ -51,6 +51,7 @@ function submitCensus(form) {
     const email = required_(form.email, 160, 'email');
     if (!/^[^\s@]+@[^\s@]+$/.test(email)) throw Error('Periksa kembali email.');
     const phone = required_(form.hp, 20, 'nomor HP');
+    const nickname = required_(form.namaPanggilan, 60, 'nama panggilan');
     if (!/^\+?[\d ().-]+$/.test(phone) || !/\d/.test(phone)) throw Error('Periksa kembali nomor HP.');
     const row = [
       token,
@@ -69,16 +70,18 @@ function submitCensus(form) {
 
     const photo = checkPhoto_(form.foto);
     const sheet = existing || book.insertSheet(CENSUS_TAB);
-    const [emailColumn, phoneColumn] = ensureHeaders_(sheet);
+    const [emailColumn, phoneColumn, nicknameColumn] = ensureHeaders_(sheet);
     const upload = photo ? savePhoto_(photo, token) : null;
     row.push(upload ? 'https://drive.google.com/open?id=' + upload.id : '');
-    while (row.length < Math.max(emailColumn, phoneColumn)) row.push('');
+    while (row.length < Math.max(emailColumn, phoneColumn, nicknameColumn)) row.push('');
     row[emailColumn - 1] = email;
     row[phoneColumn - 1] = phone;
+    row[nicknameColumn - 1] = nickname;
     try {
       const nextRow = sheet.getLastRow() + 1;
       if (nextRow > sheet.getMaxRows()) sheet.insertRowsAfter(nextRow - 1, 1);
       sheet.getRange(nextRow, phoneColumn).setNumberFormat('@');
+      sheet.getRange(nextRow, nicknameColumn).setNumberFormat('@');
       sheet.getRange(nextRow, 1, 1, row.length).setValues([row.map(safeCell_)]);
       SpreadsheetApp.flush();
     } catch (error) {
@@ -100,17 +103,17 @@ function findResponse_(sheet, token) {
 
 function ensureHeaders_(sheet) {
   if (sheet.getLastRow() === 0) {
-    const headers = [...HEADERS, ...CONTACT_HEADERS];
+    const headers = [...HEADERS, ...ADDITIONAL_HEADERS];
     sheet.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
     sheet.setFrozenRows(1);
-    return [HEADERS.length + 1, HEADERS.length + 2];
+    return ADDITIONAL_HEADERS.map((_, index) => HEADERS.length + index + 1);
   }
   const width = sheet.getLastColumn();
   const [headers] = sheet.getRange(1, 1, 1, width).getValues();
   if (HEADERS.some((header, index) => headers[index] !== header)) {
     throw Error('Kolom tujuan sensus perlu diperiksa oleh pengurus.');
   }
-  const missing = CONTACT_HEADERS.filter(header => !headers.includes(header));
+  const missing = ADDITIONAL_HEADERS.filter(header => !headers.includes(header));
   if (missing.length) {
     const requiredWidth = width + missing.length;
     const maxColumns = sheet.getMaxColumns();
@@ -118,7 +121,7 @@ function ensureHeaders_(sheet) {
     sheet.getRange(1, width + 1, 1, missing.length).setValues([missing]).setFontWeight('bold');
     headers.push(...missing);
   }
-  return CONTACT_HEADERS.map(header => headers.indexOf(header) + 1);
+  return ADDITIONAL_HEADERS.map(header => headers.indexOf(header) + 1);
 }
 
 function text_(value) {

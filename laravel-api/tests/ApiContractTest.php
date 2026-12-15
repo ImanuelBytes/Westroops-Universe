@@ -63,14 +63,15 @@ final class ApiContractTest extends TestCase
     {
         Http::fake([self::ROSTER_URL => fn (Request $request) => Http::response(match ($request['action']) {
             'list' => ['ok' => true, 'members' => [
-                ['id' => self::MEMBER, 'nama' => 'Contoh', 'hasPhoto' => true, 'email' => 'private@example.test'],
+                ['id' => self::MEMBER, 'nama' => 'Nama Lengkap Privat', 'namaPanggilan' => 'Contoh', 'hasPhoto' => true, 'email' => 'private@example.test'],
+                ['id' => 'abcdef00-abcd-1234-5678-123456789abc', 'nama' => 'Anggota Tanpa Nama Panggilan'],
                 ['id' => 'invalid', 'nama' => 'Invalid'],
             ]],
             'photo' => ['ok' => true, 'mime' => 'image/png', 'base64' => base64_encode('photo bytes')],
         })]);
 
         $this->get('/api/roster')->assertOk()->assertExactJson(['members' => [[
-            'nama' => 'Contoh', 'umur' => null, 'kelompok' => '', 'lewatBatas' => false,
+            'nama' => 'Contoh', 'namaPanggilan' => 'Contoh', 'umur' => null, 'kelompok' => '', 'lewatBatas' => false,
             'asalGereja' => '', 'minat' => [], 'foto' => '/api/roster/photo/'.self::MEMBER,
         ]]]);
         $this->get('/api/roster/photo/'.self::MEMBER)
@@ -84,14 +85,14 @@ final class ApiContractTest extends TestCase
         Http::fake([self::CENSUS_URL => Http::response(['ok' => true])]);
 
         $this->post('/api/census/begin')->assertOk()->assertJsonPath('ok', true);
-        $this->postJson('/api/census/submit', ['token' => 'census-session', 'nama' => ' Contoh '])->assertOk();
+        $this->postJson('/api/census/submit', ['token' => 'census-session', 'nama' => ' Contoh ', 'namaPanggilan' => ' Contoh '])->assertOk();
         $this->postJson('/api/content', [
             'action' => 'adminUploadPhoto', 'token' => 'client-token', 'sessionToken' => 'admin-session',
         ], ['User-Agent' => 'test-agent'])->assertOk();
 
         Http::assertSent(fn (Request $request) => $request['action'] === 'begin');
         Http::assertSent(fn (Request $request) => $request['action'] === 'submit'
-            && json_decode($request->body(), true)['form'] === ['token' => 'census-session', 'nama' => ' Contoh ']);
+            && json_decode($request->body(), true)['form'] === ['token' => 'census-session', 'nama' => ' Contoh ', 'namaPanggilan' => 'Contoh']);
         Http::assertSent(fn (Request $request) => $request['action'] === 'adminUploadPhoto'
             && $request['token'] === str_repeat('a', 64)
             && $request['sessionToken'] === 'admin-session' && $request['userAgent'] === 'test-agent');
@@ -110,6 +111,7 @@ final class ApiContractTest extends TestCase
         $this->get('/api/census/begin')->assertStatus(405)->assertHeader('Allow', 'POST');
         $this->post('/api/census/submit')->assertStatus(415)->assertJsonPath('error', 'expected_json');
         $this->postJson('/api/census/submit', [])->assertBadRequest()->assertJsonPath('error', 'invalid_request');
+        $this->postJson('/api/census/submit', ['namaPanggilan' => '  '])->assertUnprocessable()->assertJsonPath('error', 'invalid_nickname');
         $this->postJson('/api/content', ['action' => 'unknown'])->assertBadRequest()->assertJsonPath('error', 'invalid_action');
         $this->postJson('/api/content', ['action' => 'adminUploadPhoto'])->assertUnauthorized()->assertJsonPath('error', 'session_required');
         Http::assertNothingSent();
@@ -149,7 +151,7 @@ final class ApiContractTest extends TestCase
 
         $this->postJson('/api/content', ['action' => 'adminLogin'])->assertOk();
         $this->postJson('/api/content', ['action' => 'adminUploadPhoto', 'sessionToken' => 'fixture'])->assertOk();
-        $this->postJson('/api/census/submit', ['fotoBase64' => 'aW1hZ2U='])->assertOk();
+        $this->postJson('/api/census/submit', ['namaPanggilan' => 'Contoh', 'fotoBase64' => 'aW1hZ2U='])->assertOk();
 
         $this->assertSame([12, 12, 45, 12, 45, 12], $timeouts);
     }

@@ -136,11 +136,14 @@ function serveDirectory()
     $members = [];
     foreach ($result->members as $member) {
         $id = $member->id ?? '';
-        if (!is_string($id) || !preg_match('~\A' . MEMBER_ID . '\z~', $id)) {
+        $nickname = $member->namaPanggilan ?? '';
+        if (!is_string($id) || !preg_match('~\A' . MEMBER_ID . '\z~', $id)
+            || !is_string($nickname) || trim($nickname) === '') {
             continue;
         }
         $members[] = [
-            'nama' => $member->nama ?? '',
+            'nama' => trim($nickname),
+            'namaPanggilan' => trim($nickname),
             'umur' => $member->umur ?? null,
             'kelompok' => $member->kelompok ?? '',
             'lewatBatas' => $member->lewatBatas ?? false,

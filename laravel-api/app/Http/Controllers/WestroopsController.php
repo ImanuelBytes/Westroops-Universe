@@ -46,11 +46,14 @@ final class WestroopsController
         $members = [];
         foreach ($result->members as $member) {
             $id = $member->id ?? '';
-            if (! is_string($id) || ! preg_match('~\A'.self::MEMBER_ID.'\z~', $id)) {
+            $nickname = $member->namaPanggilan ?? '';
+            if (! is_string($id) || ! preg_match('~\A'.self::MEMBER_ID.'\z~', $id)
+                || ! is_string($nickname) || trim($nickname) === '') {
                 continue;
             }
             $members[] = [
-                'nama' => $member->nama ?? '',
+                'nama' => trim($nickname),
+                'namaPanggilan' => trim($nickname),
                 'umur' => $member->umur ?? null,
                 'kelompok' => $member->kelompok ?? '',
                 'lewatBatas' => $member->lewatBatas ?? false,
@@ -91,6 +94,11 @@ final class WestroopsController
     public function submitCensus(Request $request): JsonResponse
     {
         $form = $this->requestJson($request);
+        $nickname = $form->namaPanggilan ?? null;
+        if (! is_string($nickname) || trim($nickname) === '' || mb_strlen(trim($nickname)) > 60) {
+            $this->fail(422, 'invalid_nickname');
+        }
+        $form->namaPanggilan = trim($nickname);
 
         return response()->json($this->appsScript->call('census', 'submit', ['form' => $form]), options: JSON_UNESCAPED_UNICODE);
     }

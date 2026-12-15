@@ -10,10 +10,6 @@
     formConfig: { interests: [], whatsappLink: '', extraQuestions: [] },
   };
 
-  function slugify(value) {
-    return String(value).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-  }
-
   function t_(key) {
     const row = Object.hasOwn(strings, key) ? strings[key] : [];
     return row[0] || key;
@@ -143,7 +139,7 @@
     const slots = [{ key: 'hero.photo', label: 'Foto hero (beranda)', fallback: heroMedia.photo, section: 'hero' }];
     for (const group of board) {
       for (const member of group.anggota) {
-        slots.push({ key: 'member.' + slugify(member.nama), label: member.nama + ' (' + t_(group.komisi) + ')', fallback: member.foto, section: 'tentang' });
+        slots.push({ key: 'member.' + member.photoKey, label: member.nama + ' (' + t_(group.komisi) + ')', fallback: member.foto, section: 'tentang' });
       }
     }
     for (const [index, item] of memoriSports.entries()) {

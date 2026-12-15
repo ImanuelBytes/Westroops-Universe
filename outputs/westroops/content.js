@@ -124,9 +124,9 @@ function documentationSlots(id, title, count) {
 }
 
 const annualEvents = {
-  awaken: { title: 'AWAKEN', memoryIndex: 0, editions: memori },
+  awaken: { title: 'AWAKEN', editions: memori },
   missio: {
-    title: 'MISSIO DEI', memoryIndex: 1, editions: [
+    title: 'MISSIO DEI', editions: [
       {
         id: 'missio-2022', title: 'MISSIO DEI', year: '2022', theme: 'Jesus Choose You', scripture: 'Yohanes 15:16',
         dateStart: '2022-08-06', dateEnd: '2022-08-07', venue: 'Panti Asuhan Beriku Hati, Cisauk',
@@ -159,7 +159,7 @@ const annualEvents = {
       },
     ],
   },
-  christmas: { title: 'Christmas', memoryIndex: 2, editions: [] },
+  christmas: { title: 'Christmas', editions: [] },
 };
 const annualFields = {
   theme: 'eventTheme',
@@ -209,10 +209,10 @@ function annualEditions(id, configuredYears) {
 memoriSports.push(...documentationSlots('sports', 'Sports', 5));
 
 const kategoriMemori = [
-  { label: 'Awaken', foto: memori },
-  { label: 'Missio Dei', foto: [] },
-  { label: 'christmasCategory', foto: [] },
-  { label: 'sports', foto: memoriSports },
+  { label: 'Awaken', eventId: 'awaken' },
+  { label: 'Missio Dei', eventId: 'missio' },
+  { label: 'christmasCategory', eventId: 'christmas' },
+  { label: 'sports' },
 ];
 
 // Komisi Pemuda diambil dari "Roles & Teams", baris 5–9.
@@ -220,20 +220,20 @@ const board = [
   {
     komisi: 'youthBoard',
     anggota: [
-      { nama: 'Gerungan Maragau', namaLengkap: 'Gerungan Napoleon Markus Maragau', jabatan: 'chair', fokus: 'chairFocus', umur: 27, foto: './assets/board-pemuda/gerungan-maragau.jpg' },
-      { nama: 'Erland Wowor', namaLengkap: 'Erland Prescoot Fisher Wowor', jabatan: 'viceChair', fokus: 'viceChairFocus', umur: 28, foto: './assets/board-pemuda/erland-wowor.jpg' },
-      { nama: 'Cecilia Montolalu', namaLengkap: 'Cecilia Febrina Montolalu Jehosua', jabatan: 'secretary', fokus: 'secretaryFocus', umur: 23, foto: './assets/board-pemuda/cecilia-montolalu.jpg' },
-      { nama: 'Jelita Tampinongkol', namaLengkap: 'Jelita Yulia Maria Tampinongkol', jabatan: 'viceSecretary', fokus: 'secretarySupportFocus', umur: 20, foto: './assets/board-pemuda/jelita-tampinongkol.jpg' },
-      { nama: 'Cantika Laurie', namaLengkap: 'Cantika Violita Laurie', jabatan: 'treasurer', fokus: 'treasurerFinanceFocus', umur: 25, foto: './assets/board-pemuda/cantika-laurie.jpg' },
+      { nama: 'Gerungan', photoKey: 'gerungan-maragau', jabatan: 'chair', fokus: 'chairFocus', umur: 27, foto: './assets/board-pemuda/gerungan-maragau.jpg' },
+      { nama: 'Erland', photoKey: 'erland-wowor', jabatan: 'viceChair', fokus: 'viceChairFocus', umur: 28, foto: './assets/board-pemuda/erland-wowor.jpg' },
+      { nama: 'Cecilia', photoKey: 'cecilia-montolalu', jabatan: 'secretary', fokus: 'secretaryFocus', umur: 23, foto: './assets/board-pemuda/cecilia-montolalu.jpg' },
+      { nama: 'Jelita', photoKey: 'jelita-tampinongkol', jabatan: 'viceSecretary', fokus: 'secretarySupportFocus', umur: 20, foto: './assets/board-pemuda/jelita-tampinongkol.jpg' },
+      { nama: 'Cantika', photoKey: 'cantika-laurie', jabatan: 'treasurer', fokus: 'treasurerFinanceFocus', umur: 25, foto: './assets/board-pemuda/cantika-laurie.jpg' },
     ],
   },
   {
     komisi: 'teenBoard',
     anggota: [
-      { nama: 'Kirsten Gerungan', namaLengkap: 'Kirsten Kimberly Injily Gerungan', jabatan: 'chair', fokus: 'chairFocus', umur: 24, foto: './assets/board-remaja/kirsten-gerungan.jpg' },
-      { nama: 'Adriel MacAnders', namaLengkap: 'Adriel MacAnders Pratama Montiley', jabatan: 'viceChair', fokus: 'viceChairFocus', umur: 24, foto: './assets/board-remaja/adriel-macanders.jpg' },
-      { nama: 'Inri Tambajong', namaLengkap: 'Inri Pingkan Tambajong', jabatan: 'secretary', fokus: 'secretaryFocus', umur: 23, foto: './assets/board-remaja/inri-tambajong.jpg' },
-      { nama: 'Michela Lumingkewas', namaLengkap: 'Michela Tamariska Lumingkewas', jabatan: 'treasurer', fokus: 'secretarySupportFocus', umur: 22, foto: './assets/board-remaja/michela-lumingkewas.jpg' },
+      { nama: 'Kirsten', photoKey: 'kirsten-gerungan', jabatan: 'chair', fokus: 'chairFocus', umur: 24, foto: './assets/board-remaja/kirsten-gerungan.jpg' },
+      { nama: 'Adriel', photoKey: 'adriel-macanders', jabatan: 'viceChair', fokus: 'viceChairFocus', umur: 24, foto: './assets/board-remaja/adriel-macanders.jpg' },
+      { nama: 'Inri', photoKey: 'inri-tambajong', jabatan: 'secretary', fokus: 'secretaryFocus', umur: 23, foto: './assets/board-remaja/inri-tambajong.jpg' },
+      { nama: 'Michela', photoKey: 'michela-lumingkewas', jabatan: 'treasurer', fokus: 'secretarySupportFocus', umur: 22, foto: './assets/board-remaja/michela-lumingkewas.jpg' },
     ],
   },
 ];
