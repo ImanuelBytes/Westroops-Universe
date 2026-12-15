@@ -132,6 +132,28 @@ final class ApiContractTest extends TestCase
         Http::assertNothingSent();
     }
 
+    public function test_only_photo_upload_posts_use_the_longer_timeout(): void
+    {
+        $timeouts = [];
+        Http::globalMiddleware(function ($handler) use (&$timeouts) {
+            return function ($request, $options) use ($handler, &$timeouts) {
+                $timeouts[] = $options['timeout'];
+
+                return $handler($request, $options);
+            };
+        });
+        Http::fake([
+            self::CENSUS_URL => Http::response('', 303, ['Location' => self::RESULT_URL]),
+            self::RESULT_URL => Http::response(['ok' => true]),
+        ]);
+
+        $this->postJson('/api/content', ['action' => 'adminLogin'])->assertOk();
+        $this->postJson('/api/content', ['action' => 'adminUploadPhoto', 'sessionToken' => 'fixture'])->assertOk();
+        $this->postJson('/api/census/submit', ['fotoBase64' => 'aW1hZ2U='])->assertOk();
+
+        $this->assertSame([12, 12, 45, 12, 45, 12], $timeouts);
+    }
+
     public function test_an_unexpected_redirect_is_not_followed(): void
     {
         Http::fake([self::ROSTER_URL => Http::response('', 302, ['Location' => 'https://example.test/'])]);

@@ -152,6 +152,26 @@ function safeCell_(value) {
   return typeof value === 'string' && /^[=+\-@]/.test(value) ? "'" + value : value;
 }
 
+function censusApiPhoto_(form) {
+  const encoded = form.fotoBase64;
+  const mime = form.fotoMime;
+  if (typeof encoded !== 'string' || !encoded || !['image/jpeg', 'image/png', 'image/webp'].includes(mime)) {
+    throw Error('Foto wajib diunggah dalam format JPG, PNG, atau WebP.');
+  }
+
+  const maxPhotoBytes = 5 * 1024 * 1024;
+  const maxBase64Length = Math.ceil(maxPhotoBytes / 3) * 4;
+  // A repeated group of four can exhaust the V8 regex stack near the size limit.
+  if (encoded.length > maxBase64Length || encoded.length % 4 !== 0
+    || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) {
+    throw Error('Ukuran atau format foto tidak valid.');
+  }
+  const bytes = Utilities.base64Decode(encoded);
+  if (!bytes.length || bytes.length > maxPhotoBytes) throw Error('Ukuran foto maksimal 5 MB.');
+  const filename = text_(form.fotoName).replace(/[\\/:*?"<>|]/g, '_').slice(0, 100) || 'foto';
+  return Utilities.newBlob(bytes, mime, filename);
+}
+
 function checkPhoto_(blob) {
   if (!blob || typeof blob.getBytes !== 'function') return null;
   const bytes = blob.getBytes();

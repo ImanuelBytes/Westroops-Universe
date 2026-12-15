@@ -12,7 +12,10 @@ final class AppsScript
     {
         $connection = $this->connection($service);
         $payload = ['token' => $connection->token, 'action' => $action] + $fields;
-        $http = Http::acceptJson()->withoutRedirecting()->connectTimeout(5)->timeout(12);
+        // The upload POST includes the Base64 transfer and a Drive write before it redirects.
+        $uploadsPhoto = $service === 'census' && in_array($action, ['adminUploadPhoto', 'submit'], true);
+        $timeout = $uploadsPhoto ? 45 : 12;
+        $http = Http::acceptJson()->withoutRedirecting()->connectTimeout(5)->timeout($timeout);
 
         try {
             $response = $http->post($connection->url, $payload);

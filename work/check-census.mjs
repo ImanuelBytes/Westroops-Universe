@@ -41,6 +41,8 @@ const context = vm.createContext({
   },
   Utilities: {
     getUuid: () => 'c9665d17-8dc0-4f12-be32-cb5c01b7d21' + logs.length,
+    base64Decode: value => Buffer.from(value, 'base64'),
+    newBlob: (bytes, mime, name) => ({getBytes: () => bytes, mime, name}),
     formatDate: (date, zone, format) => {
       assert.equal(zone, 'Asia/Jakarta');
       return format === 'yyyy-MM-dd' ? '2026-12-10' : '2026-12-10 09:30:00';
@@ -56,6 +58,15 @@ const context = vm.createContext({
   },
 });
 vm.runInContext(fs.readFileSync('outputs/sensus-westroops/Code.gs','utf8'), context);
+const photoLimit = 5 * 1024 * 1024;
+const apiPhoto = fotoBase64 => context.censusApiPhoto_({fotoBase64, fotoMime: 'image/png', fotoName: 'u/ji.png'});
+const exactPhoto = apiPhoto(Buffer.alloc(photoLimit).toString('base64'));
+assert.equal(exactPhoto.getBytes().length, photoLimit);
+assert.equal(exactPhoto.name, 'u_ji.png');
+assert.throws(() => apiPhoto(Buffer.alloc(photoLimit + 1).toString('base64')), /maksimal 5 MB/);
+for (const invalid of ['AA=A', 'AAAA\nAAA', 'AAA', '====']) {
+  assert.throws(() => apiPhoto(invalid), /Ukuran atau format foto tidak valid/);
+}
 for (const [date, age, kind] of [
   ['2008-12-11',17,'Remaja'], ['2008-12-10',18,'Pemuda'],
   ['1995-12-10',31,'Pemuda'], ['1994-12-10',32,'Lewat batas umur Pemuda'],
@@ -111,4 +122,4 @@ assert.deepEqual(logs[2].slice(13), ['', 'demo@example.com', "'+6281234567890"])
 assert.equal(formats.get('3:16'), '@');
 const html=fs.readFileSync('outputs/westroops/sensus.html','utf8');
 new vm.Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
-console.log('Census backend: age, timestamps, private upload, retries, contact fields, and existing sheet migration passed with local mocks.');
+console.log('Census backend: Base64 size and format, age, timestamps, private upload, retries, contact fields, and existing sheet migration passed with local mocks.');
