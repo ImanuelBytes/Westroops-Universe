@@ -302,12 +302,12 @@
       interestsLegend: { id: 'Minat &amp; bakat', en: 'Interests &amp; talents', zh: '兴趣与才艺', es: 'Intereses y talentos', ja: '興味・特技', it: 'Interessi e talenti', ko: "관심사와 재능" },
       uploadLabel: { id: 'Ngana pe foto paling gaga', en: 'Your best photo', zh: '你的靓照', es: 'Tu mejor foto', ja: 'とっておきの写真', it: 'La tua foto migliore', ko: "가장 마음에 드는 사진" },
       uploadAria: { id: 'Pilih foto', en: 'Choose photo', zh: '选择照片', es: 'Elegir foto', ja: '写真を選択', it: 'Scegli foto', ko: "사진 선택" },
-      uploadHint: { id: 'Tap/drag foto ke sini — dari HP mana saja, maks. 20 MB', en: 'Tap or drag a photo here — from any phone, max. 20 MB', zh: '点击或拖拽照片到此处 — 任意手机均可，最大 20 MB', es: 'Toca o arrastra una foto aquí — desde cualquier teléfono, máx. 20 MB', ja: 'ここをタップするか写真をドラッグ — どの端末でもOK、最大20MB', it: 'Tocca o trascina una foto qui — da qualsiasi telefono, max. 20 MB', ko: "사진을 선택하거나 이곳에 끌어다 놓으세요. 어떤 휴대폰이든 가능, 최대 20MB." },
+      uploadHint: { id: 'Tap/drag foto ke sini — dari HP mana saja, maks. 5 MB', en: 'Tap or drag a photo here — from any phone, max. 5 MB', zh: '点击或拖拽照片到此处 — 任意手机均可，最大 5 MB', es: 'Toca o arrastra una foto aquí — desde cualquier teléfono, máx. 5 MB', ja: 'ここをタップするか写真をドラッグ — どの端末でもOK、最大5MB', it: 'Tocca o trascina una foto qui — da qualsiasi telefono, max. 5 MB', ko: "사진을 선택하거나 이곳에 끌어다 놓으세요. 어떤 휴대폰이든 가능, 최대 5MB." },
       submitButton: { id: 'Submit', en: 'Submit', zh: '提交', es: 'Enviar', ja: '送信', it: 'Invia', ko: "제출" },
       sending: { id: 'Mengirim jawaban…', en: 'Sending your answers…', zh: '正在提交…', es: 'Enviando tus respuestas…', ja: '送信中…', it: 'Invio delle risposte…', ko: "응답을 보내는 중…" },
       submitSuccess: { id: 'Terima kasih! Jawaban sensus sudah tersimpan.', en: 'Thank you! Your census answers have been saved.', zh: '谢谢！你的普查答案已保存。', es: '¡Gracias! Tus respuestas del censo se han guardado.', ja: 'ありがとうございます！回答が保存されました。', it: 'Grazie! Le tue risposte sono state salvate.', ko: "감사합니다! 응답이 저장되었습니다." },
       submitError: { id: 'Pengiriman gagal. Silakan coba lagi.', en: 'Submission failed. Please try again.', zh: '提交失败，请重试。', es: 'Error al enviar. Inténtalo de nuevo.', ja: '送信に失敗しました。もう一度お試しください。', it: 'Invio non riuscito. Riprova.', ko: "제출에 실패했습니다. 다시 시도해 주세요." },
-      photoError: { id: 'Ukuran foto maksimal 20 MB.', en: 'Photo size must be at most 20 MB.', zh: '照片大小最多 20MB。', es: 'El tamaño de la foto debe ser de hasta 20 MB.', ja: '写真のサイズは20MB以内にしてください。', it: 'La dimensione della foto deve essere al massimo 20 MB.', ko: "사진 용량은 최대 20MB입니다." },
+      photoError: { id: 'Ukuran foto maksimal 5 MB.', en: 'Photo size must be at most 5 MB.', zh: '照片大小最多 5MB。', es: 'El tamaño de la foto debe ser de hasta 5 MB.', ja: '写真のサイズは5MB以内にしてください。', it: 'La dimensione della foto deve essere al massimo 5 MB.', ko: "사진 용량은 최대 5MB입니다." },
       photoProcessing: { id: 'Memproses foto…', en: 'Processing photo…', zh: '正在处理照片…', es: 'Procesando foto…', ja: '写真を処理中…', it: 'Elaborazione foto…', ko: "사진 처리 중…" },
       photoUnsupported: { id: 'Format foto ini tidak bisa diproses oleh browser ngana. Coba pilih foto lain atau ubah dulu ke JPG/PNG.', en: "Your browser can't process this photo format. Try another photo, or convert it to JPG/PNG first.", zh: '你的浏览器无法处理此照片格式。请换一张照片，或先转换为 JPG/PNG。', es: 'Tu navegador no puede procesar este formato de foto. Prueba con otra foto o conviértela antes a JPG/PNG.', ja: 'お使いのブラウザではこの写真形式を処理できません。別の写真を選ぶか、先にJPG/PNGに変換してください。', it: 'Il tuo browser non può elaborare questo formato di foto. Prova un’altra foto o convertila prima in JPG/PNG.', ko: "브라우저가 이 사진 형식을 처리할 수 없습니다. 다른 사진을 선택하거나 먼저 JPG/PNG로 변환해 주세요." },
       notReady: { id: 'Formulir belum siap. Silakan muat ulang halaman.', en: "The form isn't ready yet. Please reload the page.", zh: '表单尚未就绪，请刷新页面。', es: 'El formulario aún no está listo. Recarga la página.', ja: 'フォームの準備ができていません。ページを再読み込みしてください。', it: 'Il modulo non è ancora pronto. Ricarica la pagina.', ko: "양식이 아직 준비되지 않았습니다. 페이지를 새로고침해 주세요." },
@@ -378,7 +378,7 @@
     const field = form.elements;
     const statusLine = document.querySelector('.status');
     const submit = form.querySelector('[type=submit]');
-    const maxPhoto = 20 * 1024 * 1024;
+    const maxPhoto = 5 * 1024 * 1024;
     const nativePhotoTypes = ['image/jpeg', 'image/png', 'image/webp'];
 
     // Many phones (iPhone by default) save photos as HEIC/HEIF, which our backend can't

@@ -161,15 +161,13 @@ try {
           details.querySelector('[data-event-close]').click();
           require(!details.open,'Close event detail');
         }
-        document.querySelectorAll('.memory-item')[1].click();
+        document.querySelectorAll('.memory-cover')[1].click();
         const dialog=document.querySelector('.lightbox');
         const photo=dialog.querySelector('img');
         await photo.decode();
         require(dialog.open && photo.naturalHeight>photo.naturalWidth && getComputedStyle(photo).objectFit==='contain','Open portrait');
-        dialog.querySelector('[data-photo-next]').click();
-        require(dialog.querySelector('figcaption').textContent.includes('AWAKEN 3.0'),'Next edition in gallery');
-        dialog.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true}));
-        require(dialog.querySelector('figcaption').textContent.includes('AWAKEN 2.0'),'Previous edition in gallery');
+        require(dialog.querySelector('[data-photo-next]').disabled, 'One-photo album keeps navigation in its edition');
+        require(dialog.querySelector('figcaption').textContent.includes('AWAKEN 2.0'),'Album title in gallery');
         dialog.querySelector('[data-close]').click();
         require(!dialog.open,'Close gallery');
         require(document.documentElement.scrollWidth===document.documentElement.clientWidth,'No horizontal overflow');

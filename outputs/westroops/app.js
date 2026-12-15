@@ -386,7 +386,7 @@ function renderDocumentation(collection, target, headingTag = 'h3') {
   heading.textContent = t('eventDocumentation');
   const grid = document.createElement('div');
   grid.className = 'event-documentation';
-  grid.append(...photos.map((photo, index) => makePhotoButton(photo, index, photos, false)));
+  grid.append(...photos.map((photo, index) => makePhotoButton(photo, index, photos)));
   target.append(heading, grid);
 }
 
@@ -733,6 +733,10 @@ function openProfile(member, group) {
   photo.replaceChildren(makePortrait(member, t('profilePhoto', {name: member.nama})));
   profile.querySelector('.profile-group').textContent = t(group);
   profile.querySelector('#profile-name').textContent = member.nama;
+  const fullName = profile.querySelector('.profile-full-name');
+  const isBoard = group === 'youthBoard' || group === 'teenBoard';
+  fullName.textContent = isBoard && member.namaLengkap !== member.nama ? member.namaLengkap || '' : '';
+  fullName.hidden = !fullName.textContent;
   const role = profile.querySelector('.profile-role');
   role.hidden = !member.jabatan;
   role.textContent = member.jabatan ? t(member.jabatan) : '';
@@ -892,25 +896,15 @@ function showPhoto(index) {
   lightboxCaption.textContent = [photo.title, photo.year].filter(Boolean).join(' · ');
 }
 
-function makePhotoButton(photo, index, collection, showCaption = true) {
+function makePhotoButton(photo, index, collection, className = 'edition-photo') {
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = showCaption ? 'memory-item' : 'edition-photo';
+  button.className = className;
   button.setAttribute('aria-label', t('openPhoto', {name: photo.title}));
   button.setAttribute('aria-haspopup', 'dialog');
   const image = makeImage(photo.photo, photoAlt(photo));
   if (photo.position) image.style.objectPosition = photo.position;
-  const caption = document.createElement('span');
-  const title = document.createElement('strong');
-  title.textContent = photo.title;
-  caption.append(title);
-  if (photo.year) {
-    const year = document.createElement('small');
-    year.textContent = photo.year;
-    caption.append(year);
-  }
   button.append(image);
-  if (showCaption) button.append(caption);
   button.addEventListener('click', () => {
     openedBy = button;
     photoCollection = collection;
@@ -939,19 +933,35 @@ function showMemoryCategory(index) {
     if (!photos.length && category.eventId) continue;
     const group = document.createElement('section');
     const heading = document.createElement('h3');
-    const grid = document.createElement('div');
     group.className = 'memory-group';
-    heading.textContent = [t(edition.title), edition.year && !edition.title.includes(edition.year) ? edition.year : '']
-      .filter(Boolean).join(' · ');
-    grid.className = 'memory-grid';
-    grid.append(...photos.map((photo, photoIndex) => makePhotoButton(photo, photoIndex, photos)));
-    group.append(heading);
+    heading.id = 'memory-' + edition.id;
+    heading.textContent = t(edition.title);
+    group.setAttribute('aria-labelledby', heading.id);
     if (photos.length) {
-      group.append(grid);
+      const card = document.createElement('div');
+      const label = document.createElement('div');
+      card.className = 'memory-card';
+      label.className = 'memory-card-label';
+      if (edition.year && !edition.title.includes(edition.year)) {
+        const year = document.createElement('span');
+        year.textContent = edition.year;
+        label.append(year);
+      }
+      label.append(heading);
+      card.append(makePhotoButton(photos[0], 0, photos, 'memory-cover'), label);
+      group.append(card);
+      if (photos.length > 1) {
+        const strip = document.createElement('div');
+        strip.className = 'memory-thumbnails';
+        strip.append(...photos.slice(1).map((photo, photoIndex) =>
+          makePhotoButton(photo, photoIndex + 1, photos, 'memory-thumb')));
+        group.append(strip);
+      }
     } else {
       const empty = document.createElement('p');
+      group.classList.add('memory-group-empty');
       empty.textContent = t('noPhotos', {name: heading.textContent});
-      group.append(empty);
+      group.append(heading, empty);
     }
     groups.push(group);
   }
