@@ -2,7 +2,7 @@
 
 Domain publiknya `youth.gmimimanueljakarta.or.id`. Branch deployment saat ini `master` dari [ImanuelBytes/Westroops-Universe](https://github.com/ImanuelBytes/Westroops-Universe).
 
-Paket ini menggunakan PHP 8.3 atau lebih baru dengan ekstensi cURL. Web server harus mendukung aturan rewrite di `.htaccess`. PHP perlu bisa mengakses `script.google.com` dan `script.googleusercontent.com` melalui HTTPS dan menerima body JSON sampai 10 MiB. Rute sensus, direktori, dan konten sudah ditangani oleh PHP yang ikut checkout.
+Paket ini menggunakan PHP 8.3 atau lebih baru dengan ekstensi cURL. Web server harus mendukung aturan rewrite di `.htaccess`. PHP perlu bisa mengakses `script.google.com` dan `script.googleusercontent.com` melalui HTTPS. Pastikan web server dan PHP menerima body JSON hingga 28 MiB untuk `/api/census/submit` dan `/api/content`. Batas ini menampung foto hingga 20 MiB setelah dikodekan ke Base64 beserta metadata formulir. Saat memverifikasi rilis, uji juga batas unggah di deployment Apps Script yang aktif.
 
 ## Pengaturan awal
 

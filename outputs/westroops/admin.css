@@ -553,3 +553,15 @@ button.ghost:hover { background: #ffffff1a; border-color: var(--fire-2); }
   .nav-item span { display: none; }
   .nav-item { justify-content: center; padding: 10px; }
 }
+
+/* ---- Error toast ---- */
+.admin-toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(12px);
+  z-index: 50; max-width: min(460px, calc(100% - 32px)); display: flex; gap: 10px; align-items: flex-start;
+  padding: 14px 16px; border-radius: 14px; background: #2a1310; border: 1px solid #ff4d4d55;
+  box-shadow: 0 20px 50px -20px #000c; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s;
+}
+.admin-toast.is-open { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+.admin-toast strong { color: #ff8585; }
+.admin-toast p { margin: 2px 0 0; color: var(--paper); font-size: .9rem; }
+.admin-toast button { background: none; border: none; color: var(--muted); font-size: 1rem; cursor: pointer; margin-left: auto; }

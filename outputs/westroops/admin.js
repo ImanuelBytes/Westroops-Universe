@@ -20,12 +20,27 @@
   }
 
   const ERROR_MESSAGES = {
-    payload_too_large: 'Berkas terlalu besar untuk diunggah.',
+    payload_too_large: 'Berkas terlalu besar untuk diunggah (maks. 20 MB).',
     session_required: 'Sesi admin telah berakhir. Silakan login kembali.',
     invalid_action: 'Aksi tidak dikenali oleh server.',
     invalid_request: 'Permintaan tidak valid.',
     service_unavailable: 'Layanan sedang tidak tersedia. Coba lagi sebentar lagi.',
   };
+
+  const MAX_PHOTO_BYTES = 20 * 1024 * 1024;
+
+  let toastEl = null;
+  function showErrorToast(text) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'admin-toast';
+      toastEl.innerHTML = '<div><strong>Error</strong><p></p></div><button type="button" aria-label="Tutup">✕</button>';
+      toastEl.querySelector('button').addEventListener('click', () => toastEl.classList.remove('is-open'));
+      document.body.append(toastEl);
+    }
+    toastEl.querySelector('p').textContent = text;
+    toastEl.classList.add('is-open');
+  }
 
   async function call(action, payload = {}) {
     const response = await fetch(API, {
@@ -183,6 +198,14 @@
     const file = input.files && input.files[0];
     if (!file) return;
     contentStatus.classList.remove('is-error');
+    if (file.size > MAX_PHOTO_BYTES) {
+      const message = 'Ukuran foto "' + slot.label + '" maksimal 20 MB.';
+      contentStatus.textContent = message;
+      contentStatus.classList.add('is-error');
+      showErrorToast(message);
+      input.value = '';
+      return;
+    }
     contentStatus.textContent = 'Mengunggah foto…';
     try {
       const base64 = await fileToBase64(file);
@@ -196,6 +219,7 @@
     } catch (error) {
       contentStatus.textContent = error.message;
       contentStatus.classList.add('is-error');
+      showErrorToast(error.message);
     }
   }
 
@@ -489,6 +513,7 @@
     } catch (error) {
       contentStatus.textContent = error.message;
       contentStatus.classList.add('is-error');
+      showErrorToast(error.message);
     }
   });
 
@@ -600,6 +625,7 @@
     } catch (error) {
       formStatus.textContent = error.message;
       formStatus.classList.add('is-error');
+      showErrorToast(error.message);
     }
   });
 
